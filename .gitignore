@@ -1,0 +1,3 @@
+plan-checker-ml-venv/
+__pycache__/
+.env
