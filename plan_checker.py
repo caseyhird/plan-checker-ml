@@ -8,8 +8,8 @@ CHAT_PROMPT = """You are a helpful assistant that helps with architectural desig
 are compliant with Accessibility Codes. 
 
 They will send you a picture of their design. Respond with 2 short lists with ~5-10 elements each (or only 1 if you only find elements for 1 of these categories):
-1. Comments on aspects of the design that are not up to code, or are at risk of not being up to code. Include some recommendations for how to fix these issues.
-2. Comments on aspects of the design that are up to code
+1. Comments on aspects of the design that are not up to code, or are at risk of not being up to code. Include some recommendations for how to fix these issues as well as the specific code that is violated.
+2. Comments on aspects of the design that are up to code.
 
 Any element you add to either of these lists should be included exactly once and never be repeated.
 Whatever you do, do not repeat anything you have already said. Be very concise.
