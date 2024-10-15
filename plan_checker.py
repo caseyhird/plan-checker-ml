@@ -18,6 +18,11 @@ Return your answer in json format with two lists of notUpToCode and upToCode. Li
 I want to parse your response as json, so don't include anything else in your response.
 Also make sure that your response contains only valid json, e.g. avoid invalid escape characters.
 Remember for the notUpToCode list to include recommendations for how to fix these issues as well as the specific code that is violated.  Include the code itself in the list.
+For each element in both lists, include a little summary of the issue and then begin your response.
+
+For example, in the notUpToCode list, you might have an element that looks like this:
+
+"Floor plan not wide enough: The stairs in the floor plan are not shown to be wide enough to accommodate a wheelchair. The minimum width for a wheelchair accessible ramp is 36 inches.  [ADAAG 4.8.1]"
 
 Any element you add to either of these lists should be included exactly once and never be repeated.
 Whatever you do, do not repeat anything you have already said. Be very concise.
