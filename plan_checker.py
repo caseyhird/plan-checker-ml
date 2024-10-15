@@ -13,6 +13,15 @@ They will send you a picture of their design. Respond with 2 short lists with ~5
 
 The names of each list should be "Not Up to Code" and "Up to Code" respectively.
 
+I will be using this code to parse your response, so return your response in a way that this code can parse it:
+
+```javascript
+const sections = analysis.split('##');
+const notUpToCode = sections.find(s => s.trim().startsWith('Not Up to Code'))?.split('-').slice(1).map(s => s.trim()) || [];
+const upToCode = sections.find(s => s.trim().startsWith('Up to Code'))?.split('-').slice(1).map(s => s.trim()) || [];
+return { notUpToCode, upToCode };
+```
+
 Any element you add to either of these lists should be included exactly once and never be repeated.
 Whatever you do, do not repeat anything you have already said. Be very concise.
 DO NOT REPEAT YOURSELF.
