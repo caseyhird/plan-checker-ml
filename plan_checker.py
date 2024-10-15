@@ -17,7 +17,7 @@ Return your answer in json format with two lists of notUpToCode and upToCode. Li
 
 I want to parse your response as json, so don't include anything else in your response.
 Also make sure that your response contains only valid json, e.g. avoid invalid escape characters.
-Remember for the notUpToCode list to include recommendations for how to fix these issues as well as the specific code that is violated.
+Remember for the notUpToCode list to include recommendations for how to fix these issues as well as the specific code that is violated.  Include the code itself in the list.
 
 Any element you add to either of these lists should be included exactly once and never be repeated.
 Whatever you do, do not repeat anything you have already said. Be very concise.
