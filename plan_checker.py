@@ -11,21 +11,25 @@ They will send you a picture of their design. Respond with 2 short lists with ~5
 1. Comments on aspects of the design that are not up to code, or are at risk of not being up to code. Include some recommendations for how to fix these issues as well as the specific code that is violated.
 2. Comments on aspects of the design that are up to code.
 
-The names of each list should be "Not Up to Code" and "Up to Code" respectively.
+Return your answer in json format with two lists of notUpToCode and upToCode. Like this:
 
-I will be using this code to parse your response, so return your response in a way that this code can parse it:
+{json_example}
 
-```javascript
-const sections = analysis.split('##');
-const notUpToCode = sections.find(s => s.trim().startsWith('Not Up to Code'))?.split('-').slice(1).map(s => s.trim()) || [];
-const upToCode = sections.find(s => s.trim().startsWith('Up to Code'))?.split('-').slice(1).map(s => s.trim()) || [];
-return { notUpToCode, upToCode };
-```
+I want to parse your response as json, so don't include anything else in your response.
+Also make sure that your response contains only valid json, e.g. avoid invalid escape characters.
 
 Any element you add to either of these lists should be included exactly once and never be repeated.
 Whatever you do, do not repeat anything you have already said. Be very concise.
 DO NOT REPEAT YOURSELF.
 
+"""
+JSON_EXAMPLE = """
+[
+    {
+        "notUpToCode": List[str],
+        "upToCode": List[str],
+    }
+] 
 """
 
 @dataclass
