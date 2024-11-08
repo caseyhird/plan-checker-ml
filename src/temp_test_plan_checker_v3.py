@@ -9,7 +9,7 @@ class MockUploadFile:
     content_type: str
 
 def _create_mock_upload_file(plans_pdf_name: str):
-    with open(f"test/test_data/{plans_pdf_name}", "rb") as f:
+    with open(f"test/test_data/{plans_pdf_name}.pdf", "rb") as f:
         file_content = f.read()
         return MockUploadFile(
             filename=plans_pdf_name,
@@ -21,25 +21,27 @@ def _parse_codes_html():
     with open("test/test_data/codes/sample.html", "r") as f:
         return f.read()
     
-def _read_codes_txt():
-    with open("test/test_data/codes/san_francisco-ca-electrical.txt", "r") as f:
+def _read_codes_txt(codes_name: str):
+    with open(f"test/test_data/codes/{codes_name}.txt", "r") as f:
         return f.read()
 
-def _save_analysis_results(result: str, plans_pdf_name: str):
+def _save_analysis_results(result: str, plans_name: str, codes_name: str):
     # print(f" Found {len(result)} results")
     # for i, r in enumerate(result[:2]):
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    with open(f"analysis_{timestamp}_{plans_pdf_name}.txt", "w") as f:
+    with open(f"analysis_{timestamp}_{plans_name}_{codes_name}.txt", "w") as f:
         f.write(result)
 
 def test_check_plan():
     from time import time
     start_time = time()
-    plans_pdf_name = "plans_REV2_60_Carmelita.pdf"
-    file = _create_mock_upload_file(plans_pdf_name)
-    codes_text = _read_codes_txt()
-    analysis = check_plan(file, codes_text, plans_pdf_name)
-    _save_analysis_results(analysis, plans_pdf_name)
+
+    plans_name = "plans_5214DiamnondHts"
+    codes_name = "san_francisco-ca-green"
+    file = _create_mock_upload_file(plans_name)
+    codes_text = _read_codes_txt(codes_name)
+    analysis = check_plan(file, codes_text, plans_name)
+    _save_analysis_results(analysis, plans_name, codes_name)
     end_time = time()
     print(f"Time taken: {(end_time - start_time):.3f} seconds")
 
