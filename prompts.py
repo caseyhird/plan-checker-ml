@@ -36,18 +36,19 @@ Here is a summary of a proposed project:
 
 For each requirement (1) determine whether this requirement must be met by the project, (2) determine whether the requirement is met, not met, or whether more information is needed, (3) and explain your decision.
 
-Respond by taking the above json requirements list, and for each requirement adding a few fields so the resturn value is this json:
+Respond by taking the above json requirements list, and for each requirement adding a few fields so the resturn value is a list of json objects that match this format:
 {requirement_json_example}
 
 “applies” is true if this requirement applies to the project, and false otherwise.
 “complies” is true if the project meets this requirement, false if the project violates this requirement, and null if this requirement does not comply or if there is not sufficient information
 “reason” is a brief (<100 words) explanation of this decision.
 
-This output is going to be used downstream as input to another automated system, so make sure that your response is 100% valid json so it can be parsed correctly, e.g. don't include any '```json' or '```' in your response.
+This output is going to be used downstream as input to another automated system, so make sure that your response is 100% valid json and matches the format exactly so it can be parsed correctly, e.g. don't include any '```json' or '```' in your response.
 
 """
 
 REQUIREMENT_JSON_EXAMPLE = """
+[
 {
 “requirement”: str,
 “source”: str,
@@ -55,4 +56,5 @@ REQUIREMENT_JSON_EXAMPLE = """
 “complies”: ?bool,
 “reason”: str
 }
+]
 """

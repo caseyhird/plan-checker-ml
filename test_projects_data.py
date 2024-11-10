@@ -1,28 +1,8 @@
-from dataclasses import dataclass
+from project import Project
 
-@dataclass
-class PlanInfo:
-    file_path: str
-    address: str
-    description: str
-    zoning_districts: list[str]
-    height_bulk_districts: list[str]
-    special_use_districts: list[str]
-
-    def _to_bullet_points(self, items: list[str]) -> str:
-        return "\n- " + "\n- ".join(items)
-
-    def to_string(self) -> str:
-        result = f"Address: {self.address}\n"
-        result += f"Description: {self.description}\n"
-        result += f"Zoning districts: {self._to_bullet_points(self.zoning_districts)}\n"
-        result += f"Height bulk districts: {self._to_bullet_points(self.height_bulk_districts)}\n"
-        result += f"Special use districts: {self._to_bullet_points(self.special_use_districts)}\n"
-        return result
-
-def get_plan_info(plan_id: str) -> PlanInfo:
+def get_project(project_id: str) -> Project:
     return {
-        "842": PlanInfo(
+        "842": Project(
             file_path="./plans/842_California_plans.pdf",
             address="842 CALIFORNIA ST",
             description=
@@ -59,7 +39,7 @@ def get_plan_info(plan_id: str) -> PlanInfo:
                 "Priority Equity Geographies SUD"
             ]
         ),
-        "3300": PlanInfo(
+        "3300": Project(
             file_path="./plans/3300_Mission_plans.pdf",
             address="3300 MISSION ST",
             description=
@@ -91,7 +71,7 @@ def get_plan_info(plan_id: str) -> PlanInfo:
                 "Fringe Financial Services RUD"
             ]
         ),
-        "60": PlanInfo(
+        "60": Project(
             file_path="./plans/60_Carmelita_plans.pdf",
             address="60 CARMELITA ST",  
             description=
@@ -108,7 +88,7 @@ def get_plan_info(plan_id: str) -> PlanInfo:
                 "Family and Senior Housing Opportunity SUD"
             ]
         ),
-        "2588": PlanInfo(
+        "2588": Project(
             file_path="./plans/2588_Mission_plans.pdf",            
             address="2588 MISSION ST",
             description=
@@ -136,7 +116,7 @@ def get_plan_info(plan_id: str) -> PlanInfo:
                 "Priority Equity Geographies SUD"
             ]
         ),
-        "135": PlanInfo(
+        "135": Project(
             file_path="./plans/135_Kissling_plans.pdf",
             address="135 KISSLING ST",           
             description=
@@ -156,12 +136,12 @@ def get_plan_info(plan_id: str) -> PlanInfo:
                 "Priority Equity Geographies SUD"
             ]
         )
-    }[plan_id]
+    }[project_id]
 
 if __name__ == "__main__":
-    plan_id = "842"  # You can change this to any valid plan_id
-    plan = get_plan_info(plan_id)
-    if plan:
-        print(plan.to_string())
+    project_id = "842"  # You can change this to any valid plan_id
+    project = get_project(project_id)
+    if project:
+        print(project.to_string())
     else:
-        print(f"Plan with ID {plan_id} not found.")
+        print(f"Project with ID {project_id} not found.")

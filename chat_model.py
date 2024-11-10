@@ -1,10 +1,8 @@
-from typing import Type
 from openai import OpenAI
 import json
 import logging
-
-from pydantic import BaseModel
-from test_data.plans_options import get_plan_info
+from fastapi import UploadFile
+from test_projects_data import get_project
 
 class ChatModel:
     def __init__(self):
@@ -33,24 +31,21 @@ class ChatModel:
         self.file_ids.append(file_upload.id)
 
     def get_str_response(self, prompt: str) -> tuple[str, str]:
-        message = {"role": "user", "content": prompt}
-        tools = []
-
-        if self.file_ids:
-            message["attachments"] = [{
-                "file_id": file_id, 
-                "tools": [{"type": "file_search"}]
-            } for file_id in self.file_ids]
-            tools.append({"type": "file_search"})
-
         thread = self.client.beta.threads.create(
-            messages=[message],
-        )
+            messages=[{
+                "role": "user",
+                "content": prompt,
+                "attachments": [{
+                    "file_id": file_id, 
+                    "tools": [{"type": "file_search"}]
+                } for file_id in self.file_ids]
+            },
+        ])
         logging.info(f"Created thread: {thread}")
+        
         run = self.client.beta.threads.runs.create_and_poll(
             thread_id=thread.id, 
             assistant_id=self.assistant_id,
-            tools=tools
         )
         logging.info(f"Created and polled run: {run}")
 
@@ -105,7 +100,7 @@ class ChatModel:
         
 
 if __name__ == "__main__":
-    plan_info = get_plan_info("60")
+    project = get_project("60")
     chat_model = ChatModel()
-    chat_model.upload_file(plan_info.file_path)
-    print(chat_model.get_json_response("I'm working on project 60, 'My new project'. Summarize this in json format."))
+    chat_model.upload_file(project.file_path)
+    print(chat_model.get_json_response("Describe the details of this project in json format. Make sure you only output valid json."))
