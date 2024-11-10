@@ -3,10 +3,10 @@ from typing import List
 import logging
 import sys
 from fastapi.middleware.cors import CORSMiddleware
-from plan_checker import do_ml_plan_check, PlanAnalysisResult
+from pydantic import BaseModel
 from dotenv import load_dotenv
-from utils import file_to_base64
 import os
+from agent import PlansAgent
 
 load_dotenv()
 logging.basicConfig(
@@ -31,18 +31,18 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.post("/analyze-plans")
-async def analyze_plans(files: List[UploadFile] = File(...)) -> PlanAnalysisResult:
-    logging.info(f"Running analyze_plans with {len(files)} files")
+class ProjectInfo(BaseModel):
+    address: str
+    description: str
+    zoning_districts: List[str]
+    height_bulk_districts: List[str]
+    special_use_districts: List[str]
+    plans_file: UploadFile = File(...)
 
-    logging.info(f"Converting images to base64 ...")
-    try:
-        images_base64 = [await file_to_base64(file) for file in files]
-    except Exception as e:
-        logging.error(f"Error converting images to base64: {e}")
-        raise e
+@app.post("/analyze-project")
+async def analyze_project(project_info: ProjectInfo) -> PlanAnalysisResult:
+    logging.info(f"Running analyze_project with {project_info}")
 
-    logging.info(f"Processing images ...")
     try:
         result = await do_ml_plan_check(images_base64)
         logging.info(f"Processed images. Result: {result}")

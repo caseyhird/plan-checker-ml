@@ -36,7 +36,7 @@ Here is a summary of a proposed project:
 
 For each requirement (1) determine whether this requirement must be met by the project, (2) determine whether the requirement is met, not met, or whether more information is needed, (3) and explain your decision.
 
-Respond by taking the above json requirements list, and for each requirement adding this json:
+Respond by taking the above json requirements list, and for each requirement adding a few fields so the resturn value is this json:
 {requirement_json_example}
 
 “applies” is true if this requirement applies to the project, and false otherwise.
@@ -49,6 +49,8 @@ This output is going to be used downstream as input to another automated system,
 
 REQUIREMENT_JSON_EXAMPLE = """
 {
+“requirement”: str,
+“source”: str,
 “applies”: bool,
 “complies”: ?bool,
 “reason”: str

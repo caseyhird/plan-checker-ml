@@ -11,6 +11,7 @@ click==8.1.7
 comm==0.2.2
 debugpy==1.8.7
 decorator==5.1.1
+distro==1.9.0
 dnspython==2.7.0
 email_validator==2.2.0
 executing==2.1.0
@@ -35,6 +36,7 @@ ipykernel==6.29.5
 ipython==8.28.0
 jedi==0.19.1
 Jinja2==3.1.4
+jiter==0.7.0
 jsonpatch==1.33
 jsonpointer==3.0.0
 jupyter_client==8.6.3
@@ -47,6 +49,7 @@ MarkupSafe==3.0.0
 matplotlib-inline==0.1.7
 mdurl==0.1.2
 nest-asyncio==1.6.0
+openai==1.54.3
 orjson==3.10.7
 packaging==24.1
 parso==0.8.4
