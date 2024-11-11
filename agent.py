@@ -6,19 +6,8 @@ from enum import Enum
 from codes_reader import CodesReader
 from chat_model import ChatModel
 from concurrent.futures import ThreadPoolExecutor
+import logging
 
-"""
-Short term todos
-- Use openAI SDK to specify json response format https://platform.openai.com/docs/guides/structured-outputs
-- pre-processed Code quality. Need to make sure codes are specified correctly, e.g. "R" district is recognized as including RH, R2, RM, etc.
-- Error handling
-- requirements prompt. Might say "can't read the file"
-
-Long term todos:
-- nice structure for stored codes
-- another precursor to code prepocessing, e.g. is this repealed?
-- Adjust requirements prompt to avoid repeating output so we can save on tokens
-"""
 
 class ApplicabilityType(Enum):
     FUNDAMENTAL = "fundamental"
@@ -39,7 +28,7 @@ class RequirementResult(BaseModel):
 # TODO: better typing here
 class EvaluationResult(BaseModel):
     type: str
-    result: Union[ApplicabilityResult, list[RequirementResult]]
+    result: Union[ApplicabilityResult, list[RequirementResult], str]
 
 class PlansAgent:
     def __init__(self, project: Project):
@@ -76,22 +65,34 @@ class PlansAgent:
 
     # TODO: maybe use sort of DAG fw (can also specify types more precisely with this)
     def evaluate_code_section(self, code_section: str) -> EvaluationResult:
-        applicability_result = self.check_applicability(code_section, ApplicabilityType.FUNDAMENTAL)
-        if not applicability_result.applicable:
-            return EvaluationResult(type="applicability", result=applicability_result)
+        try:
+            applicability_result = self.check_applicability(code_section, ApplicabilityType.FUNDAMENTAL)
+            if not applicability_result.applicable:
+                return EvaluationResult(type="applicability", result=applicability_result)
 
-        specified_applicability_result = self.check_applicability(code_section, ApplicabilityType.SPECIFIED)
-        if not specified_applicability_result.applicable:
-            return EvaluationResult(type="applicability", result=specified_applicability_result)
-        
-        requirements_result = self.check_requirements(code_section)
-        return EvaluationResult(type="requirements", result=requirements_result)
+            specified_applicability_result = self.check_applicability(code_section, ApplicabilityType.SPECIFIED)
+            if not specified_applicability_result.applicable:
+                return EvaluationResult(type="applicability", result=specified_applicability_result)
+            
+            requirements_result = self.check_requirements(code_section)
+            return EvaluationResult(type="requirements", result=requirements_result)
+        except Exception as e:
+            logging.error(f"Error evaluating code section {code_section}: {e}")
+            return EvaluationResult(type="error", result=str(e))
     
-    def evaluate_code_sections(self, code_sections: list[str], max_workers: int = 5) -> dict[str, EvaluationResult]:
-        with ThreadPoolExecutor(max_workers=max_workers) as executor:
-            futures = {code_section: executor.submit(self.evaluate_code_section, code_section) for code_section in code_sections}
-            results = {code_section: future.result() for code_section, future in futures.items()}
-        return results
+    def evaluate_code_sections_concurrently(self, code_sections: list[str], max_workers: int) -> dict[str, EvaluationResult]:
+        raise NotImplementedError("Not implemented")
+    
+    def evaluate_code_sections_sequentially(self, code_sections: list[str]) -> dict[str, EvaluationResult]:
+        return {code_section: self.evaluate_code_section(code_section) for code_section in code_sections}
+
+    def evaluate_code_sections(self, code_sections: list[str], do_concurrently: bool = False, max_workers: int = 5) -> dict[str, EvaluationResult]:
+        if do_concurrently:
+            return self.evaluate_code_sections_concurrently(code_sections, max_workers)
+        else:
+            return self.evaluate_code_sections_sequentially(code_sections)
+    
+
 
 
 if __name__ == "__main__":

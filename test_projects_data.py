@@ -135,6 +135,17 @@ def get_project(project_id: str) -> Project:
                 "Western SoMa",
                 "Priority Equity Geographies SUD"
             ]
+        ),
+        "5214": Project(
+            file_path="./plans/5214_Diamnond_Height_plans.pdf",
+            address="5214 DIAMOND HEIGHTS BLVD",           
+            description="The Project proposes a 1,358 sf fitness studio in an existing vacant ground floor retail space, DBA Club Pilates. A Conditional Use Authorization for Formula Retail is requested.",
+            zoning_districts=["NC-S - neighborhood commercial, shopping center "],
+            height_bulk_districts=["40-X"],
+            special_use_districts=[
+                "Central Neighborhoods Large Residence ",
+                "Family and Senior Housing Opportunity SUD ",
+            ]
         )
     }[project_id]
 
