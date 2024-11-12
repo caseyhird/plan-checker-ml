@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 import json
 from openai import OpenAI
 import concurrent.futures
+import time
 
 load_dotenv()
 
@@ -87,7 +88,7 @@ class CodesHTMLParser:
                 return int(key[:3])
             except ValueError:
                 return 0
-        return {key: self.sections_map[key] for key in self.sections_map.keys() if to_int(key) > 110 and to_int(key) < 200}
+        return {key: self.sections_map[key] for key in self.sections_map.keys() if to_int(key) >= 200 and to_int(key) < 300}
     
 
     def filter_out_sections(self, keys_to_remove: list[str]) -> None:
@@ -149,12 +150,21 @@ def main():
     print("Getting json from chat model...")
     chat_model = ChatModel()
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+    # TODO: reintroduce concurrency
+    """ with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
         futures = {executor.submit(process_section, section, parser, chat_model): section for section in sections_to_do}
         for future in concurrent.futures.as_completed(futures):
             result = future.result()
             if result['response'] is not None:
-                codes_json.append(result)
+                codes_json.append(result) """
+
+    for section in sections_to_do:
+        result = process_section(section, parser, chat_model)
+        if result['response'] is not None:
+            codes_json.append(result)
+        if result.get('error', None) is not None and 'rate_limit_exceeded' in result['error']:
+            # sleep 5 seconds
+            time.sleep(5)
 
     print("Writing to json file...")
     with open(CODES_JSON_PATH, 'w') as f:
