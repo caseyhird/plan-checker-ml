@@ -179,6 +179,32 @@ def get_project(project_id: str) -> Project:
                 "Oceanview Large Residence",
                 "Family and Senior Housing Opportunity SUD",
             ]
+        ),
+        "400:1": Project(
+            file_path="./plans/400_Guerrero_plans_7_12.pdf",
+            address="400 GUERRERO ST",           
+            description="The Project proposes Lube Bay conversion into C-store. Interior remodel expansion of existing sale area. install new food & beverage equipment. New sales area food cabinet equipment.",
+            zoning_districts=["NCT - valencia street neighborhood commercial transit"],
+            height_bulk_districts=["40-X"],
+            special_use_districts=[
+                "Within 1/4 Mile of the Fringe Financial Services RUD",
+                "Within 1/4 Mile of an Existing Fringe Financial Service",
+                "Central Neighborhoods Large Residence",
+                "Priority Equity Geographies SUD"
+            ]
+        ),
+        "400:2": Project(
+            file_path="./plans/400_Guerrero_plans_10_10.pdf",
+            address="400 GUERRERO ST",           
+            description="The Project proposes Lube Bay conversion into C-store. Interior remodel expansion of existing sale area. install new food & beverage equipment. New sales area food cabinet equipment.",
+            zoning_districts=["NCT - valencia street neighborhood commercial transit"],
+            height_bulk_districts=["40-X"],
+            special_use_districts=[
+                "Within 1/4 Mile of the Fringe Financial Services RUD",
+                "Within 1/4 Mile of an Existing Fringe Financial Service",
+                "Central Neighborhoods Large Residence",
+                "Priority Equity Geographies SUD"
+            ]
         )
     }[project_id]
 
