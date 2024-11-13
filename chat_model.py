@@ -31,6 +31,7 @@ class ChatModel:
             # TODO: set shorter expiration
         )
         self.file_ids.append(file_upload.id)
+        return file_upload.id
 
     def _query_assistant(self, prompt: str, assistant_id: str, attachments: list[dict] | None = None) -> tuple[str, str]:
         thread = self.client.beta.threads.create(
