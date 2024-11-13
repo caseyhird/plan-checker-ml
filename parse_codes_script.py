@@ -73,7 +73,7 @@ class CodesHTMLParser:
             if key is not None:
                 self.sections_map[key] = vals
 
-        self.sections_map = self._base_filters()
+        # self.sections_map = self._base_filters()
 
     # Have some hardcoded sections that don't really need to be parsed
     def _base_filters(self) -> dict[str, list[str]]:
@@ -96,6 +96,9 @@ class CodesHTMLParser:
 
     def get_section(self, key: str) -> list[str]:
         return self.sections_map.get(key, [])
+    
+    def get_section_keys(self) -> list[str]:
+        return list(self.sections_map.keys())
 
 class ChatModel:
     def __init__(self):
