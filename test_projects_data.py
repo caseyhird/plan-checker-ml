@@ -146,6 +146,39 @@ def get_project(project_id: str) -> Project:
                 "Central Neighborhoods Large Residence ",
                 "Family and Senior Housing Opportunity SUD ",
             ]
+        ),
+        "1918": Project(
+            file_path="./plans/1918_Powell_plans.pdf",
+            address="1918 POWELL ST",           
+            description="Revised scope of work to not demolish existing one-story garage. Construct a 3-story over basement two-family residence with off-street parking. Legalize legal nonconforming structure in rear through DBI unit verification process.",
+            zoning_districts=["RM-2 - residential- mixed, moderate density"],
+            height_bulk_districts=["40-X"],
+            special_use_districts=[
+                "Telegraph Hill-NB Residential",
+            ]
+        ),
+        "107": Project(
+            file_path="./plans/107_Franconia_plans.pdf",
+            address="107 FRANCONIA STREET",           
+            description="Full demolition of the existing single-story, single-family residence and new construction of a three-story, single-family residence with four bedrooms and 3.5 baths. The project also includes an attached one-bedroom ADU at the first level per Planning Code Section 207.2 (State). The project is located on an upslope lot in the Bernal Heights SUD.",
+            zoning_districts=["RH-1 - residential- house, one family"],
+            height_bulk_districts=["40-X"],
+            special_use_districts=[
+                "Within 1/4 Mile of the Fringe Financial Services RUD",
+                "Bernal Heights",
+            ]
+        ),
+        "263": Project(
+            file_path="./plans/263_Lee_plans.pdf",
+            address="263 LEE AVE",           
+            description="Demolition of an existing church and construction of a new three-story, two-unit residential building with one unit on Level 2 and 1 unit on Level three; and the addition of one ADU on the ground floor per Ordinance No. 162-16.",
+            zoning_districts=["RH-2 - residential- house, two family"],
+            height_bulk_districts=["40-X"],
+            special_use_districts=[
+                "Within 1/4 Mile of an Existing Fringe Financial Service",
+                "Oceanview Large Residence",
+                "Family and Senior Housing Opportunity SUD",
+            ]
         )
     }[project_id]
 

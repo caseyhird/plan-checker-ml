@@ -1,7 +1,8 @@
 import os
 import json
+import sys
 
-
+plans_number = sys.argv[1]
 combined_data = []
     
 for filename in os.listdir('.'):
@@ -11,5 +12,5 @@ for filename in os.listdir('.'):
             data = json.load(file)
             combined_data.extend(data)
 
-with open('example_results_combined.json', 'w') as f:
+with open(f'example_results_combined_{plans_number}.json', 'w') as f:
     json.dump(combined_data, f)

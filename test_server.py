@@ -18,7 +18,12 @@ project = get_project(project_id)
 # The URL where your FastAPI app is running
 url = "http://0.0.0.0:80/analyze-project"
 
-response = requests.post(url, json=project.dict())
+input = {
+    "project": project.model_dump(),
+    "code_section_min": 131,
+    "code_section_max": 199
+}
+response = requests.post(url, json=input)
 
 print(f"Response status code: {response.status_code}")
 print(f"Response text: {response.text}")

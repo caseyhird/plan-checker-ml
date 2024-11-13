@@ -7,7 +7,7 @@ from codes_reader import CodesReader
 from chat_model import ChatModel
 from concurrent.futures import ThreadPoolExecutor
 import logging
-
+import time
 
 class ApplicabilityType(Enum):
     FUNDAMENTAL = "fundamental"
@@ -64,40 +64,52 @@ class PlansAgent:
             raise Exception(f"Error parsing requirement result {json_response} for section {section_number}: {e}")
 
     # TODO: maybe use sort of DAG fw (can also specify types more precisely with this)
-    def evaluate_code_section(self, code_section: str) -> EvaluationResult:
-        try:
-            applicability_result = self.check_applicability(code_section, ApplicabilityType.FUNDAMENTAL)
-            if not applicability_result.applicable:
-                return EvaluationResult(type="applicability", result=applicability_result)
+    def evaluate_code_section(self, code_section: str, num_retries: int) -> EvaluationResult:
+        def try_evaluate():
+            try:
+                applicability_result = self.check_applicability(code_section, ApplicabilityType.FUNDAMENTAL)
+                if not applicability_result.applicable:
+                    return EvaluationResult(type="applicability", result=applicability_result)
 
-            specified_applicability_result = self.check_applicability(code_section, ApplicabilityType.SPECIFIED)
-            if not specified_applicability_result.applicable:
-                return EvaluationResult(type="applicability", result=specified_applicability_result)
-            
-            requirements_result = self.check_requirements(code_section)
-            return EvaluationResult(type="requirements", result=requirements_result)
-        except Exception as e:
-            logging.error(f"Error evaluating code section {code_section}: {e}")
-            return EvaluationResult(type="error", result=str(e))
+                specified_applicability_result = self.check_applicability(code_section, ApplicabilityType.SPECIFIED)
+                if not specified_applicability_result.applicable:
+                    return EvaluationResult(type="applicability", result=specified_applicability_result)
+                
+                requirements_result = self.check_requirements(code_section)
+                return EvaluationResult(type="requirements", result=requirements_result)
+            except Exception as e:
+                logging.error(f"Error evaluating code section {code_section}: {e}")
+                return EvaluationResult(type="error", result=str(e))
+        
+        result = try_evaluate()
+        num_retries -= 1
+        while result.type == "error" and num_retries > 0:
+            print("Hit error, sleeping")
+            time.sleep(5)
+            result = try_evaluate()
+            num_retries -= 1
+        return result
     
     def evaluate_code_sections_concurrently(self, code_sections: list[str], max_workers: int) -> dict[str, EvaluationResult]:
         raise NotImplementedError("Not implemented")
     
-    def evaluate_code_sections_sequentially(self, code_sections: list[str]) -> dict[str, EvaluationResult]:
-        return {code_section: self.evaluate_code_section(code_section) for code_section in code_sections}
+    def evaluate_code_sections_sequentially(self, code_sections: list[str], num_retries: int) -> dict[str, EvaluationResult]:
+        return {code_section: self.evaluate_code_section(code_section, num_retries) for code_section in code_sections}
 
-    def evaluate_code_sections(self, code_sections: list[str], do_concurrently: bool = False, max_workers: int = 5) -> dict[str, EvaluationResult]:
+    def evaluate_code_sections(self, code_section_min: int, code_section_max: int, num_retries: int = 3, do_concurrently: bool = False, max_workers: int = 5) -> dict[str, EvaluationResult]:
+        sections_to_eval = self.codes_reader.get_section_keys(code_section_min, code_section_max)
+
         if do_concurrently:
-            return self.evaluate_code_sections_concurrently(code_sections, max_workers)
+            # TODO: add retries
+            return self.evaluate_code_sections_concurrently(sections_to_eval, max_workers)
         else:
-            return self.evaluate_code_sections_sequentially(code_sections)
+            return self.evaluate_code_sections_sequentially(sections_to_eval, num_retries)
     
 
 
 
 if __name__ == "__main__":
     import logging 
-    import time
     from test_projects_data import get_project
 
     logging.basicConfig(

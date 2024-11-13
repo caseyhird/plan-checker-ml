@@ -19,4 +19,17 @@ class CodesReader:
     def get_section(self, section_number: str, part: Part) -> str:
         section = [code for code in self.codes_json if code['section'] == section_number][0]
         return section['response'][part.value]
+    
+    def get_section_keys(self, min: int, max: int) -> list[str]:
+        def to_int(key: str) -> int:
+            try:
+                return int(key)
+            except ValueError:
+                pass
+            try:
+                return int(key[:3])
+            except ValueError:
+                return 0
+            
+        return [code['section'] for code in self.codes_json if min <= to_int(code['section']) <= max]
  
