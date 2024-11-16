@@ -49,6 +49,7 @@ MarkupSafe==3.0.0
 matplotlib-inline==0.1.7
 mdurl==0.1.2
 nest-asyncio==1.6.0
+networkx==3.4.2
 openai==1.54.3
 orjson==3.10.7
 packaging==24.1

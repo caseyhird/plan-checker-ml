@@ -1,0 +1,1734 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d1" for="node" attr.name="title" attr.type="string" />
+  <key id="d0" for="node" attr.name="type" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="1">
+      <data key="d0">article</data>
+      <data key="d1">GENERAL ZONING PROVISIONS</data>
+    </node>
+    <node id="101">
+      <data key="d0">section</data>
+      <data key="d1">PURPOSES</data>
+    </node>
+    <node id="101_1">
+      <data key="d0">section</data>
+      <data key="d1">GENERAL PLAN CONSISTENCY AND IMPLEMENTATION</data>
+    </node>
+    <node id="102">
+      <data key="d0">section</data>
+      <data key="d1">Definitions</data>
+    </node>
+    <node id="102_a">
+      <data key="d0">subsection</data>
+      <data key="d1">One Ownership</data>
+    </node>
+    <node id="102_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Open Air Sales</data>
+    </node>
+    <node id="102_c">
+      <data key="d0">subsection</data>
+      <data key="d1">Open Recreation Area</data>
+    </node>
+    <node id="102_d">
+      <data key="d0">subsection</data>
+      <data key="d1">Open Space, Required</data>
+    </node>
+    <node id="102_e">
+      <data key="d0">subsection</data>
+      <data key="d1">Open Use</data>
+    </node>
+    <node id="102_f">
+      <data key="d0">subsection</data>
+      <data key="d1">Ornamental Fencing</data>
+    </node>
+    <node id="102_g">
+      <data key="d0">subsection</data>
+      <data key="d1">Outdoor Activity Area</data>
+    </node>
+    <node id="102_h">
+      <data key="d0">subsection</data>
+      <data key="d1">Parcel Delivery Service</data>
+    </node>
+    <node id="102_i">
+      <data key="d0">subsection</data>
+      <data key="d1">Parking Garage, Private</data>
+    </node>
+    <node id="102_j">
+      <data key="d0">subsection</data>
+      <data key="d1">Parking Garage, Public</data>
+    </node>
+    <node id="102_k">
+      <data key="d0">subsection</data>
+      <data key="d1">Parking Lot, Private</data>
+    </node>
+    <node id="102_l">
+      <data key="d0">subsection</data>
+      <data key="d1">Parking Lot, Public</data>
+    </node>
+    <node id="102_m">
+      <data key="d0">subsection</data>
+      <data key="d1">Passive Outdoor Recreation</data>
+    </node>
+    <node id="102_n">
+      <data key="d0">subsection</data>
+      <data key="d1">PDR Use</data>
+    </node>
+    <node id="102_o">
+      <data key="d0">subsection</data>
+      <data key="d1">Permeable Surface</data>
+    </node>
+    <node id="102_p">
+      <data key="d0">subsection</data>
+      <data key="d1">Pharmacy</data>
+    </node>
+    <node id="102_q">
+      <data key="d0">subsection</data>
+      <data key="d1">Philanthropic Facility</data>
+    </node>
+    <node id="102_r">
+      <data key="d0">subsection</data>
+      <data key="d1">Plan Dimensions</data>
+    </node>
+    <node id="102_s">
+      <data key="d0">subsection</data>
+      <data key="d1">Planning Commission (Commission)</data>
+    </node>
+    <node id="102_t">
+      <data key="d0">subsection</data>
+      <data key="d1">Planning Department (Department)</data>
+    </node>
+    <node id="102_u">
+      <data key="d0">subsection</data>
+      <data key="d1">Post-Secondary Educational Institution</data>
+    </node>
+    <node id="102_v">
+      <data key="d0">subsection</data>
+      <data key="d1">Power Plant</data>
+    </node>
+    <node id="102_w">
+      <data key="d0">subsection</data>
+      <data key="d1">Principal Façades</data>
+    </node>
+    <node id="102_x">
+      <data key="d0">subsection</data>
+      <data key="d1">Principal (or Principally Permitted) Use</data>
+    </node>
+    <node id="102_y">
+      <data key="d0">subsection</data>
+      <data key="d1">Production, Distribution, and Repair (PDR) Use</data>
+    </node>
+    <node id="102_z">
+      <data key="d0">subsection</data>
+      <data key="d1">Public Facility</data>
+    </node>
+    <node id="102_aa">
+      <data key="d0">subsection</data>
+      <data key="d1">Public Transportation Facility</data>
+    </node>
+    <node id="102_ab">
+      <data key="d0">subsection</data>
+      <data key="d1">Public Utilities Yard</data>
+    </node>
+    <node id="102_ac">
+      <data key="d0">subsection</data>
+      <data key="d1">Rear Façade</data>
+    </node>
+    <node id="102_ad">
+      <data key="d0">subsection</data>
+      <data key="d1">Recreation</data>
+    </node>
+    <node id="102_ae">
+      <data key="d0">subsection</data>
+      <data key="d1">Religious Institution</data>
+    </node>
+    <node id="102_af">
+      <data key="d0">subsection</data>
+      <data key="d1">Replacement of Use</data>
+    </node>
+    <node id="102_ag">
+      <data key="d0">subsection</data>
+      <data key="d1">Required Open Space</data>
+    </node>
+    <node id="102_ah">
+      <data key="d0">subsection</data>
+      <data key="d1">Residential Building</data>
+    </node>
+    <node id="102_ai">
+      <data key="d0">subsection</data>
+      <data key="d1">Residential Care Facility</data>
+    </node>
+    <node id="102_aj">
+      <data key="d0">subsection</data>
+      <data key="d1">Residential Hotel</data>
+    </node>
+    <node id="102_ak">
+      <data key="d0">subsection</data>
+      <data key="d1">Residential Unit</data>
+    </node>
+    <node id="102_al">
+      <data key="d0">subsection</data>
+      <data key="d1">Residential Use</data>
+    </node>
+    <node id="102_am">
+      <data key="d0">subsection</data>
+      <data key="d1">Retail Workspace</data>
+    </node>
+    <node id="102_an">
+      <data key="d0">subsection</data>
+      <data key="d1">Restaurant</data>
+    </node>
+    <node id="102_ao">
+      <data key="d0">subsection</data>
+      <data key="d1">Restaurant, Limited</data>
+    </node>
+    <node id="102_ap">
+      <data key="d0">subsection</data>
+      <data key="d1">Retail Entertainment, Arts and Recreation</data>
+    </node>
+    <node id="102_aq">
+      <data key="d0">subsection</data>
+      <data key="d1">Retail Sales and Service, General</data>
+    </node>
+    <node id="102_ar">
+      <data key="d0">subsection</data>
+      <data key="d1">Retail Use</data>
+    </node>
+    <node id="102_as">
+      <data key="d0">subsection</data>
+      <data key="d1">Sales and Services, Non-Retail</data>
+    </node>
+    <node id="102_at">
+      <data key="d0">subsection</data>
+      <data key="d1">Sales and Services, Retail</data>
+    </node>
+    <node id="102_au">
+      <data key="d0">subsection</data>
+      <data key="d1">San Francisco</data>
+    </node>
+    <node id="102_av">
+      <data key="d0">subsection</data>
+      <data key="d1">School</data>
+    </node>
+    <node id="102_aw">
+      <data key="d0">subsection</data>
+      <data key="d1">Senior Housing</data>
+    </node>
+    <node id="102_ax">
+      <data key="d0">subsection</data>
+      <data key="d1">Service, Ambulance</data>
+    </node>
+    <node id="102_ay">
+      <data key="d0">subsection</data>
+      <data key="d1">Service, Business</data>
+    </node>
+    <node id="102_az">
+      <data key="d0">subsection</data>
+      <data key="d1">Service, Financial</data>
+    </node>
+    <node id="102_ba">
+      <data key="d0">subsection</data>
+      <data key="d1">Service, Fringe Financial</data>
+    </node>
+    <node id="102_bb">
+      <data key="d0">subsection</data>
+      <data key="d1">Service, Health</data>
+    </node>
+    <node id="102_bc">
+      <data key="d0">subsection</data>
+      <data key="d1">Service, Limited Financial</data>
+    </node>
+    <node id="102_bd">
+      <data key="d0">subsection</data>
+      <data key="d1">Service, Motor Vehicle Tow</data>
+    </node>
+    <node id="102_be">
+      <data key="d0">subsection</data>
+      <data key="d1">Service, Non-Retail Professional</data>
+    </node>
+    <node id="102_bf">
+      <data key="d0">subsection</data>
+      <data key="d1">Service, Parcel Delivery</data>
+    </node>
+    <node id="102_bg">
+      <data key="d0">subsection</data>
+      <data key="d1">Service, Personal</data>
+    </node>
+    <node id="102_bh">
+      <data key="d0">subsection</data>
+      <data key="d1">Service, Retail Professional</data>
+    </node>
+    <node id="102_bi">
+      <data key="d0">subsection</data>
+      <data key="d1">Shipyard</data>
+    </node>
+    <node id="102_bj">
+      <data key="d0">subsection</data>
+      <data key="d1">Single Room Occupancy (SRO) Unit</data>
+    </node>
+    <node id="102_bk">
+      <data key="d0">subsection</data>
+      <data key="d1">Small Enterprise Workspace (S.E.W.)</data>
+    </node>
+    <node id="102_bl">
+      <data key="d0">subsection</data>
+      <data key="d1">Social Service or Philanthropic Facility</data>
+    </node>
+    <node id="102_bm">
+      <data key="d0">subsection</data>
+      <data key="d1">SOMA</data>
+    </node>
+    <node id="102_bn">
+      <data key="d0">subsection</data>
+      <data key="d1">Specialty Grocery</data>
+    </node>
+    <node id="102_bo">
+      <data key="d0">subsection</data>
+      <data key="d1">Sports Stadium</data>
+    </node>
+    <node id="102_bp">
+      <data key="d0">subsection</data>
+      <data key="d1">Storage, Commercial</data>
+    </node>
+    <node id="102_bq">
+      <data key="d0">subsection</data>
+      <data key="d1">Storage, Self</data>
+    </node>
+    <node id="102_br">
+      <data key="d0">subsection</data>
+      <data key="d1">Storage, Volatile Materials</data>
+    </node>
+    <node id="102_bs">
+      <data key="d0">subsection</data>
+      <data key="d1">Storage, Wholesale</data>
+    </node>
+    <node id="102_bt">
+      <data key="d0">subsection</data>
+      <data key="d1">Storage Yard</data>
+    </node>
+    <node id="102_bu">
+      <data key="d0">subsection</data>
+      <data key="d1">Story</data>
+    </node>
+    <node id="102_bv">
+      <data key="d0">subsection</data>
+      <data key="d1">Street</data>
+    </node>
+    <node id="102_bw">
+      <data key="d0">subsection</data>
+      <data key="d1">Structural Alterations</data>
+    </node>
+    <node id="102_bx">
+      <data key="d0">subsection</data>
+      <data key="d1">Structure</data>
+    </node>
+    <node id="102_by">
+      <data key="d0">subsection</data>
+      <data key="d1">Student Housing</data>
+    </node>
+    <node id="102_bz">
+      <data key="d0">subsection</data>
+      <data key="d1">Temporary Cannabis Sales</data>
+    </node>
+    <node id="102_ca">
+      <data key="d0">subsection</data>
+      <data key="d1">Tobacco Paraphernalia Establishment</data>
+    </node>
+    <node id="102_cb">
+      <data key="d0">subsection</data>
+      <data key="d1">Trade Office</data>
+    </node>
+    <node id="102_cc">
+      <data key="d0">subsection</data>
+      <data key="d1">Trade School</data>
+    </node>
+    <node id="102_cd">
+      <data key="d0">subsection</data>
+      <data key="d1">Trade Shop</data>
+    </node>
+    <node id="102_ce">
+      <data key="d0">subsection</data>
+      <data key="d1">Treasurer</data>
+    </node>
+    <node id="102_cf">
+      <data key="d0">subsection</data>
+      <data key="d1">Truck Terminal</data>
+    </node>
+    <node id="102_cg">
+      <data key="d0">subsection</data>
+      <data key="d1">Urban Agriculture</data>
+    </node>
+    <node id="102_ch">
+      <data key="d0">subsection</data>
+      <data key="d1">Use</data>
+    </node>
+    <node id="102_ci">
+      <data key="d0">subsection</data>
+      <data key="d1">Use Characteristic</data>
+    </node>
+    <node id="102_cj">
+      <data key="d0">subsection</data>
+      <data key="d1">Use Size (Non-Residential)</data>
+    </node>
+    <node id="102_ck">
+      <data key="d0">subsection</data>
+      <data key="d1">Utility and Infrastructure</data>
+    </node>
+    <node id="102_cl">
+      <data key="d0">subsection</data>
+      <data key="d1">Utility Installation</data>
+    </node>
+    <node id="102_cm">
+      <data key="d0">subsection</data>
+      <data key="d1">Variance</data>
+    </node>
+    <node id="102_cn">
+      <data key="d0">subsection</data>
+      <data key="d1">Vehicle Storage Garage</data>
+    </node>
+    <node id="102_co">
+      <data key="d0">subsection</data>
+      <data key="d1">Vehicle Storage Lot</data>
+    </node>
+    <node id="102_cp">
+      <data key="d0">subsection</data>
+      <data key="d1">Vehicular Use Area</data>
+    </node>
+    <node id="102_cq">
+      <data key="d0">subsection</data>
+      <data key="d1">Waiver Agreement</data>
+    </node>
+    <node id="102_cr">
+      <data key="d0">subsection</data>
+      <data key="d1">Walk-Up Facility</data>
+    </node>
+    <node id="102_cs">
+      <data key="d0">subsection</data>
+      <data key="d1">Wholesale Sales</data>
+    </node>
+    <node id="102_ct">
+      <data key="d0">subsection</data>
+      <data key="d1">Width of a Street or Alley</data>
+    </node>
+    <node id="102_cu">
+      <data key="d0">subsection</data>
+      <data key="d1">Wireless Telecommunications Services (WTS) Facility</data>
+    </node>
+    <node id="102_cv">
+      <data key="d0">subsection</data>
+      <data key="d1">Wireless Telecommunications Services (WTS) Facility, Macro</data>
+    </node>
+    <node id="102_cw">
+      <data key="d0">subsection</data>
+      <data key="d1">Wireless Telecommunications Services (WTS) Facility, Micro</data>
+    </node>
+    <node id="102_cx">
+      <data key="d0">subsection</data>
+      <data key="d1">Wireless Telecommunications Services Facility, Temporary</data>
+    </node>
+    <node id="121">
+      <data key="d0">section</data>
+      <data key="d1">NONCONFORMING USES</data>
+    </node>
+    <node id="121_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Abandonment and Re-establishment</data>
+    </node>
+    <node id="121_b">
+      <data key="d0">subsection</data>
+      <data key="d1">District Use Size Maximum</data>
+    </node>
+    <node id="121_b_1">
+      <data key="d0">subsection</data>
+      <data key="d1">Chinatown Visitor Retail</data>
+    </node>
+    <node id="121_b_2">
+      <data key="d0">subsection</data>
+      <data key="d1">Chinatown Residential Neighborhood Commercial</data>
+    </node>
+    <node id="121_b_3">
+      <data key="d0">subsection</data>
+      <data key="d1">Chinatown Community Business</data>
+    </node>
+    <node id="121.6">
+      <data key="d0">section</data>
+      <data key="d1">LARGE-SCALE RETAIL USES</data>
+    </node>
+    <node id="121.7">
+      <data key="d0">section</data>
+      <data key="d1">RESTRICTION OF LOT MERGERS IN CERTAIN DISTRICTS</data>
+    </node>
+    <node id="121.9">
+      <data key="d0">section</data>
+      <data key="d1">SUBDIVISION OF LARGE LOTS, PDR DISTRICTS</data>
+    </node>
+    <node id="122">
+      <data key="d0">section</data>
+      <data key="d1">HEIGHT AND BULK LIMITATIONS</data>
+    </node>
+    <node id="123">
+      <data key="d0">section</data>
+      <data key="d1">MAXIMUM FLOOR AREA RATIO</data>
+    </node>
+    <node id="124">
+      <data key="d0">section</data>
+      <data key="d1">BASIC FLOOR AREA RATIO</data>
+    </node>
+    <node id="124.1">
+      <data key="d0">section</data>
+      <data key="d1">FLOOR AREA RATIO EXCEPTIONS: CHINATOWN</data>
+    </node>
+    <node id="125">
+      <data key="d0">section</data>
+      <data key="d1">FLOOR AREA PREMIUMS, DISTRICTS OTHER THAN NC, C-3 AND MIXED USE</data>
+    </node>
+    <node id="127">
+      <data key="d0">section</data>
+      <data key="d1">TRANSFER OF PERMITTED BASIC GROSS FLOOR AREA</data>
+    </node>
+    <node id="128">
+      <data key="d0">section</data>
+      <data key="d1">TRANSFER OF DEVELOPMENT RIGHTS IN C-3 DISTRICTS</data>
+    </node>
+    <node id="130">
+      <data key="d0">section</data>
+      <data key="d1">YARD AND SETBACK REQUIREMENTS, GENERAL</data>
+    </node>
+    <node id="131">
+      <data key="d0">section</data>
+      <data key="d1">LEGISLATED SETBACK LINES</data>
+    </node>
+    <node id="132">
+      <data key="d0">section</data>
+      <data key="d1">FRONT SETBACK AREAS IN RTO, RH, AND RM DISTRICTS</data>
+    </node>
+    <node id="132.4">
+      <data key="d0">section</data>
+      <data key="d1">SETBACKS, STREETWALL ARTICULATION, AND TOWER SEPARATION IN THE CENTRAL SOMA SPECIAL USE DISTRICT</data>
+    </node>
+    <node id="132.4_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Purpose</data>
+    </node>
+    <node id="132.4_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Definitions</data>
+    </node>
+    <node id="132.4_c">
+      <data key="d0">subsection</data>
+      <data key="d1">Applicability</data>
+    </node>
+    <node id="132.4_d">
+      <data key="d0">subsection</data>
+      <data key="d1">Controls</data>
+    </node>
+    <node id="132.4_d_1">
+      <data key="d0">subsection</data>
+      <data key="d1">Streetwall</data>
+    </node>
+    <node id="132.4_d_2">
+      <data key="d0">subsection</data>
+      <data key="d1">Setbacks</data>
+    </node>
+    <node id="132.4_d_3">
+      <data key="d0">subsection</data>
+      <data key="d1">Building Separation</data>
+    </node>
+    <node id="133">
+      <data key="d0">section</data>
+      <data key="d1">SIDE YARDS, RH-1(D) DISTRICTS</data>
+    </node>
+    <node id="133_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Minimum side yards</data>
+    </node>
+    <node id="134">
+      <data key="d0">subsection</data>
+      <data key="d1">REAR YARDS IN R, RC, NC, M, CMUO, MUG, MUO, MUR, RED, RED-MX, SPD, UMU, and WMUG DISTRICTS; AND LOT COVERAGE REQUIREMENTS IN C DISTRICTS</data>
+    </node>
+    <node id="134_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Purpose</data>
+    </node>
+    <node id="134_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Applicability</data>
+    </node>
+    <node id="134_c">
+      <data key="d0">subsection</data>
+      <data key="d1">Basic Requirements</data>
+    </node>
+    <node id="134_d">
+      <data key="d0">subsection</data>
+      <data key="d1">Rear Yard Location Requirements</data>
+    </node>
+    <node id="134_h">
+      <data key="d0">subsection</data>
+      <data key="d1">Corner Lots and Lots at Alley Intersections</data>
+    </node>
+    <node id="136">
+      <data key="d0">article</data>
+      <data key="d1">REGULATIONS ON CANOPIES AND MARQUEES</data>
+    </node>
+    <node id="136_a">
+      <data key="d0">section</data>
+      <data key="d1">Canopies</data>
+    </node>
+    <node id="136_a_1">
+      <data key="d0">subsection</data>
+      <data key="d1">General Requirements</data>
+    </node>
+    <node id="136_a_1_A">
+      <data key="d0">subsection</data>
+      <data key="d1">Maximum Dimensions</data>
+    </node>
+    <node id="136_b">
+      <data key="d0">section</data>
+      <data key="d1">Marquees</data>
+    </node>
+    <node id="136_b_1">
+      <data key="d0">subsection</data>
+      <data key="d1">Limited Commercial Uses and NC-1, NCT-1, and CRNC Districts</data>
+    </node>
+    <node id="136_b_2">
+      <data key="d0">subsection</data>
+      <data key="d1">All Other Districts</data>
+    </node>
+    <node id="136_b_2_A">
+      <data key="d0">subsection</data>
+      <data key="d1">Marquee Projecting More than Two-Thirds</data>
+    </node>
+    <node id="136_b_2_B">
+      <data key="d0">subsection</data>
+      <data key="d1">Marquee Projecting Less than Two-Thirds</data>
+    </node>
+    <node id="136_b_2_C">
+      <data key="d0">subsection</data>
+      <data key="d1">Marquee Projecting Less than Four Feet</data>
+    </node>
+    <node id="137">
+      <data key="d0">section</data>
+      <data key="d1">MODIFICATION OF CERTAIN PLAZAS, ARCADES, AND SIDEWALKS</data>
+    </node>
+    <node id="138">
+      <data key="d0">section</data>
+      <data key="d1">PRIVATELY-OWNED PUBLIC OPEN SPACE (POPOS) REQUIREMENTS</data>
+    </node>
+    <node id="138_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Applicability</data>
+    </node>
+    <node id="138_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Amount Required</data>
+    </node>
+    <node id="138_c">
+      <data key="d0">subsection</data>
+      <data key="d1">Location</data>
+    </node>
+    <node id="138_d">
+      <data key="d0">subsection</data>
+      <data key="d1">Types and Standards of Open Space</data>
+    </node>
+    <node id="138_e">
+      <data key="d0">subsection</data>
+      <data key="d1">Approval of Open Space Type and Features</data>
+    </node>
+    <node id="138_1">
+      <data key="d0">section</data>
+      <data key="d1">STREETSCAPE AND PEDESTRIAN IMPROVEMENTS</data>
+    </node>
+    <node id="139">
+      <data key="d0">section</data>
+      <data key="d1">STANDARDS FOR BIRD-SAFE BUILDINGS</data>
+    </node>
+    <node id="140">
+      <data key="d0">section</data>
+      <data key="d1">ALL DWELLING UNITS IN ALL USE DISTRICTS TO FACE ON AN OPEN AREA</data>
+    </node>
+    <node id="140_1">
+      <data key="d0">section</data>
+      <data key="d1">COMMON AREA REQUIREMENT FOR EFFICIENCY DWELLING UNITS WITH REDUCED SQUARE FOOTAGE</data>
+    </node>
+    <node id="141">
+      <data key="d0">section</data>
+      <data key="d1">SCREENING OF ROOFTOP FEATURES IN R, NC, C, M, WMUG, WMUO, RED, RED-MX, SALI AND MIXED USE DISTRICTS</data>
+    </node>
+    <node id="142">
+      <data key="d0">section</data>
+      <data key="d1">SCREENING AND GREENING OF PARKING AND VEHICULAR USE AREAS</data>
+    </node>
+    <node id="143">
+      <data key="d0">section</data>
+      <data key="d1">RESERVED</data>
+    </node>
+    <node id="144">
+      <data key="d0">section</data>
+      <data key="d1">STREET FRONTAGES IN RH, RTO, RTO-M, AND RM DISTRICTS</data>
+    </node>
+    <node id="144_1">
+      <data key="d0">section</data>
+      <data key="d1">MODERATION OF BUILDING FRONTS IN RM-1 AND RM-2 DISTRICTS</data>
+    </node>
+    <node id="145">
+      <data key="d0">section</data>
+      <data key="d1">OUTDOOR ACTIVITY AREAS IN NC DISTRICTS</data>
+    </node>
+    <node id="145_1">
+      <data key="d0">section</data>
+      <data key="d1">STREET FRONTAGES IN NEIGHBORHOOD COMMERCIAL, RESIDENTIAL-COMMERCIAL, COMMERCIAL, AND MIXED USE DISTRICTS</data>
+    </node>
+    <node id="145_2">
+      <data key="d0">section</data>
+      <data key="d1">OUTDOOR ACTIVITY AREAS IN NC DISTRICTS</data>
+    </node>
+    <node id="145.2">
+      <data key="d0">section</data>
+      <data key="d1">MAXIMUM STREET FRONTAGES – CHINATOWN</data>
+    </node>
+    <node id="145.3">
+      <data key="d0">section</data>
+      <data key="d1">REQUIRED GROUND FLOOR COMMERCIAL USES</data>
+    </node>
+    <node id="145.4">
+      <data key="d0">section</data>
+      <data key="d1">GROUND FLOOR STANDARDS IN INDUSTRIAL AND PDR DISTRICTS</data>
+    </node>
+    <node id="146">
+      <data key="d0">section</data>
+      <data key="d1">SUNLIGHT ACCESS TO PUBLIC SIDEWALKS IN C-3 DISTRICTS</data>
+    </node>
+    <node id="147">
+      <data key="d0">section</data>
+      <data key="d1">REDUCTION OF SHADOWS ON CERTAIN PUBLIC OR PUBLICLY ACCESSIBLE OPEN SPACES IN C-3, SOUTH OF MARKET MIXED USE, AND EASTERN NEIGHBORHOODS MIXED USE DISTRICTS</data>
+    </node>
+    <node id="148">
+      <data key="d0">section</data>
+      <data key="d1">REDUCTION OF GROUND-LEVEL WIND CURRENTS IN C-3 DISTRICTS</data>
+    </node>
+    <node id="149">
+      <data key="d0">section</data>
+      <data key="d1">BETTER ROOFS; LIVING ROOF ALTERNATIVE</data>
+    </node>
+    <node id="1.5">
+      <data key="d0">article</data>
+      <data key="d1">TRANSPORTATION, OFF-STREET PARKING, AND LOADING</data>
+    </node>
+    <node id="150">
+      <data key="d0">section</data>
+      <data key="d1">OFF-STREET LOADING REQUIREMENTS</data>
+    </node>
+    <node id="151">
+      <data key="d0">section</data>
+      <data key="d1">SCHEDULE OF REQUIRED OFF-STREET PARKING SPACES</data>
+    </node>
+    <node id="151.1">
+      <data key="d0">section</data>
+      <data key="d1">SCHEDULE OF PERMITTED OFF-STREET PARKING SPACES IN SPECIFIED DISTRICTS</data>
+    </node>
+    <node id="152">
+      <data key="d0">section</data>
+      <data key="d1">SCHEDULE OF REQUIRED OFF-STREET FREIGHT LOADING SPACES IN DISTRICTS OTHER THAN C-3 AND EASTERN NEIGHBORHOODS MIXED USE DISTRICTS</data>
+    </node>
+    <node id="152.1">
+      <data key="d0">section</data>
+      <data key="d1">REQUIRED OFF-STREET FREIGHT LOADING AND SERVICE VEHICLE SPACES IN C-3 AND EASTERN NEIGHBORHOODS MIXED USE DISTRICTS</data>
+    </node>
+    <node id="152.2">
+      <data key="d0">section</data>
+      <data key="d1">ALLOWED OFF-STREET FREIGHT LOADING AND SERVICE VEHICLE SPACES IN DOWNTOWN RESIDENTIAL (DTR) DISTRICTS</data>
+    </node>
+    <node id="153">
+      <data key="d0">section</data>
+      <data key="d1">RULES FOR CALCULATION OF REQUIRED SPACES</data>
+    </node>
+    <node id="154">
+      <data key="d0">section</data>
+      <data key="d1">DIMENSIONS FOR OFF-STREET PARKING, FREIGHT LOADING AND SERVICE VEHICLE SPACES</data>
+    </node>
+    <node id="155">
+      <data key="d0">section</data>
+      <data key="d1">REQUIREMENTS FOR SHOWER FACILITIES AND LOCKERS</data>
+    </node>
+    <node id="155.1">
+      <data key="d0">section</data>
+      <data key="d1">BICYCLE PARKING: DEFINITIONS AND STANDARDS</data>
+    </node>
+    <node id="155.2">
+      <data key="d0">section</data>
+      <data key="d1">BICYCLE PARKING: APPLICABILITY AND REQUIREMENTS FOR SPECIFIC USES</data>
+    </node>
+    <node id="155.3">
+      <data key="d0">section</data>
+      <data key="d1">BICYCLE PARKING REQUIREMENTS FOR CITY-OWNED AND LEASED PROPERTIES</data>
+    </node>
+    <node id="155.4">
+      <data key="d0">section</data>
+      <data key="d1">REQUIREMENTS FOR SHOWER FACILITIES AND LOCKERS</data>
+    </node>
+    <node id="156">
+      <data key="d0">section</data>
+      <data key="d1">PARKING LOTS</data>
+    </node>
+    <node id="161">
+      <data key="d0">section</data>
+      <data key="d1">EXEMPTIONS AND EXCEPTIONS FROM OFF-STREET PARKING, FREIGHT LOADING AND SERVICE VEHICLE REQUIREMENTS</data>
+    </node>
+    <node id="162">
+      <data key="d0">section</data>
+      <data key="d1">TOUR BUS LOADING SPACES IN C-3 DISTRICTS</data>
+    </node>
+    <node id="163">
+      <data key="d0">section</data>
+      <data key="d1">TRANSPORTATION MANAGEMENT PROGRAMS AND TRANSPORTATION BROKERAGE SERVICES IN COMMERCIAL AND MIXED USE DISTRICTS</data>
+    </node>
+    <node id="164">
+      <data key="d0">section</data>
+      <data key="d1">SAN FRANCISCO RESIDENT PLACEMENT AND TRAINING PROGRAM</data>
+    </node>
+    <node id="165">
+      <data key="d0">section</data>
+      <data key="d1">CHILD-CARE PLANS AND CHILD-CARE BROKERAGE SERVICES IN C-3 DISTRICTS</data>
+    </node>
+    <node id="166">
+      <data key="d0">section</data>
+      <data key="d1">CAR SHARING</data>
+    </node>
+    <node id="167">
+      <data key="d0">section</data>
+      <data key="d1">PARKING COSTS SEPARATED FROM HOUSING COSTS IN NEW RESIDENTIAL BUILDINGS</data>
+    </node>
+    <node id="169">
+      <data key="d0">section</data>
+      <data key="d1">TRANSPORTATION DEMAND MANAGEMENT PROGRAM</data>
+    </node>
+    <node id="169.1">
+      <data key="d0">section</data>
+      <data key="d1">FINDINGS</data>
+    </node>
+    <node id="169.2">
+      <data key="d0">section</data>
+      <data key="d1">DEFINITIONS</data>
+    </node>
+    <node id="169.3">
+      <data key="d0">section</data>
+      <data key="d1">APPLICABILITY</data>
+    </node>
+    <node id="169.4">
+      <data key="d0">section</data>
+      <data key="d1">TRANSPORTATION DEMAND MANAGEMENT PLAN REQUIREMENTS</data>
+    </node>
+    <node id="169.5">
+      <data key="d0">section</data>
+      <data key="d1">MONITORING, REPORTING AND COMPLIANCE</data>
+    </node>
+    <node id="169.6">
+      <data key="d0">section</data>
+      <data key="d1">TRANSPORTATION DEMAND MANAGEMENT PROGRAM STANDARDS</data>
+    </node>
+    <node id="151_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Parking Requirements for Various Uses</data>
+    </node>
+    <node id="151_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Excess Residential Parking</data>
+    </node>
+    <node id="151_c">
+      <data key="d0">subsection</data>
+      <data key="d1">Small Residential Projects</data>
+    </node>
+    <node id="152_a">
+      <data key="d0">subsection</data>
+      <data key="d1">General Requirements</data>
+    </node>
+    <node id="152_1">
+      <data key="d0">subsection</data>
+      <data key="d1">REQUIRED OFF-STREET FREIGHT LOADING AND SERVICE VEHICLE SPACES IN C-3 AND EASTERN NEIGHBORHOODS MIXED USE DISTRICTS</data>
+    </node>
+    <node id="152_2">
+      <data key="d0">subsection</data>
+      <data key="d1">ALLOWED OFF-STREET FREIGHT LOADING AND SERVICE VEHICLE SPACES IN DOWNTOWN RESIDENTIAL (DTR) DISTRICTS</data>
+    </node>
+    <node id="155_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Applicability</data>
+    </node>
+    <node id="155_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Effective Date</data>
+    </node>
+    <node id="155_g">
+      <data key="d0">subsection</data>
+      <data key="d1">Parking Pricing Requirements</data>
+    </node>
+    <node id="155_1">
+      <data key="d0">section</data>
+      <data key="d1">BICYCLE PARKING: DEFINITIONS AND STANDARDS</data>
+    </node>
+    <node id="155_2">
+      <data key="d0">section</data>
+      <data key="d1">BICYCLE PARKING: APPLICABILITY AND REQUIREMENTS FOR SPECIFIC USES</data>
+    </node>
+    <node id="155_3">
+      <data key="d0">subsection</data>
+      <data key="d1">BICYCLE PARKING REQUIREMENTS FOR CITY-OWNED AND LEASED PROPERTIES</data>
+    </node>
+    <node id="155_c">
+      <data key="d0">subsection</data>
+      <data key="d1">Requirements</data>
+    </node>
+    <node id="155_d">
+      <data key="d0">subsection</data>
+      <data key="d1">Exemptions</data>
+    </node>
+    <node id="156_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Definition</data>
+    </node>
+    <node id="156_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Conditional Use</data>
+    </node>
+    <node id="156_c">
+      <data key="d0">subsection</data>
+      <data key="d1">Screening</data>
+    </node>
+    <node id="156_d">
+      <data key="d0">subsection</data>
+      <data key="d1">Artificial Lighting</data>
+    </node>
+    <node id="156_e">
+      <data key="d0">subsection</data>
+      <data key="d1">Dead Storage, Dismantling, or Repair</data>
+    </node>
+    <node id="156_f">
+      <data key="d0">subsection</data>
+      <data key="d1">Parking Lots in C-3 and NCT Districts</data>
+    </node>
+    <node id="156_g">
+      <data key="d0">subsection</data>
+      <data key="d1">Interior Landscaping and Street Trees</data>
+    </node>
+    <node id="156_h">
+      <data key="d0">subsection</data>
+      <data key="d1">Extension of Existing Parking Lots in the C-3-O(SD) District</data>
+    </node>
+    <node id="157">
+      <data key="d0">section</data>
+      <data key="d1">[REPEALED]</data>
+    </node>
+    <node id="158">
+      <data key="d0">section</data>
+      <data key="d1">[REPEALED]</data>
+    </node>
+    <node id="159">
+      <data key="d0">section</data>
+      <data key="d1">[REPEALED]</data>
+    </node>
+    <node id="160">
+      <data key="d0">section</data>
+      <data key="d1">[REPEALED]</data>
+    </node>
+    <node id="161_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Topography</data>
+    </node>
+    <node id="161_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Parking or Loading Across Very Wide Sidewalks</data>
+    </node>
+    <node id="161_c">
+      <data key="d0">subsection</data>
+      <data key="d1">Joint Use of Off-Street Parking</data>
+    </node>
+    <node id="161_d">
+      <data key="d0">subsection</data>
+      <data key="d1">Exceptions to Improve Conformity with Setbacks, Yards, Open Space, and Other Requirements of the Code</data>
+    </node>
+    <node id="161_e">
+      <data key="d0">subsection</data>
+      <data key="d1">Freight Loading and Service Vehicle Spaces</data>
+    </node>
+    <node id="161_g">
+      <data key="d0">subsection</data>
+      <data key="d1">Historic Buildings</data>
+    </node>
+    <node id="161_h">
+      <data key="d0">subsection</data>
+      <data key="d1">Landmark and Significant Trees</data>
+    </node>
+    <node id="161_i">
+      <data key="d0">subsection</data>
+      <data key="d1">Geologic Hazards</data>
+    </node>
+    <node id="161_j">
+      <data key="d0">subsection</data>
+      <data key="d1">Protected Street Frontages and Transit Stops</data>
+    </node>
+    <node id="161_k">
+      <data key="d0">subsection</data>
+      <data key="d1">Curbside Transit Lanes and Bikeways</data>
+    </node>
+    <node id="162_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Off-street tour bus loading spaces shall be provided</data>
+    </node>
+    <node id="162_b">
+      <data key="d0">subsection</data>
+      <data key="d1">In recognition of site constraints</data>
+    </node>
+    <node id="163_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Purpose</data>
+    </node>
+    <node id="163_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Applicability</data>
+    </node>
+    <node id="163_c">
+      <data key="d0">subsection</data>
+      <data key="d1">Requirement</data>
+    </node>
+    <node id="164_a">
+      <data key="d0">subsection</data>
+      <data key="d1">The City has determined</data>
+    </node>
+    <node id="164_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Requirement</data>
+    </node>
+    <node id="164_c">
+      <data key="d0">subsection</data>
+      <data key="d1">All such agreements required</data>
+    </node>
+    <node id="164_d">
+      <data key="d0">subsection</data>
+      <data key="d1">In order to ensure</data>
+    </node>
+    <node id="164_e">
+      <data key="d0">subsection</data>
+      <data key="d1">Should the Board of Supervisors determine</data>
+    </node>
+    <node id="165_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Purpose</data>
+    </node>
+    <node id="165_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Requirement</data>
+    </node>
+    <node id="165_c">
+      <data key="d0">subsection</data>
+      <data key="d1">Notice</data>
+    </node>
+    <node id="166_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Findings</data>
+    </node>
+    <node id="166_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Definitions</data>
+    </node>
+    <node id="166_c">
+      <data key="d0">subsection</data>
+      <data key="d1">Generally Permitted</data>
+    </node>
+    <node id="166_d">
+      <data key="d0">subsection</data>
+      <data key="d1">Requirements for Provision of Car-Share Parking Spaces</data>
+    </node>
+    <node id="166_e">
+      <data key="d0">subsection</data>
+      <data key="d1">Substitution for Required Parking</data>
+    </node>
+    <node id="166_f">
+      <data key="d0">subsection</data>
+      <data key="d1">List of Car-Share Projects</data>
+    </node>
+    <node id="166_g">
+      <data key="d0">subsection</data>
+      <data key="d1">Optional Car-Share Spaces</data>
+    </node>
+    <node id="167_a">
+      <data key="d0">subsection</data>
+      <data key="d1">All off-street parking spaces</data>
+    </node>
+    <node id="167_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Exception</data>
+    </node>
+    <node id="168">
+      <data key="d0">section</data>
+      <data key="d1">[REPEALED]</data>
+    </node>
+    <node id="169_a">
+      <data key="d0">subsection</data>
+      <data key="d1">FINDINGS</data>
+    </node>
+    <node id="169_b">
+      <data key="d0">subsection</data>
+      <data key="d1">DEFINITIONS</data>
+    </node>
+    <node id="169_c">
+      <data key="d0">subsection</data>
+      <data key="d1">APPLICABILITY</data>
+    </node>
+    <node id="169_d">
+      <data key="d0">subsection</data>
+      <data key="d1">TRANSPORTATION DEMAND MANAGEMENT PLAN REQUIREMENTS</data>
+    </node>
+    <node id="169_e">
+      <data key="d0">subsection</data>
+      <data key="d1">MONITORING, REPORTING AND COMPLIANCE</data>
+    </node>
+    <node id="169_f">
+      <data key="d0">subsection</data>
+      <data key="d1">TRANSPORTATION DEMAND MANAGEMENT PROGRAM STANDARDS</data>
+    </node>
+    <node id="170">
+      <data key="d0">section</data>
+      <data key="d1">APPLICABILITY OF REQUIREMENTS</data>
+    </node>
+    <node id="171">
+      <data key="d0">section</data>
+      <data key="d1">COMPLIANCE OF USES REQUIRED</data>
+    </node>
+    <node id="172">
+      <data key="d0">section</data>
+      <data key="d1">COMPLIANCE OF STRUCTURES, OPEN SPACES, AND OFF-STREET PARKING AND LOADING REQUIRED</data>
+    </node>
+    <node id="173">
+      <data key="d0">section</data>
+      <data key="d1">COMPLIANCE OF LOTS REQUIRED</data>
+    </node>
+    <node id="174">
+      <data key="d0">section</data>
+      <data key="d1">COMPLIANCE WITH CONDITIONS, STIPULATIONS AND SPECIAL RESTRICTIONS REQUIRED</data>
+    </node>
+    <node id="175">
+      <data key="d0">section</data>
+      <data key="d1">DURATION OF AUTHORIZATION IN THE EASTERN NEIGHBORHOODS</data>
+    </node>
+    <node id="175.1">
+      <data key="d0">section</data>
+      <data key="d1">EFFECTIVE DATE OF THE CENTRAL SOMA ZONING CONTROLS</data>
+    </node>
+    <node id="175.5">
+      <data key="d0">section</data>
+      <data key="d1">APPLICABILITY OF WESTERN SOMA CONTROLS TO PENDING PROJECTS IN THE SALI DISTRICT</data>
+    </node>
+    <node id="175.6">
+      <data key="d0">section</data>
+      <data key="d1">EFFECTIVE DATE OF THE EASTERN NEIGHBORHOODS ZONING CONTROLS</data>
+    </node>
+    <node id="175_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Applicability</data>
+    </node>
+    <node id="175_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Compliance Requirements</data>
+    </node>
+    <node id="176">
+      <data key="d0">subsection</data>
+      <data key="d1">ENFORCEMENT AGAINST VIOLATIONS</data>
+    </node>
+    <node id="176_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Violations Unlawful</data>
+    </node>
+    <node id="176_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Methods of Enforcement</data>
+    </node>
+    <node id="176_c">
+      <data key="d0">subsection</data>
+      <data key="d1">Penalties</data>
+    </node>
+    <node id="176_d">
+      <data key="d0">subsection</data>
+      <data key="d1">Additional Methods of Enforcement</data>
+    </node>
+    <node id="177">
+      <data key="d0">section</data>
+      <data key="d1">LEGITIMIZATION OF CERTAIN MASSAGE ESTABLISHMENTS</data>
+    </node>
+    <node id="178">
+      <data key="d0">section</data>
+      <data key="d1">CONDITIONAL USES</data>
+    </node>
+    <node id="178_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Definition</data>
+    </node>
+    <node id="178_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Continuation</data>
+    </node>
+    <node id="178_c">
+      <data key="d0">subsection</data>
+      <data key="d1">Enlargement, Alteration, or Intensification</data>
+    </node>
+    <node id="179">
+      <data key="d0">subsection</data>
+      <data key="d1">USES LOCATED IN NEIGHBORHOOD COMMERCIAL DISTRICTS</data>
+    </node>
+    <node id="185">
+      <data key="d0">section</data>
+      <data key="d1">CONTINUANCE OF OTHER NONCONFORMING USES</data>
+    </node>
+    <node id="185_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Application</data>
+    </node>
+    <node id="185_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Continuance Period</data>
+    </node>
+    <node id="185_c">
+      <data key="d0">subsection</data>
+      <data key="d1">Removal or Conversion</data>
+    </node>
+    <node id="185_d">
+      <data key="d0">subsection</data>
+      <data key="d1">Extensions</data>
+    </node>
+    <node id="185_e">
+      <data key="d0">subsection</data>
+      <data key="d1">Conditional Use Consideration</data>
+    </node>
+    <node id="186">
+      <data key="d0">section</data>
+      <data key="d1">EXEMPTION OF LIMITED COMMERCIAL AND INDUSTRIAL NONCONFORMING USES IN RH, RM, RTO, AND RED DISTRICTS</data>
+    </node>
+    <node id="186_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Exemption from Termination Provisions</data>
+    </node>
+    <node id="186_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Conditions on Limited Nonconforming Uses</data>
+    </node>
+    <node id="186_c">
+      <data key="d0">subsection</data>
+      <data key="d1">Formula Retail Uses</data>
+    </node>
+    <node id="186_d">
+      <data key="d0">subsection</data>
+      <data key="d1">Street Frontage</data>
+    </node>
+    <node id="186_e">
+      <data key="d0">subsection</data>
+      <data key="d1">Awnings</data>
+    </node>
+    <node id="186_f">
+      <data key="d0">subsection</data>
+      <data key="d1">Termination</data>
+    </node>
+    <node id="186_g">
+      <data key="d0">subsection</data>
+      <data key="d1">Reactivation</data>
+    </node>
+    <node id="186_h">
+      <data key="d0">subsection</data>
+      <data key="d1">Other Applicable Provisions</data>
+    </node>
+    <node id="186.1">
+      <data key="d0">section</data>
+      <data key="d1">EXEMPTION OF NONCONFORMING USES IN NEIGHBORHOOD COMMERCIAL DISTRICTS</data>
+    </node>
+    <node id="186.1_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Expansion</data>
+    </node>
+    <node id="186.1_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Enlargements or Alteration</data>
+    </node>
+    <node id="186.1_c">
+      <data key="d0">subsection</data>
+      <data key="d1">Changes in Use</data>
+    </node>
+    <node id="186.1_d">
+      <data key="d0">subsection</data>
+      <data key="d1">Discontinuance</data>
+    </node>
+    <node id="186.1_e">
+      <data key="d0">subsection</data>
+      <data key="d1">Relocation</data>
+    </node>
+    <node id="187">
+      <data key="d0">section</data>
+      <data key="d1">[REPEALED]</data>
+    </node>
+    <node id="187.1">
+      <data key="d0">section</data>
+      <data key="d1">AUTOMOTIVE SERVICE STATIONS, ELECTRIC VEHICLE CHARGING LOCATIONS, AND GAS STATIONS AS LEGAL NONCONFORMING USES</data>
+    </node>
+    <node id="187.1_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Continuation as a Nonconforming Use</data>
+    </node>
+    <node id="187.1_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Enlargement and Intensification</data>
+    </node>
+    <node id="187.1_c">
+      <data key="d0">subsection</data>
+      <data key="d1">Accessory Uses</data>
+    </node>
+    <node id="189">
+      <data key="d0">section</data>
+      <data key="d1">SUBSTANDARD LOTS OF RECORD: CONSTRUCTION AND OTHER ACTIONS</data>
+    </node>
+    <node id="190">
+      <data key="d0">section</data>
+      <data key="d1">CONVERSION OF MEDICAL CANNABIS DISPENSARIES TO CANNABIS RETAIL ESTABLISHMENTS</data>
+    </node>
+    <node id="190_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Conversion of MCDs with Planning Commission Approval to Cannabis Retail Uses</data>
+    </node>
+    <node id="190_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Establishment of Cannabis Retail Uses at Sites with MCD Applications Pending Before the Planning Commission</data>
+    </node>
+    <node id="190_c">
+      <data key="d0">subsection</data>
+      <data key="d1">All other applications for a change of use</data>
+    </node>
+    <node id="190_d">
+      <data key="d0">subsection</data>
+      <data key="d1">Expiration Date</data>
+    </node>
+    <node id="191">
+      <data key="d0">section</data>
+      <data key="d1">AUTHORIZATION OF TEMPORARY CANNABIS RETAIL USES</data>
+    </node>
+    <node id="191_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Temporary Cannabis Retail Use Definition</data>
+    </node>
+    <node id="191_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Expiration Date</data>
+    </node>
+    <node id="192">
+      <data key="d0">section</data>
+      <data key="d1">LEGITIMIZATION OF CERTAIN LAND USES AT 3150 18TH STREET</data>
+    </node>
+    <node id="192_a">
+      <data key="d0">subsection</data>
+      <data key="d1">Intent</data>
+    </node>
+    <node id="192_b">
+      <data key="d0">subsection</data>
+      <data key="d1">Legitimization Program for Certain Land Uses</data>
+    </node>
+    <node id="192_c">
+      <data key="d0">subsection</data>
+      <data key="d1">Notice</data>
+    </node>
+    <node id="192_d">
+      <data key="d0">subsection</data>
+      <data key="d1">Determination of Applicability</data>
+    </node>
+    <node id="192_e">
+      <data key="d0">subsection</data>
+      <data key="d1">Limitation of Enlargement, Intensification, or Discontinuance</data>
+    </node>
+    <node id="192_f">
+      <data key="d0">subsection</data>
+      <data key="d1">Compliance with Other Requirements of the Planning Code</data>
+    </node>
+    <node id="192_g">
+      <data key="d0">subsection</data>
+      <data key="d1">Sunset; Abandonment of Legitimized Uses</data>
+    </node>
+    <node id="193">
+      <data key="d0">section</data>
+      <data key="d1">CONTINUATION OF LONGSTANDING PLACES OF ENTERTAINMENT</data>
+    </node>
+    <node id="2">
+      <data key="d0">article</data>
+      <data key="d1">USE DISTRICTS</data>
+    </node>
+    <node id="201">
+      <data key="d0">section</data>
+      <data key="d1">CLASSES OF USE DISTRICTS</data>
+    </node>
+    <node id="202">
+      <data key="d0">section</data>
+      <data key="d1">USES PERMITTED BY THIS CODE</data>
+    </node>
+    <node id="202.1">
+      <data key="d0">section</data>
+      <data key="d1">ZONING CONTROL TABLES</data>
+    </node>
+    <node id="202.2">
+      <data key="d0">section</data>
+      <data key="d1">LOCATION AND OPERATING CONDITIONS</data>
+    </node>
+    <node id="1_1">
+      <data key="d0">section</data>
+      <data key="d1">Noise Control</data>
+    </node>
+    <node id="1_2">
+      <data key="d0">section</data>
+      <data key="d1">Pharmacy</data>
+    </node>
+    <node id="1_3">
+      <data key="d0">section</data>
+      <data key="d1">Motel</data>
+    </node>
+    <node id="1_4">
+      <data key="d0">section</data>
+      <data key="d1">Massage Establishments</data>
+    </node>
+    <node id="1_5">
+      <data key="d0">section</data>
+      <data key="d1">Cannabis Retail</data>
+    </node>
+    <node id="1_6">
+      <data key="d0">section</data>
+      <data key="d1">Liquor Stores</data>
+    </node>
+    <node id="1_7">
+      <data key="d0">section</data>
+      <data key="d1">Outdoor Activity Area</data>
+    </node>
+    <node id="1_8">
+      <data key="d0">section</data>
+      <data key="d1">Adult Sex Venue</data>
+    </node>
+    <node id="1_9">
+      <data key="d0">section</data>
+      <data key="d1">Automotive Uses</data>
+    </node>
+    <node id="1_10">
+      <data key="d0">section</data>
+      <data key="d1">Agriculture Use</data>
+    </node>
+    <node id="1_11">
+      <data key="d0">section</data>
+      <data key="d1">Industrial Uses</data>
+    </node>
+    <node id="1_12">
+      <data key="d0">section</data>
+      <data key="d1">Institutional Uses</data>
+    </node>
+    <edge source="1" target="101" />
+    <edge source="1" target="101_1" />
+    <edge source="1" target="102" />
+    <edge source="1" target="121" />
+    <edge source="1" target="121.6" />
+    <edge source="1" target="121.7" />
+    <edge source="1" target="121.9" />
+    <edge source="1" target="122" />
+    <edge source="1" target="123" />
+    <edge source="1" target="124" />
+    <edge source="1" target="124.1" />
+    <edge source="1" target="125" />
+    <edge source="1" target="127" />
+    <edge source="1" target="128" />
+    <edge source="1" target="130" />
+    <edge source="1" target="131" />
+    <edge source="1" target="132" />
+    <edge source="1" target="132.4" />
+    <edge source="1" target="133" />
+    <edge source="1" target="134" />
+    <edge source="1" target="145" />
+    <edge source="1" target="145.2" />
+    <edge source="1" target="145.3" />
+    <edge source="1" target="145.4" />
+    <edge source="1" target="146" />
+    <edge source="1" target="147" />
+    <edge source="1" target="148" />
+    <edge source="1" target="149" />
+    <edge source="1" target="175" />
+    <edge source="1" target="176" />
+    <edge source="1" target="177" />
+    <edge source="1" target="178" />
+    <edge source="1" target="179" />
+    <edge source="1" target="1_1" />
+    <edge source="1" target="1_2" />
+    <edge source="1" target="1_3" />
+    <edge source="1" target="1_4" />
+    <edge source="1" target="1_5" />
+    <edge source="1" target="1_6" />
+    <edge source="1" target="1_7" />
+    <edge source="1" target="1_8" />
+    <edge source="1" target="1_9" />
+    <edge source="1" target="1_10" />
+    <edge source="1" target="1_11" />
+    <edge source="1" target="1_12" />
+    <edge source="102" target="102_a" />
+    <edge source="102" target="102_b" />
+    <edge source="102" target="102_c" />
+    <edge source="102" target="102_d" />
+    <edge source="102" target="102_e" />
+    <edge source="102" target="102_f" />
+    <edge source="102" target="102_g" />
+    <edge source="102" target="102_h" />
+    <edge source="102" target="102_i" />
+    <edge source="102" target="102_j" />
+    <edge source="102" target="102_k" />
+    <edge source="102" target="102_l" />
+    <edge source="102" target="102_m" />
+    <edge source="102" target="102_n" />
+    <edge source="102" target="102_o" />
+    <edge source="102" target="102_p" />
+    <edge source="102" target="102_q" />
+    <edge source="102" target="102_r" />
+    <edge source="102" target="102_s" />
+    <edge source="102" target="102_t" />
+    <edge source="102" target="102_u" />
+    <edge source="102" target="102_v" />
+    <edge source="102" target="102_w" />
+    <edge source="102" target="102_x" />
+    <edge source="102" target="102_y" />
+    <edge source="102" target="102_z" />
+    <edge source="102" target="102_aa" />
+    <edge source="102" target="102_ab" />
+    <edge source="102" target="102_ac" />
+    <edge source="102" target="102_ad" />
+    <edge source="102" target="102_ae" />
+    <edge source="102" target="102_af" />
+    <edge source="102" target="102_ag" />
+    <edge source="102" target="102_ah" />
+    <edge source="102" target="102_ai" />
+    <edge source="102" target="102_aj" />
+    <edge source="102" target="102_ak" />
+    <edge source="102" target="102_al" />
+    <edge source="102" target="102_am" />
+    <edge source="102" target="102_an" />
+    <edge source="102" target="102_ao" />
+    <edge source="102" target="102_ap" />
+    <edge source="102" target="102_aq" />
+    <edge source="102" target="102_ar" />
+    <edge source="102" target="102_as" />
+    <edge source="102" target="102_at" />
+    <edge source="102" target="102_au" />
+    <edge source="102" target="102_av" />
+    <edge source="102" target="102_aw" />
+    <edge source="102" target="102_ax" />
+    <edge source="102" target="102_ay" />
+    <edge source="102" target="102_az" />
+    <edge source="102" target="102_ba" />
+    <edge source="102" target="102_bb" />
+    <edge source="102" target="102_bc" />
+    <edge source="102" target="102_bd" />
+    <edge source="102" target="102_be" />
+    <edge source="102" target="102_bf" />
+    <edge source="102" target="102_bg" />
+    <edge source="102" target="102_bh" />
+    <edge source="102" target="102_bi" />
+    <edge source="102" target="102_bj" />
+    <edge source="102" target="102_bk" />
+    <edge source="102" target="102_bl" />
+    <edge source="102" target="102_bm" />
+    <edge source="102" target="102_bn" />
+    <edge source="102" target="102_bo" />
+    <edge source="102" target="102_bp" />
+    <edge source="102" target="102_bq" />
+    <edge source="102" target="102_br" />
+    <edge source="102" target="102_bs" />
+    <edge source="102" target="102_bt" />
+    <edge source="102" target="102_bu" />
+    <edge source="102" target="102_bv" />
+    <edge source="102" target="102_bw" />
+    <edge source="102" target="102_bx" />
+    <edge source="102" target="102_by" />
+    <edge source="102" target="102_bz" />
+    <edge source="102" target="102_ca" />
+    <edge source="102" target="102_cb" />
+    <edge source="102" target="102_cc" />
+    <edge source="102" target="102_cd" />
+    <edge source="102" target="102_ce" />
+    <edge source="102" target="102_cf" />
+    <edge source="102" target="102_cg" />
+    <edge source="102" target="102_ch" />
+    <edge source="102" target="102_ci" />
+    <edge source="102" target="102_cj" />
+    <edge source="102" target="102_ck" />
+    <edge source="102" target="102_cl" />
+    <edge source="102" target="102_cm" />
+    <edge source="102" target="102_cn" />
+    <edge source="102" target="102_co" />
+    <edge source="102" target="102_cp" />
+    <edge source="102" target="102_cq" />
+    <edge source="102" target="102_cr" />
+    <edge source="102" target="102_cs" />
+    <edge source="102" target="102_ct" />
+    <edge source="102" target="102_cu" />
+    <edge source="102" target="102_cv" />
+    <edge source="102" target="102_cw" />
+    <edge source="102" target="102_cx" />
+    <edge source="121" target="121_a" />
+    <edge source="121" target="121_b" />
+    <edge source="121_b" target="121_b_1" />
+    <edge source="121_b" target="121_b_2" />
+    <edge source="121_b" target="121_b_3" />
+    <edge source="132.4" target="132.4_a" />
+    <edge source="132.4" target="132.4_b" />
+    <edge source="132.4" target="132.4_c" />
+    <edge source="132.4" target="132.4_d" />
+    <edge source="132.4_d" target="132.4_d_1" />
+    <edge source="132.4_d" target="132.4_d_2" />
+    <edge source="132.4_d" target="132.4_d_3" />
+    <edge source="133" target="133_a" />
+    <edge source="134" target="134_a" />
+    <edge source="134" target="134_b" />
+    <edge source="134" target="134_c" />
+    <edge source="134" target="134_d" />
+    <edge source="134" target="134_h" />
+    <edge source="136" target="136_a" />
+    <edge source="136" target="136_b" />
+    <edge source="136" target="137" />
+    <edge source="136" target="138" />
+    <edge source="136_a" target="136_a_1" />
+    <edge source="136_a_1" target="136_a_1_A" />
+    <edge source="136_b" target="136_b_1" />
+    <edge source="136_b" target="136_b_2" />
+    <edge source="136_b_2" target="136_b_2_A" />
+    <edge source="136_b_2" target="136_b_2_B" />
+    <edge source="136_b_2" target="136_b_2_C" />
+    <edge source="138" target="138_a" />
+    <edge source="138" target="138_b" />
+    <edge source="138" target="138_c" />
+    <edge source="138" target="138_d" />
+    <edge source="138" target="138_e" />
+    <edge source="1.5" target="150" />
+    <edge source="1.5" target="151" />
+    <edge source="1.5" target="151.1" />
+    <edge source="1.5" target="152" />
+    <edge source="1.5" target="152.1" />
+    <edge source="1.5" target="152.2" />
+    <edge source="1.5" target="153" />
+    <edge source="1.5" target="154" />
+    <edge source="1.5" target="155" />
+    <edge source="1.5" target="155.1" />
+    <edge source="1.5" target="155.2" />
+    <edge source="1.5" target="155.3" />
+    <edge source="1.5" target="155.4" />
+    <edge source="1.5" target="156" />
+    <edge source="1.5" target="161" />
+    <edge source="1.5" target="162" />
+    <edge source="1.5" target="163" />
+    <edge source="1.5" target="164" />
+    <edge source="1.5" target="165" />
+    <edge source="1.5" target="166" />
+    <edge source="1.5" target="167" />
+    <edge source="1.5" target="169" />
+    <edge source="151" target="151_a" />
+    <edge source="151" target="151_b" />
+    <edge source="152" target="152_a" />
+    <edge source="155" target="155_a" />
+    <edge source="155" target="155_b" />
+    <edge source="155" target="155_g" />
+    <edge source="155" target="155_c" />
+    <edge source="155" target="155_d" />
+    <edge source="156" target="156_a" />
+    <edge source="156" target="156_b" />
+    <edge source="156" target="156_c" />
+    <edge source="156" target="156_d" />
+    <edge source="156" target="156_e" />
+    <edge source="156" target="156_f" />
+    <edge source="156" target="156_g" />
+    <edge source="156" target="156_h" />
+    <edge source="161" target="161_a" />
+    <edge source="161" target="161_b" />
+    <edge source="161" target="161_c" />
+    <edge source="161" target="161_d" />
+    <edge source="161" target="161_e" />
+    <edge source="161" target="161_g" />
+    <edge source="161" target="161_h" />
+    <edge source="161" target="161_i" />
+    <edge source="161" target="161_j" />
+    <edge source="161" target="161_k" />
+    <edge source="162" target="162_a" />
+    <edge source="162" target="162_b" />
+    <edge source="163" target="163_a" />
+    <edge source="163" target="163_b" />
+    <edge source="163" target="163_c" />
+    <edge source="164" target="164_a" />
+    <edge source="164" target="164_b" />
+    <edge source="164" target="164_c" />
+    <edge source="164" target="164_d" />
+    <edge source="164" target="164_e" />
+    <edge source="165" target="165_a" />
+    <edge source="165" target="165_b" />
+    <edge source="165" target="165_c" />
+    <edge source="166" target="166_a" />
+    <edge source="166" target="166_b" />
+    <edge source="166" target="166_c" />
+    <edge source="166" target="166_d" />
+    <edge source="166" target="166_e" />
+    <edge source="166" target="166_f" />
+    <edge source="166" target="166_g" />
+    <edge source="167" target="167_a" />
+    <edge source="167" target="167_b" />
+    <edge source="169" target="169.1" />
+    <edge source="169" target="169.2" />
+    <edge source="169" target="169.3" />
+    <edge source="169" target="169.4" />
+    <edge source="169" target="169.5" />
+    <edge source="169" target="169.6" />
+    <edge source="169" target="169_a" />
+    <edge source="169" target="169_b" />
+    <edge source="169" target="169_c" />
+    <edge source="169" target="169_d" />
+    <edge source="169" target="169_e" />
+    <edge source="169" target="169_f" />
+    <edge source="151_b" target="151_c" />
+    <edge source="175" target="175_a" />
+    <edge source="175" target="175_b" />
+    <edge source="176" target="176_a" />
+    <edge source="176" target="176_b" />
+    <edge source="176" target="176_c" />
+    <edge source="176" target="176_d" />
+    <edge source="178" target="178_a" />
+    <edge source="178" target="178_b" />
+    <edge source="178" target="178_c" />
+    <edge source="185" target="185_a" />
+    <edge source="185" target="185_b" />
+    <edge source="185" target="185_c" />
+    <edge source="185" target="185_d" />
+    <edge source="185" target="185_e" />
+    <edge source="186" target="186_a" />
+    <edge source="186" target="186_b" />
+    <edge source="186" target="186_c" />
+    <edge source="186" target="186_d" />
+    <edge source="186" target="186_e" />
+    <edge source="186" target="186_f" />
+    <edge source="186" target="186_g" />
+    <edge source="186" target="186_h" />
+    <edge source="186.1" target="186.1_a" />
+    <edge source="186.1" target="186.1_b" />
+    <edge source="186.1" target="186.1_c" />
+    <edge source="186.1" target="186.1_d" />
+    <edge source="186.1" target="186.1_e" />
+    <edge source="187.1" target="187.1_a" />
+    <edge source="187.1" target="187.1_b" />
+    <edge source="187.1" target="187.1_c" />
+    <edge source="190" target="190_a" />
+    <edge source="190" target="190_b" />
+    <edge source="190" target="190_c" />
+    <edge source="190" target="190_d" />
+    <edge source="191" target="191_a" />
+    <edge source="191" target="191_b" />
+    <edge source="192" target="192_a" />
+    <edge source="192" target="192_b" />
+    <edge source="192" target="192_c" />
+    <edge source="192" target="192_d" />
+    <edge source="192" target="192_e" />
+    <edge source="192" target="192_f" />
+    <edge source="192" target="192_g" />
+    <edge source="2" target="201" />
+    <edge source="2" target="202" />
+    <edge source="2" target="202.1" />
+    <edge source="2" target="202.2" />
+  </graph>
+</graphml>
