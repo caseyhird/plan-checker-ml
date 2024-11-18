@@ -1,15 +1,21 @@
 import networkx as nx
 from pyvis.network import Network
 import matplotlib.pyplot as plt
+from graph_types import EdgeType
 from indexer import NodeType
 
-file_path = "./codes/sf_planning_codes_graph.graphml"
+file_path = "./graph_agent/indexer_output.graphml"
 graph = nx.read_graphml(file_path)
 
 def print_graph_stats():
     print(f"Num Nodes: {len(graph.nodes)}")
     print()
     print(f"Num Edges: {len(graph.edges)}")
+
+def print_definitions(node_id):
+    ingoing_neighbors = list(graph.successors(node_id))
+    for nei in ingoing_neighbors:
+        print(nei)
 
 def visualize_graph_graphml():
     net = Network(notebook=True)
@@ -57,8 +63,9 @@ def visualize_graph_plt(subgraph, title):
     plt.show()
     
 def visualize_neighbors(node_id):
-    neighbors = list(graph.adj[node_id].keys())
-    subgraph = graph.subgraph(neighbors).copy()
+    ingoing_neighbors = list(graph.predecessors(node_id))
+    outgoing_neighbors = list(graph.successors(node_id))
+    subgraph = graph.subgraph([node_id] + ingoing_neighbors + outgoing_neighbors)
     visualize_graph_plt(subgraph, f"Neighbors of {node_id}")
     
 def print_node_content(node_id):
@@ -75,7 +82,19 @@ if __name__ == "__main__":
     
     # create_and_visualize_subgraph('145.1.b')
     # create_and_visualize_subgraph('145')
-    # create_and_visualize_subgraph('124.1')
+    # create_and_visualize_subgraph('124.1.a')
+    
+    # print_definitions('Entertainment')
+    # visualize_neighbors('5')
+    
+    # print_node_content('5.content.53')
+    
+    
+    definition_edges = [id for id in graph.edges if graph.edges[id].get('type') == EdgeType.DEFINITION.value]
+    print(f"Num definition edges: {len(definition_edges)}")
+    for edge in definition_edges[:10]:
+        print(edge)
+        print(graph.edges[edge])
     
     """ nodes = ['124.a']
     while len(nodes) > 0:
@@ -86,7 +105,7 @@ if __name__ == "__main__":
         neighbors = list(graph.adj[node_id].keys())
         nodes.extend(neighbors) """
         
-    type_counts = {}
+    """ type_counts = {}
     for node in graph.nodes:
         try:
             node_type = graph.nodes[node]['type']
@@ -97,7 +116,7 @@ if __name__ == "__main__":
         except:
             print(f"Node {node} does not have type")
             
-    print(type_counts)
+    print(type_counts) """
     
     # print("Content of 124:")
     # print_node_content('124')
@@ -109,7 +128,6 @@ if __name__ == "__main__":
     # visualize_neighbors(' 124.')
             
 # TODO: 
-# - put table in child node *only* -- adding to current node as well right now (e.g. 124)
-# - Find better visualization
-# - add edges and node types 
-# - get depth 2 children -- e.g. should have 124.f.3 but not 124.3
+# add interpretation edges (e.g. "Planning code - Interpretations" has per-section interpretations)
+# add appendices -- every e.g. appendix "5" (article 10 > "Appendices to article 10") is treated as one big section right now
+# 
