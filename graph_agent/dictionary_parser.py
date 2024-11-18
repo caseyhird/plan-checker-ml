@@ -1,7 +1,6 @@
 from bs4 import BeautifulSoup
 import re
 
-
 # optimized using section 102 of the codes
 class DictionaryParser:
     def __init__(self, file_path: str):
@@ -25,12 +24,18 @@ class DictionaryParser:
 
         return dictionary
 
+    # TODO: a few sections of H still violate this
     def extract_dictionary(self):
-        for div in self.soup.find_all('div'):
-            if div.get('id') and div.get('id').startswith('section'):
-                dictionary = self._extract_dictionary_per_letter(div)
-                print(dictionary)
+        top_level_divs = self.soup.select('body > div')
+        # no Q definitions, so have to skip over this
+        # top_level_divs = top_level_divs[1:17] + top_level_divs[18:-1]
+
+        top_level_divs = top_level_divs[20]
+
+        for div in top_level_divs:
+            dictionary = self._extract_dictionary_per_letter(div)
+            print(dictionary)
 
 if __name__ == "__main__":
-    parser = DictionaryParser("./codes/san_francisco-ca-planning.html")
-    parser.parse()
+    parser = DictionaryParser("./codes/san_francisco-ca-sec102.html")
+    parser.extract_dictionary()
