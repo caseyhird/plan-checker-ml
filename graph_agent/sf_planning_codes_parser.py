@@ -3,16 +3,53 @@ import networkx as nx
 from bs4 import BeautifulSoup, element
 import re
 import networkx as nx
+from graph_types import NodeType, EdgeType
 
 class SFPlanningCodesParser:
-    def __init__(self, file_path: str):
+    def __init__(self, file_path: str, root_node_id: str, graph: nx.DiGraph):
         with open(file_path, "r", encoding="utf-8") as file:
             html_content = file.read()
-
         self.soup = BeautifulSoup(html_content, "html.parser")
-        self.graph = nx.DiGraph()
-        self.root_node_id = "San Francisco Planning"
-        self.graph.add_node(self.root_node_id)
+        
+        self.graph = graph
+        self.root_node_id = root_node_id
+        
+    def _add_section_node(self, node_id: str):
+        """
+        Add a section node to the graph.
+        
+        Locates the appropriate parent node for this section based on its id 
+        and adds the section node to the graph and an edge from the parent to this new node.
+        """
+        # Check that path to this node exists
+        parent_node_id = self.root_node_id
+        period_positions = [i for i, char in enumerate(node_id) if char == "."]
+        for period_pos in period_positions:
+            new_node_id = node_id[:period_pos]
+            if new_node_id not in self.graph.nodes:
+                self.graph.add_node(new_node_id, type=NodeType.SECTION.value)
+                self.graph.add_edge(parent_node_id, new_node_id, type=EdgeType.HIERARCHY.value)
+            parent_node_id = new_node_id
+        self.graph.add_node(node_id, type=NodeType.SECTION.value)
+        self.graph.add_edge(parent_node_id, node_id, type=EdgeType.HIERARCHY.value)
+        
+    def _add_content_node(self, parent_node_id: str, content: str):
+        """
+        Add a content node to the graph beneath the given parent node.
+        
+        Assigns a new id to this content node based on the number of existing content nodes
+        beneath this parent node.
+        """
+        # check for existing content nodes as children of this parent
+        existing_content_nodes = [n for n in self.graph.neighbors(parent_node_id) if self.graph.nodes[n]["type"] == NodeType.CONTENT.value]
+        if len(existing_content_nodes) > 0:
+            max_index = max([int(n.split(".")[-1]) for n in existing_content_nodes])
+            new_index = max_index + 1
+        else:
+            new_index = 0
+        node_id = f"{parent_node_id}.content.{new_index}"
+        self.graph.add_node(node_id, type=NodeType.CONTENT.value, content=content)
+        self.graph.add_edge(parent_node_id, node_id, type=EdgeType.CONTENT.value)
         
     class SubSectionType(Enum):
         TOP_LEVEL = 0
@@ -22,6 +59,12 @@ class SFPlanningCodesParser:
         ROMAN_NUMERAL = 4
         
     def _get_subsection_type(self, text: str) -> tuple[int, str]:
+        """
+        Identify the type of subsection based on the given text.
+        
+        Does so by checking for a prefix matching either
+        "(<lower case letter>)", "(<number>)", "(<upper case letter>)", or "(<roman numeral>)"
+        """
         # if starts with lower case letter
         if match := re.match(r"^\([a-z]\)\s.", text):
             return self.SubSectionType.LOWER_CASE, match.group(0).strip()[1:-1]
@@ -38,12 +81,19 @@ class SFPlanningCodesParser:
             return None, None
     
     def _get_content(self, text: str) -> str:
+        """
+        Extracts the content from the given text by removing any prefix that matches
+        "(<lower case letter>)", "(<number>)", "(<upper case letter>)", or "(<roman numeral>)"
+        """
         if text[0] == "(":
             end_parenthesis = text.find(")")
             return text[end_parenthesis+1:].strip()
         return text.strip()
     
     def _parse_section_header(self, text: str) -> tuple[str, str]:
+        """
+        Parses the given text to extract the section number and the remaining content.
+        """
         match = re.match(r"^SEC\. \d+(\.\d+)?\.", text)
         if match:
             section_number = match.group(0)[4:]  # Extract the matched part
@@ -53,7 +103,15 @@ class SFPlanningCodesParser:
             return None, None
         
     def _is_section_end(self, text: str) -> bool:
-        return "(Added by Ord." in text or "Amended by Ord." in text or "amended by Ord." in text
+        """
+        Checks if the given text indicates the end of a section.
+        """
+        return (
+            "(Added by Ord." in text or
+            "Amended by Ord." in text or
+            "amended by Ord." in text or
+            "AMENDMENT HISTORY" in text
+        )
     
     def _clean_table(self, table: element.Tag) -> str | None:
         """
@@ -95,13 +153,16 @@ class SFPlanningCodesParser:
         return str(table)
     
     def _get_node_id(self, stack: list[tuple[int, str]]) -> str:
+        """
+        Generates a unique id for a node based on the given stack of subsection types and ids.
+        """
         return ".".join([item[1] for item in stack])
 
     def parse(self) -> None:
         # find all div tags that are 1 level beneath body
         top_level_divs = self.soup.select('body > div')
         for section in list(top_level_divs):
-            # loop until we find first child div with text
+            # Step 1: Find the section title
             children = list(section.children)
             children_pos = 0
             while children_pos < len(children) and children[children_pos].text.strip() == "":
@@ -113,72 +174,60 @@ class SFPlanningCodesParser:
                 continue
             if "[REPEALED.]" in section_title:
                 continue
+            self._add_section_node(section_number)
             
-            # Create section node
-            self.graph.add_node(section_number)
-            # account for being under another section
-            # if we have 2 periods in section_number, get item up to and including first period
-            if section_number.find(".") != -1:
-                period_pos = section_number.find(".")
-                base_section_number = section_number[:period_pos]
-                self.graph.add_edge(base_section_number, section_number)
-            else:
-                self.graph.add_edge(self.root_node_id, section_number)
-            
+            # Step 2: Add all the children of this section
             section_stack = [(self.SubSectionType.TOP_LEVEL, section_number)]
-            # Continue the loop through this section and check all children
             while children_pos < len(children):
                 element = children[children_pos]
                 children_pos += 1
                 
-                # Search for tables within the current element
+                # Case 1: Element contains tables
                 tables = element.find_all("table")
                 for i, table in enumerate(tables):
                     table_content = self._clean_table(table)
                     if table_content is None:
                         continue
                     parent_node_id = self._get_node_id(section_stack)
-                    table_node_id = f"{parent_node_id}.table.{i}"
-                    self.graph.add_node(table_node_id, content=table_content)
-                    self.graph.add_edge(parent_node_id, table_node_id)
-                # don't want ot add table as plain text too
+                    self._add_content_node(parent_node_id, table_content)
+                # If we had tables, skip the rest of the loop
                 if len(tables) > 0:
                     continue
 
+                # Case 2: Element contains text
                 text = element.text.strip()
                 if len(text) == 0:
                     continue
                 if self._is_section_end(text):
+                    # Break out of top level loop
+                    children_pos = len(children)
                     continue
                 
                 content = self._get_content(text)
                 if len(content) == 0:
                     continue
                 
-                # Identify subsection for this block of text
+                # Step 3: Identify subsection for this block of text
                 subsection_type, subsection_id = self._get_subsection_type(text)
                 if subsection_type is None:
-                    current_node_id = self._get_node_id(section_stack)
-                    if self.graph.nodes[current_node_id].get("content") is None:
-                        self.graph.nodes[current_node_id]["content"] = content
-                    else:
-                        self.graph.nodes[current_node_id]["content"] += content
-                    continue
-                # Adjust stack if needed
-                # If stack has an item of the same type, pop this and everything above it
-                for i, stack_item in enumerate(section_stack):
-                    if stack_item[0] == subsection_type:
-                        section_stack = section_stack[:i]
-                        break
-                
-                parent_node_id = self._get_node_id(section_stack)
-                section_stack.append((subsection_type, subsection_id))
-                new_node_id = self._get_node_id(section_stack)
-                self.graph.add_node(new_node_id, content=content)
-                self.graph.add_edge(parent_node_id, new_node_id)
+                    parent_node_id = self._get_node_id(section_stack)
+                    self._add_content_node(parent_node_id, content)
+                else:
+                    # Need to add a new section node
+                    for i, stack_item in enumerate(section_stack):
+                        if stack_item[0] == subsection_type:
+                            section_stack = section_stack[:i]
+                            break
+                    
+                    section_stack.append((subsection_type, subsection_id))
+                    new_section_node_id = self._get_node_id(section_stack)
+                    self._add_section_node(new_section_node_id)
+                    self._add_content_node(new_section_node_id, content)
 
 if __name__ == "__main__":
-    parser = SFPlanningCodesParser("./codes/san_francisco-ca-planning.html")
+    graph = nx.DiGraph()
+    graph.add_node("San Francisco Planning", type=NodeType.SECTION.value)
+    parser = SFPlanningCodesParser("./codes/san_francisco-ca-planning.html", "San Francisco Planning", graph)
     parser.parse()
     # save graph to file
-    nx.write_graphml(parser.graph, "./codes/sf_planning_codes_graph.graphml")
+    nx.write_graphml(graph, "./codes/sf_planning_codes_graph.graphml")

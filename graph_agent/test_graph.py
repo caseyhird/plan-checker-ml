@@ -1,6 +1,7 @@
 import networkx as nx
 from pyvis.network import Network
 import matplotlib.pyplot as plt
+from indexer import NodeType
 
 file_path = "./codes/sf_planning_codes_graph.graphml"
 graph = nx.read_graphml(file_path)
@@ -26,6 +27,8 @@ def print_node_dfs(start_node_id):
     next_node_id = start_node_id
     while next_node_id != '':
         print(next_node_id)
+        print_node_content(next_node_id)
+        print("\n\n")
         neighbors = list(graph.adj[next_node_id].items())
         if len(neighbors) > 0:
             next_node_id = neighbors[0][0]
@@ -60,14 +63,41 @@ def visualize_neighbors(node_id):
     
 def print_node_content(node_id):
     node = graph.nodes[node_id]
-    print(node['content'])
-    
+    if node['type'] == NodeType.CONTENT.value:
+        print(node['content'])
+    elif node['type'] == NodeType.DEFINITION.value:
+        print(node['definition'])
+    else:
+        print(f"Node {node_id} does not have content")
 if __name__ == "__main__":
     # print_graph_stats()
-    # print_node_dfs('124')
+    # print_node_dfs('145')
     
-    # create_and_visualize_subgraph('145.1')
-    create_and_visualize_subgraph('145')
+    # create_and_visualize_subgraph('145.1.b')
+    # create_and_visualize_subgraph('145')
+    # create_and_visualize_subgraph('124.1')
+    
+    """ nodes = ['124.a']
+    while len(nodes) > 0:
+        node_id = nodes.pop()
+        print(node_id)
+        print_node_content(node_id)
+        print("\n\n")
+        neighbors = list(graph.adj[node_id].keys())
+        nodes.extend(neighbors) """
+        
+    type_counts = {}
+    for node in graph.nodes:
+        try:
+            node_type = graph.nodes[node]['type']
+            if node_type in type_counts:
+                type_counts[node_type] += 1
+            else:
+                type_counts[node_type] = 1
+        except:
+            print(f"Node {node} does not have type")
+            
+    print(type_counts)
     
     # print("Content of 124:")
     # print_node_content('124')
