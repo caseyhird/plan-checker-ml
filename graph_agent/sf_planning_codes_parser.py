@@ -22,7 +22,6 @@ class SFPlanningCodesParser:
         ROMAN_NUMERAL = 4
         
     def _get_subsection_type(self, text: str) -> tuple[int, str]:
-        id = None
         # if starts with lower case letter
         if match := re.match(r"^\([a-z]\)\s.", text):
             return self.SubSectionType.LOWER_CASE, match.group(0).strip()[1:-1]
@@ -49,7 +48,7 @@ class SFPlanningCodesParser:
         if match:
             section_number = match.group(0)[4:]  # Extract the matched part
             remaining_content = text[match.end():]  # Extract the rest of the string
-            return section_number, remaining_content.strip()
+            return section_number.strip()[:-1], remaining_content.strip()
         else:
             return None, None
         
@@ -94,10 +93,10 @@ class SFPlanningCodesParser:
 
         # Return the cleaned table as a string
         return str(table)
-
     
-    # TODO: Need to find some way of parsing out tables, e.g. 124, 136
-    # identify with table or scrolltable tags. Get title from div at beginning. Content in tr tags
+    def _get_node_id(self, stack: list[tuple[int, str]]) -> str:
+        return ".".join([item[1] for item in stack])
+
     def parse(self) -> None:
         # find all div tags that are 1 level beneath body
         top_level_divs = self.soup.select('body > div')
@@ -119,8 +118,9 @@ class SFPlanningCodesParser:
             self.graph.add_node(section_number)
             # account for being under another section
             # if we have 2 periods in section_number, get item up to and including first period
-            if section_number.count(".") == 2:
-                base_section_number = section_number.split(".")[0] + "."
+            if section_number.find(".") != -1:
+                period_pos = section_number.find(".")
+                base_section_number = section_number[:period_pos]
                 self.graph.add_edge(base_section_number, section_number)
             else:
                 self.graph.add_edge(self.root_node_id, section_number)
@@ -129,19 +129,23 @@ class SFPlanningCodesParser:
             # Continue the loop through this section and check all children
             while children_pos < len(children):
                 element = children[children_pos]
+                children_pos += 1
+                
                 # Search for tables within the current element
                 tables = element.find_all("table")
                 for i, table in enumerate(tables):
                     table_content = self._clean_table(table)
                     if table_content is None:
                         continue
-                    table_node_id = f"{section_stack[-1][1]}table.{i}."
+                    parent_node_id = self._get_node_id(section_stack)
+                    table_node_id = f"{parent_node_id}.table.{i}"
                     self.graph.add_node(table_node_id, content=table_content)
-                    self.graph.add_edge(section_stack[-1][1], table_node_id)
-                
+                    self.graph.add_edge(parent_node_id, table_node_id)
+                # don't want ot add table as plain text too
+                if len(tables) > 0:
+                    continue
+
                 text = element.text.strip()
-                children_pos += 1
-                
                 if len(text) == 0:
                     continue
                 if self._is_section_end(text):
@@ -154,7 +158,7 @@ class SFPlanningCodesParser:
                 # Identify subsection for this block of text
                 subsection_type, subsection_id = self._get_subsection_type(text)
                 if subsection_type is None:
-                    current_node_id = section_stack[-1][1]
+                    current_node_id = self._get_node_id(section_stack)
                     if self.graph.nodes[current_node_id].get("content") is None:
                         self.graph.nodes[current_node_id]["content"] = content
                     else:
@@ -162,17 +166,16 @@ class SFPlanningCodesParser:
                     continue
                 # Adjust stack if needed
                 # If stack has an item of the same type, pop this and everything above it
-                parent_id = section_stack[-1][1]
                 for i, stack_item in enumerate(section_stack):
                     if stack_item[0] == subsection_type:
                         section_stack = section_stack[:i]
-                        parent_id = section_stack[-1][1]
-                        section_stack.append((subsection_type, subsection_id))
                         break
-
-                new_node_id = f"{parent_id}{subsection_id}."
+                
+                parent_node_id = self._get_node_id(section_stack)
+                section_stack.append((subsection_type, subsection_id))
+                new_node_id = self._get_node_id(section_stack)
                 self.graph.add_node(new_node_id, content=content)
-                self.graph.add_edge(parent_id, new_node_id)
+                self.graph.add_edge(parent_node_id, new_node_id)
 
 if __name__ == "__main__":
     parser = SFPlanningCodesParser("./codes/san_francisco-ca-planning.html")
