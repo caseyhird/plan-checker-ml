@@ -4,7 +4,7 @@ from prompts import APPLICABILITY_JSON_EXAMPLE, APPLICABILITY_PROMPT, REQUIREMEN
 from project import Project
 from enum import Enum
 from codes_reader import CodesReader
-from chat_model import ChatModel
+from graph_agent.plan_review_model import ChatModel
 from concurrent.futures import ThreadPoolExecutor
 import logging
 import time

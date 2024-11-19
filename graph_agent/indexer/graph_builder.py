@@ -1,9 +1,10 @@
 import networkx as nx
 from sf_planning_codes_parser import SFPlanningCodesParser
-from graph_types import EdgeType, NodeType
+from ..node import NodeType
+from ..edge import EdgeType
 import json 
 
-class Indexer:
+class GraphBuilder:
     def __init__(
         self, 
         codes_path: str, 
@@ -97,7 +98,7 @@ class Indexer:
         for section_node_id in referenced_section_node_ids:
             self.graph.add_edge(node_id, section_node_id, type=EdgeType.REFERENCE.value)
     
-    def index(self) -> None:
+    def build(self) -> None:
         logging.info("Adding definition nodes")
         # add definition nodes
         for key, value in self.definitions.items():
@@ -163,7 +164,9 @@ if __name__ == "__main__":
         stream=sys.stdout
     )
     
-    indexer = Indexer(codes_path="./codes/san_francisco-ca-planning-code.html", 
-                      definitions_path="./codes/san-francisco-ca-planning-definitions.json")
-    indexer.index()
-    indexer.save("./graph_agent/indexer_output.graphml")
+    graph_builder = GraphBuilder(
+        codes_path="./codes/san_francisco-ca-planning-code.html", 
+        definitions_path="./codes/san-francisco-ca-planning-definitions.json"
+    )
+    graph_builder.build()
+    graph_builder.save("./graph_agent/indexer/graph_builder_output.graphml")

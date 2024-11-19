@@ -3,7 +3,8 @@ import networkx as nx
 from bs4 import BeautifulSoup, element
 import re
 import networkx as nx
-from graph_types import NodeType, EdgeType
+from ..node import NodeType
+from ..edge import EdgeType
 
 class SFPlanningCodesParser:
     def __init__(self, file_path: str, root_node_id: str, graph: nx.DiGraph):

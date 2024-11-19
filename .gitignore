@@ -2,3 +2,4 @@ plan-checker-ml-venv/
 __pycache__/
 .env
 test/test_data/codes/
+codes/graph_embedder_output.graphml

@@ -1,7 +1,6 @@
 from openai import OpenAI
 import json
 import logging
-from test_projects_data import get_project
 
 class ChatModel:
     def __init__(self):

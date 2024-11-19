@@ -1,10 +1,10 @@
 import networkx as nx
 from pyvis.network import Network
 import matplotlib.pyplot as plt
-from graph_types import EdgeType
-from indexer import NodeType
+from graph_agent.edge import EdgeType
+from graph_agent.node import NodeType
 
-file_path = "./graph_agent/indexer_output.graphml"
+file_path = "./graph_agent/indexer/graph_embedder_output.graphml"
 graph = nx.read_graphml(file_path)
 
 def print_graph_stats():
@@ -68,6 +68,20 @@ def visualize_neighbors(node_id):
     subgraph = graph.subgraph([node_id] + ingoing_neighbors + outgoing_neighbors)
     visualize_graph_plt(subgraph, f"Neighbors of {node_id}")
     
+def print_neighbors(node_id):
+    ingoing_neighbors = list(graph.predecessors(node_id))
+    outgoing_neighbors = list(graph.successors(node_id))
+    print("Ingoing neighbors:")
+    for neighbor in ingoing_neighbors:
+        print(neighbor)
+        print(graph.nodes[neighbor])
+    print("\n\n")
+    print("Outgoing neighbors:")
+    for neighbor in outgoing_neighbors:
+        print(neighbor)
+        print(graph.nodes[neighbor])
+    print("\n\n")
+    
 def print_node_content(node_id):
     node = graph.nodes[node_id]
     if node['type'] == NodeType.CONTENT.value:
@@ -85,16 +99,17 @@ if __name__ == "__main__":
     # create_and_visualize_subgraph('124.1.a')
     
     # print_definitions('Entertainment')
-    # visualize_neighbors('5')
+    # visualize_neighbors('102.content.1')
+    print_neighbors('102.content.1')
     
     # print_node_content('5.content.53')
     
     
-    definition_edges = [id for id in graph.edges if graph.edges[id].get('type') == EdgeType.DEFINITION.value]
+    """ definition_edges = [id for id in graph.edges if graph.edges[id].get('type') == EdgeType.DEFINITION.value]
     print(f"Num definition edges: {len(definition_edges)}")
     for edge in definition_edges[:10]:
         print(edge)
-        print(graph.edges[edge])
+        print(graph.edges[edge]) """
     
     """ nodes = ['124.a']
     while len(nodes) > 0:
