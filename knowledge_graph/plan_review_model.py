@@ -22,8 +22,11 @@ class ChatModel:
         )
         self.assistant_4o_id = assistant_4o.id
         self.assistant_4o_mini_id = assistant_4o_mini.id
-
-    def upload_file(self, file_path: str) -> str:
+    
+    def upsert_file(self, file_path: str) -> str:
+        if len(self.file_ids) > 0:
+            return self.file_ids[0]
+        
         file_upload = self.client.files.create(
             file=open(file_path, "rb"),
             purpose="assistants",
@@ -32,9 +35,9 @@ class ChatModel:
         self.file_ids.append(file_upload.id)
         return file_upload.id
 
-    def _query_assistant(self, prompt: str, assistant_id: str, attachments: list[dict] | None = None) -> tuple[str, str]:
+    def _query_assistant(self, prompt: str, assistant_id: str, attachments: list[dict] | None = None, prev_messages: list[dict] = []) -> tuple[str, str]:
         thread = self.client.beta.threads.create(
-            messages=[{
+            messages=prev_messages + [{
                 "role": "user",
                 "content": prompt,
                 "attachments": attachments,
@@ -72,7 +75,7 @@ class ChatModel:
 
         return message_content.value, "\n".join(citations)
 
-    def get_str_response(self, prompt: str) -> tuple[str, str]:
+    def get_str_response(self, prompt: str, prev_messages: list[dict] = []) -> tuple[str, str]:
         if len(self.file_ids) > 0:
             assistant_id = self.assistant_4o_mini_id
             attachments = [{
@@ -82,16 +85,16 @@ class ChatModel:
         else:
             assistant_id = self.assistant_4o_id
             attachments = None
-        return self._query_assistant(prompt, assistant_id, attachments)
+        return self._query_assistant(prompt, assistant_id, attachments, prev_messages)
 
-    def get_json_response(self, prompt: str) -> dict:
+    def get_json_response(self, prompt: str, prev_messages: list[dict] = []) -> dict:
         """
         Inputs:
         - prompt: TODO
         Outputs:
         - dict: some valid json
         """
-        content, _ = self.get_str_response(prompt)
+        content, _ = self.get_str_response(prompt, prev_messages)
         try:
             return json.loads(content)
         except json.JSONDecodeError:
@@ -105,7 +108,9 @@ class ChatModel:
         
 
 if __name__ == "__main__":
-    project = get_project("60")
+    import sys
+    logging.basicConfig(level=logging.INFO, stream=sys.stdout)
+    # project = get_project("60")
     chat_model = ChatModel()
-    chat_model.upload_file(project.file_path)
-    print(chat_model.get_json_response("Describe the details of this project in json format. Make sure you only output valid json."))
+    # chat_model.upsert_file(project.file_path)
+    print(chat_model.get_str_response("How's it going?"))

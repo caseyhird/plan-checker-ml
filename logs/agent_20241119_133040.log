@@ -1,0 +1,17 @@
+2024-11-19 13:30:41,502 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/assistants "HTTP/1.1 200 OK"
+2024-11-19 13:30:41,743 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/assistants "HTTP/1.1 200 OK"
+2024-11-19 13:30:45,273 - root - INFO - Evaluating project 400:1 with code sections: ['145.1']
+2024-11-19 13:30:45,273 - root - ERROR - Error evaluating code section 145.1: list index out of range
+2024-11-19 13:30:45,275 - root - ERROR - Traceback: Traceback (most recent call last):
+  File "/Users/crhird/Documents/Projects/construction/plan-checker/plan-checker-ml/agent.py", line 84, in try_evaluate
+    applicability_result = self.check_applicability(code_section, ApplicabilityType.FUNDAMENTAL)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/crhird/Documents/Projects/construction/plan-checker/plan-checker-ml/agent.py", line 44, in check_applicability
+    criteria = self.code_applicability_assessor.get_section(section_number, self.code_applicability_assessor.Part.FUNDAMENTAL_APPLICABILITY)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/crhird/Documents/Projects/construction/plan-checker/plan-checker-ml/code_applicability_assessor.py", line 19, in get_section
+    section = [code for code in self.codes_json if code['section'] == section_number][0]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+2024-11-19 13:30:45,275 - root - INFO - Evaluation results: {'145.1': EvaluationResult(type='error', result='list index out of range')}

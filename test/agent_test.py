@@ -1,0 +1,25 @@
+import logging 
+from test_projects_data import get_project
+import sys
+import time
+from agent import PlansAgent
+
+project_id = sys.argv[1]
+code_sections = sys.argv[2].split(",")
+
+logging.basicConfig(
+    filename=f'logs/agent_{time.strftime("%Y%m%d_%H%M%S")}.log', 
+    filemode='w',
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    level=logging.INFO,
+)
+
+project = get_project(project_id)
+agent = PlansAgent(project)
+
+logging.info(f"Evaluating project {project_id} with code sections: {code_sections}")
+
+result = agent.evaluate_code_sections(code_sections, num_retries=1)
+
+logging.info(f"Evaluation results: {result}")
+print(f"Evaluation results: {result}")

@@ -1,3 +1,11 @@
+RETRIEVAL_PROMPT = """
+Here is a description of a proposed construction project in San Francisco:
+{project_summary}
+
+Here is a question we want to answer about this project:
+{question}
+"""
+
 APPLICABILITY_PROMPT = """
 A previous step taken by an LLM pre-processed section {code_section} of the SF planning code. This step identified the following criteria for determining when this section is applicable to some proposed project in SF:
 {criteria}
@@ -23,38 +31,56 @@ APPLICABILITY_JSON_EXAMPLE = """
 }
 """
 
-REQUIREMENT_PROMPT = """
-A previous step taken by an LLM pre-processed section {code_section} of the SF planning code. This step identified the following list of requirements that must be met by projects, and for each requirement the conditions that determine whether this requirement applies to a given project:
+COT_PROMPT = """
+You are an expert in architectural plans and planning codes.
+You are working in a team that is trying to determine whether a proposed project is compliant with SF Planning Code section {code_section}.
 
-{list_of_requirements}
+A previous step taken by an LLM teammate pre-processed the SF planning code into a Graph, and then used the current project and the current compliance question to search this graph for relevant information.
+Here is the context retrieved from the graph:
+{retrieved_context}
 
 Here is a summary of a proposed project:
-
 {project_summary}
 
-{project_files_message}
+The architectural plans for this proposed project can be found in the attached file:
+{file_id}
 
-For each requirement (1) determine whether this requirement must be met by the project, (2) determine whether the requirement is met, not met, or whether more information is needed, (3) and explain your decision.
-
-Respond by taking the above json requirements list, and for each requirement adding a few fields so the resturn value is a list of json objects that match this format:
-{requirement_json_example}
-
-“applies” is true if this requirement applies to the project, and false otherwise.
-“complies” is true if the project meets this requirement, false if the project violates this requirement, and null if this requirement does not comply or if there is not sufficient information
-“reason” is a brief (<100 words) explanation of this decision.
-
-This output is going to be used downstream as input to another automated system, so make sure that your response is 100% valid json and matches the format exactly so it can be parsed correctly, e.g. don't include any '```json' or '```' in your response.
+Follow the following steps to evaluate the project:
+1. Read the context retrieved from the graph carefully, and understand what requirements it places on the project.
+2. Understand the project and what requirements from the planning code are relevant to it.
+3. For each applicable requirement:
+    a. Determine what project information is needed to evaluate compliance with the requirement.
+    b. Extract this information (if able) from the project summary and plans.
+    c. Evaluate the project against the requirement.
 
 """
 
 REQUIREMENT_JSON_EXAMPLE = """
 [
-{
-“requirement”: str,
-“source”: str,
-“applies”: bool,
-“complies”: ?bool,
-“reason”: str
-}
+    {
+        "requirement": str,
+        "applies": bool,
+        "complies": ?bool,
+        "reason": str,
+        "code_source": ?str,
+        "project_source": ?str,
+        "page_number": ?int
+    }
 ]
+"""
+
+FORMAT_PROMPT=f"""
+Take the results above and collect them into a list of json objects that match this format:
+{REQUIREMENT_JSON_EXAMPLE}
+
+“requirement” is the requirement text.
+“applies” is true if this requirement applies to the project, and false otherwise.
+“complies” (optional) is true if the project meets this requirement, false if the project violates this requirement, and null if this requirement does not comply or if there is not sufficient information
+“reason” is a brief (<100 words) explanation of this decision.
+"code_source" (optional) is the source of the requirement, i.e. a selection from the planning codes
+"project_source" (optional) is the source information from the project that was used to evaluate this requirement
+"page_number" (optional) is the page number in the architectural plans where this requirement is found
+
+This output is going to be used downstream as input to another automated system, so make sure that your response is 100% valid json and matches the format exactly so it can be parsed correctly, e.g. don't include any '```json' or '```' in your response.
+
 """

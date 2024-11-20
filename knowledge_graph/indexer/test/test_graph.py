@@ -1,10 +1,10 @@
 import networkx as nx
 from pyvis.network import Network
 import matplotlib.pyplot as plt
-from graph_agent.edge import EdgeType
-from graph_agent.node import NodeType
+from knowledge_graph.edge import EdgeType
+from knowledge_graph.node import NodeType
 
-file_path = "./graph_agent/indexer/graph_embedder_output.graphml"
+file_path = "./codes/graph_embedder_output_fixed.graphml"
 graph = nx.read_graphml(file_path)
 
 def print_graph_stats():
@@ -90,6 +90,8 @@ def print_node_content(node_id):
         print(node['definition'])
     else:
         print(f"Node {node_id} does not have content")
+        
+        
 if __name__ == "__main__":
     # print_graph_stats()
     # print_node_dfs('145')
@@ -100,7 +102,18 @@ if __name__ == "__main__":
     
     # print_definitions('Entertainment')
     # visualize_neighbors('102.content.1')
-    print_neighbors('102.content.1')
+    # print_node_content('260.a.content.0')
+    # visualize_neighbors('260.a.content.0')
+    
+    edges = list(graph.edges(data=True))
+    reference_edges = [edge for edge in edges if edge[2]['type'] == EdgeType.REFERENCE.value]
+    print(f"Num edges: {len(edges)}")
+    print(f"Num reference edges: {len(reference_edges)}")
+    real_reference_edges = [edge for edge in reference_edges if "5.d" not in edge[0]]
+    print(f"Num real reference edges: {len(real_reference_edges)}")
+    for edge in real_reference_edges[:100]:
+        print(f"{edge[0]} -> {edge[1]}")
+    
     
     # print_node_content('5.content.53')
     

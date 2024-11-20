@@ -13,6 +13,10 @@ class Node:
     def __init__(self, graph: nx.DiGraph, node_id: str):
         self.graph = graph
         self.node_id = node_id
+        self._content = None
+        
+    def get_id(self) -> str:
+        return self.node_id
         
     def get_type(self) -> NodeType:
         try:
@@ -24,7 +28,9 @@ class Node:
             raise e
     
     def get_content(self) -> str:
-        return self.graph.nodes[self.node_id].get("content")
+        if self._content is None:
+            self._content = self.graph.nodes[self.node_id].get("content")
+        return self._content
     
     def get_content_embedding(self) -> list[float] | None:
         """
