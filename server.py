@@ -55,20 +55,7 @@ async def analyze_project(request: AnalyzeProjectRequest) -> list[AnalyzeProject
         logging.error(f"Error processing project: {e}")
         raise e
     
-    response = [AnalyzeProjectResponse(code_section=code_section, result=section_result) for code_section, section_result in result.items()]
-    
-    # TODO: this is straight up cheese
-    record_results_cheesy(response, request.project, request.code_section_min, request.code_section_max)
-
-    return response
-
-def record_results_cheesy(response: list[AnalyzeProjectResponse], project: Project, code_section_min: int, code_section_max: int):
-    import time
-    import json
-    filename = f"example_results_{project.address.split(' ')[0]}_{time.strftime('%Y-%m-%d_%H-%M-%S')}_sections_{code_section_min}_through_{code_section_max}.json"
-    with open(filename, "w") as f:
-        r = [r.model_dump() for r in response]
-        json.dump(r, f)
+    return [AnalyzeProjectResponse(code_section=code_section, result=section_result) for code_section, section_result in result.items()]
 
 if __name__ == '__main__':
     import uvicorn
