@@ -6,7 +6,8 @@ from dotenv import load_dotenv
 import os
 
 from pydantic import BaseModel
-from agent import EvaluationResult, PlansAgent
+from chat_agent import ChatAgent, Message
+from eval_agent import EvaluationResult, EvalAgent
 from db.supabase_client import SupabaseClient
 
 load_dotenv()
@@ -60,7 +61,7 @@ async def analyze_project(request: AnalyzeProjectRequest) -> list[AnalyzeProject
         raise e
     
     try:
-        agent = PlansAgent(project)
+        agent = EvalAgent(project)
         result = agent.evaluate_template(template)
         logging.info(f"Processed project. Result: {result}")
     except Exception as e:
@@ -68,6 +69,36 @@ async def analyze_project(request: AnalyzeProjectRequest) -> list[AnalyzeProject
         raise e
     
     return [AnalyzeProjectResponse(code_section=code_section, result=section_result) for code_section, section_result in result.items()]
+
+
+class ChatRequest(BaseModel):
+    project_id: str
+    section_id: str
+    question: str
+    message_history: list[Message]
+
+class ChatResponse(BaseModel):
+    answer: str
+
+@app.post("/chat-project")
+async def chat_project(request: ChatRequest) -> ChatResponse:
+    logging.info(f"Running chat_project for request {request}")
+    
+    try:
+        client = SupabaseClient()
+        project = client.get_project(request.project_id)
+    except Exception as e:
+        logging.error(f"Error getting project: {e}")
+        raise e
+    
+    try:
+        agent = ChatAgent(project)
+        answer = agent.chat(request.message_history, request.question, request.section_id)
+    except Exception as e:
+        logging.error(f"Error processing chat: {e}")
+        raise e
+    
+    return ChatResponse(answer=answer)
 
 if __name__ == '__main__':
     import uvicorn

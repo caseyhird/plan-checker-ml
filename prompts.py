@@ -85,3 +85,16 @@ Take the results above and collect them into a list of json objects that match t
 This output is going to be used downstream as input to another automated system, so make sure that your response is 100% valid json and matches the format exactly so it can be parsed correctly, e.g. don't include any '```json' or '```' in your response.
 
 """
+
+CHAT_CONTEXT_RETRIEVER_PROMPT = """
+Here is a question we want to answer about this project:
+{question}
+"""
+
+CHAT_CONTEXT_PROMPT = """
+I want to help this user with this project:
+{project_summary}
+
+Here is some context retrieved from the SF Planning Code knowledge graph that might be helpful. I'll use this to answer your question if it seems relevant:
+{context}
+"""

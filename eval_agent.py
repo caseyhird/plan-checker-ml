@@ -32,7 +32,7 @@ class EvaluationResult(BaseModel):
     type: str
     result: Union[ApplicabilityResult, list[RequirementResult], str]
 
-class PlansAgent:
+class EvalAgent:
     def __init__(self, project: Project):
         self.code_applicability_assessor = CodeApplicabilityAssessor()
         self.project = project

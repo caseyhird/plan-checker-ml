@@ -2,7 +2,7 @@ import logging
 from test_projects_data import get_project
 import sys
 import time
-from agent import PlansAgent
+from eval_agent import EvalAgent
 
 project_id = sys.argv[1]
 code_sections = sys.argv[2].split(",")
@@ -15,7 +15,7 @@ logging.basicConfig(
 )
 
 project = get_project(project_id)
-agent = PlansAgent(project)
+agent = EvalAgent(project)
 
 logging.info(f"Evaluating project {project_id} with code sections: {code_sections}")
 

@@ -53,13 +53,9 @@ class ChatModel:
         self.file_ids.append(file_upload.id)
         return file_upload.id
 
-    def _query_assistant(self, prompt: str, assistant_id: str, attachments: list[dict] | None = None, prev_messages: list[dict] = []) -> tuple[str, str]:
+    def _query_assistant(self, assistant_id: str, messages: list[Message]) -> tuple[str, str]:
         thread = self.client.beta.threads.create(
-            messages=prev_messages + [{
-                "role": "user",
-                "content": prompt,
-                "attachments": attachments,
-            }],
+            messages=messages,
         )
         logging.info(f"Created thread: {thread}")
         
@@ -103,7 +99,17 @@ class ChatModel:
         else:
             assistant_id = self.assistant_4o_id
             attachments = None
-        return self._query_assistant(prompt, assistant_id, attachments, prev_messages)
+            
+        new_message = {
+            "role": "user",
+            "content": prompt,
+            "attachments": attachments,
+        }
+        return self._query_assistant(assistant_id, prev_messages + [new_message])
+    
+    # TODO: unify with get_str_response
+    def get_chat_response(self, messages: list[Message]) -> tuple[str, str]:
+        return self._query_assistant(self.assistant_4o_mini_id, messages)
 
     def get_json_response(self, prompt: str, prev_messages: list[dict] = []) -> dict:
         """
