@@ -7,7 +7,7 @@ import os
 
 from pydantic import BaseModel
 from agent import EvaluationResult, PlansAgent
-from project import Project
+from db.supabase_client import SupabaseClient
 
 load_dotenv()
 
@@ -34,9 +34,8 @@ app.add_middleware(
 )
 
 class AnalyzeProjectRequest(BaseModel):
-    project: Project
-    code_section_min: int
-    code_section_max: int
+    project_id: str
+    template_id: str
 
 class AnalyzeProjectResponse(BaseModel):
     code_section: str
@@ -45,11 +44,24 @@ class AnalyzeProjectResponse(BaseModel):
 # TODO: how to choose sections?
 @app.post("/analyze-project")
 async def analyze_project(request: AnalyzeProjectRequest) -> list[AnalyzeProjectResponse]:
-    print(f"Running analyze_project with {request.project} and code sections {request.code_section_min} through {request.code_section_max}")
+    print(f"Running analyze_project with project {request.project_id} and template {request.template_id}")
 
     try:
-        agent = PlansAgent(request.project)
-        result = agent.evaluate_code_sections(request.code_section_min, request.code_section_max)
+        client = SupabaseClient()
+        project = client.get_project(request.project_id)
+    except Exception as e:
+        logging.error(f"Error getting project: {e}")
+        raise e
+    
+    try:
+        template = client.get_template(request.template_id)
+    except Exception as e:
+        logging.error(f"Error getting template: {e}")
+        raise e
+    
+    try:
+        agent = PlansAgent(project)
+        result = agent.evaluate_template(template)
         logging.info(f"Processed project. Result: {result}")
     except Exception as e:
         logging.error(f"Error processing project: {e}")

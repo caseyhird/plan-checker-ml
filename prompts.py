@@ -33,7 +33,8 @@ APPLICABILITY_JSON_EXAMPLE = """
 
 COT_PROMPT = """
 You are an expert in architectural plans and planning codes.
-You are working in a team that is trying to determine whether a proposed project is compliant with SF Planning Code section {code_section}.
+You are working in a team that is trying to determine whether a proposed project is compliant with this question:
+{question}
 
 A previous step taken by an LLM teammate pre-processed the SF planning code into a Graph, and then used the current project and the current compliance question to search this graph for relevant information.
 Here is the context retrieved from the graph:

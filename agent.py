@@ -2,7 +2,7 @@ from typing import Union
 from pydantic import BaseModel
 from knowledge_graph.retriever.retriever import Retriever
 from prompts import APPLICABILITY_JSON_EXAMPLE, APPLICABILITY_PROMPT, COT_PROMPT, FORMAT_PROMPT
-from project import Project
+from db.supabase_client import Project, Template, TemplateSection
 from enum import Enum
 from models.chat_model import ChatModel
 from code_applicability_assessor import CodeApplicabilityAssessor
@@ -55,16 +55,21 @@ class PlansAgent:
         except Exception as e:
             raise Exception(f"Error parsing applicability result {json_response} for section {section_number}: {e}")
 
-    def check_requirements(self, section_number: str, use_file: bool = True) -> ApplicabilityResult:
+    def check_requirements(self, section_number: str, section_title: str, use_file: bool = True) -> ApplicabilityResult:
         if use_file:
-            file_id = self.chat_model.upsert_file(self.project.file_path)
+            try:
+                file_url = self.project.file_urls[0]
+                file_id = self.chat_model.upsert_file(file_url)
+            except Exception as e:
+                raise Exception(f"Error upserting file for project {self.project.id}: {e}")
 
         # TODO: cleanup multiple messages
+        question = f"Is this project compliant with SF Planning Code regulations on \"{section_title}\"?"
 
-        retrieved_context = self.retriever.retrieve(section_number)
+        retrieved_context = self.retriever.retrieve(question=question, start_node_id=section_number)
         project_summary = self.project.to_string()
 
-        cot_prompt = COT_PROMPT.format(code_section=section_number, retrieved_context=retrieved_context, project_summary=project_summary, file_id=file_id)
+        cot_prompt = COT_PROMPT.format(question=question, retrieved_context=retrieved_context, project_summary=project_summary, file_id=file_id)
         logging.info(f"COT prompt: {cot_prompt}")
         cot_response, _ = self.chat_model.get_str_response(cot_prompt)
         logging.info(f"COT response: {cot_response}")
@@ -82,23 +87,23 @@ class PlansAgent:
             raise Exception(f"Error parsing requirement result {json_response} for section {section_number}: {e}")
 
     # TODO: maybe use sort of DAG fw (can also specify types more precisely with this)
-    def evaluate_code_section(self, code_section: str, num_retries: int) -> EvaluationResult:
+    def evaluate_code_section(self, section_id: str, section_title: str, num_retries: int) -> EvaluationResult:
         def try_evaluate():
             try:
-                applicability_result = self.check_applicability(code_section, ApplicabilityType.FUNDAMENTAL)
+                applicability_result = self.check_applicability(section_id, ApplicabilityType.FUNDAMENTAL)
                 if not applicability_result.applicable:
                     return EvaluationResult(type="applicability", result=applicability_result)
 
-                specified_applicability_result = self.check_applicability(code_section, ApplicabilityType.SPECIFIED)
+                specified_applicability_result = self.check_applicability(section_id, ApplicabilityType.SPECIFIED)
                 if not specified_applicability_result.applicable:
                     return EvaluationResult(type="applicability", result=specified_applicability_result)
                 
-                requirements_result = self.check_requirements(code_section)
+                requirements_result = self.check_requirements(section_id, section_title)
                 return EvaluationResult(type="requirements", result=requirements_result)
             except Exception as e:
                 # TODO: may not want in prod
                 import traceback
-                logging.error(f"Error evaluating code section {code_section}: {e}")
+                logging.error(f"Error evaluating code section {section_id}: {e}")
                 logging.error(f"Traceback: {traceback.format_exc()}")
                 return EvaluationResult(type="error", result=str(e))
         
@@ -111,15 +116,20 @@ class PlansAgent:
             num_retries -= 1
         return result
     
-    def evaluate_code_sections_concurrently(self, code_sections: list[str], max_workers: int) -> dict[str, EvaluationResult]:
+    def evaluate_code_sections_concurrently(self, sections: list[TemplateSection], max_workers: int) -> dict[str, EvaluationResult]:
         raise NotImplementedError("Not implemented")
     
-    def evaluate_code_sections_sequentially(self, code_sections: list[str], num_retries: int) -> dict[str, EvaluationResult]:
-        return {code_section: self.evaluate_code_section(code_section, num_retries) for code_section in code_sections}
+    def evaluate_code_sections_sequentially(self, sections: list[TemplateSection], num_retries: int) -> dict[str, EvaluationResult]:
+        return {section.id: self.evaluate_code_section(section.id, section.title, num_retries) for section in sections}
 
-    def evaluate_code_sections(self, code_sections: list[str], num_retries: int = 3, do_concurrently: bool = False, max_workers: int = 5) -> dict[str, EvaluationResult]:
+    def evaluate_template(self, template: Template, num_retries: int = 3, do_concurrently: bool = False, max_workers: int = 5) -> dict[str, EvaluationResult]:
+        if template.type == "test":
+            sections = template.template
+        else:
+            raise ValueError(f"Unknown template type: {template.type}")
+        
         if do_concurrently:
             # TODO: add retries
-            return self.evaluate_code_sections_concurrently(code_sections, max_workers)
+            return self.evaluate_code_sections_concurrently(sections, max_workers)
         else:
-            return self.evaluate_code_sections_sequentially(code_sections, num_retries)
+            return self.evaluate_code_sections_sequentially(sections, num_retries)
