@@ -2,8 +2,8 @@ import networkx as nx
 import json
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
-from knowledge_graph.node import NodeType
-from knowledge_graph.embedding_model import EmbeddingModel
+from knowledge_graph.graph_types import NodeType
+from models.embedding_model import EmbeddingModel
 
 class GraphEmbedder:
     def __init__(self, graph: nx.DiGraph) -> None:

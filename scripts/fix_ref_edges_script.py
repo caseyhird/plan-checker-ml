@@ -1,6 +1,5 @@
 import networkx as nx
-from knowledge_graph.node import NodeType
-from knowledge_graph.edge import EdgeType
+from knowledge_graph.graph_types import NodeType, EdgeType
 
 def add_reference_edges(graph: nx.DiGraph, node_id: str) -> None:
     # print(f"Adding reference edges for {node_id}")

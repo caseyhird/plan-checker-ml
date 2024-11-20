@@ -1,4 +1,5 @@
 from openai import OpenAI
+from openai.types.beta.thread_create_params import Message
 import json
 import logging
 
@@ -24,6 +25,11 @@ class ChatModel:
         self.assistant_4o_mini_id = assistant_4o_mini.id
     
     def upsert_file(self, file_path: str) -> str:
+        """
+        Uploads file if one has not yet been uploaded
+        
+        NOTE: this means a chat model can only use one file right now
+        """
         if len(self.file_ids) > 0:
             return self.file_ids[0]
         

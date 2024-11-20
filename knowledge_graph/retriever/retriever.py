@@ -1,10 +1,15 @@
 import networkx as nx
 import numpy as np
-from knowledge_graph.embedding_model import EmbeddingModel
+from models.embedding_model import EmbeddingModel
 from knowledge_graph.retriever.max_priority_queue import MaxPriorityQueue
-from knowledge_graph.query import Query
-from knowledge_graph.node import Node
+from knowledge_graph.graph_types import Node
 from numpy.linalg import norm
+from dataclasses import dataclass
+
+@dataclass
+class Query:
+    text: str
+    text_embedding: list[float]
 
 class Retriever:
     def __init__(self, graph_file_path: str):

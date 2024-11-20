@@ -4,7 +4,7 @@ from knowledge_graph.retriever.retriever import Retriever
 from prompts import APPLICABILITY_JSON_EXAMPLE, APPLICABILITY_PROMPT, COT_PROMPT, FORMAT_PROMPT
 from project import Project
 from enum import Enum
-from knowledge_graph.plan_review_model import ChatModel
+from models.chat_model import ChatModel
 from code_applicability_assessor import CodeApplicabilityAssessor
 import logging
 import time

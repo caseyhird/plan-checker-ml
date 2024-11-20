@@ -1,7 +1,6 @@
 import networkx as nx
 from sf_planning_codes_parser import SFPlanningCodesParser
-from ..node import NodeType
-from ..edge import EdgeType
+from knowledge_graph.graph_types import NodeType, EdgeType
 import json 
 
 class GraphBuilder:

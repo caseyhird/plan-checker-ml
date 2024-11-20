@@ -1,8 +1,7 @@
 import networkx as nx
 from pyvis.network import Network
 import matplotlib.pyplot as plt
-from knowledge_graph.edge import EdgeType
-from knowledge_graph.node import NodeType
+from knowledge_graph.graph_types import NodeType, EdgeType
 
 file_path = "./codes/graph_embedder_output_fixed.graphml"
 graph = nx.read_graphml(file_path)
