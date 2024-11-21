@@ -23,7 +23,8 @@ app = FastAPI()
 origins = [
     "http://localhost:5173/",
     "http://localhost:5173",
-    # TODO: fill in actual frontend URLs
+    "https://plan-checker-lri9ezkho-caseyhirds-projects.vercel.app/"
+    "https://plan-checker-lri9ezkho-caseyhirds-projects.vercel.app"
 ]
 
 app.add_middleware(
