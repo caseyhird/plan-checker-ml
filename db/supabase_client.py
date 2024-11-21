@@ -1,9 +1,8 @@
 import os
-import json
 from supabase import create_client, Client
-from dataclasses import dataclass
 from datetime import datetime
 from pydantic import BaseModel
+
 class Project(BaseModel):
     id: str
     name: str
@@ -51,7 +50,8 @@ class SupabaseClient:
     def get_project(self, project_id: str) -> Project:
         try:
             response = self.supabase.table("projects").select("*").eq("id", project_id).execute()
-            project_data = list(response)[0][1][0]
+            project_data = response.data[0]
+            print(project_data)
             return Project(**project_data)
         except Exception as e:
             print(f"Error getting project {project_id}: {e}")
@@ -68,7 +68,7 @@ class SupabaseClient:
     def get_template(self, template_id: str) -> Template:
         try:
             response = self.supabase.table("plan_analysis_templates").select("*").eq("id", template_id).execute()
-            template_data = list(response)[0][1][0]
+            template_data = response.data[0]
             return Template.model_validate(template_data)
         except Exception as e:
             print(f"Error getting template {template_id}: {e}")
