@@ -5,6 +5,7 @@ from knowledge_graph.retriever.max_priority_queue import MaxPriorityQueue
 from knowledge_graph.graph_types import Node
 from numpy.linalg import norm
 from dataclasses import dataclass
+from knowledge_graph.retriever.demo_graph import DEMO_GRAPH
 
 @dataclass
 class Query:
@@ -12,8 +13,8 @@ class Query:
     text_embedding: list[float]
 
 class Retriever:
-    def __init__(self, graph_file_path: str):
-        self.graph = nx.read_graphml(graph_file_path)
+    def __init__(self):
+        self.graph = DEMO_GRAPH
         self.embedding_model = EmbeddingModel()
         
     def _should_stop(self, collected_content: list[tuple[float, Node]]) -> bool:

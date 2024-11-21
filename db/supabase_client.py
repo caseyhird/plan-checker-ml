@@ -91,3 +91,9 @@ class SupabaseClient:
                 file_options={"cache-control": "3600", "upsert": "false"},
             )
             return response
+
+    def get_file(self, remote_file_path: str):
+        response = self.supabase.storage.from_("plan-checker-files").download(
+            remote_file_path
+        )
+        return response

@@ -14,7 +14,7 @@ class ChatAgent:
     def __init__(self, project: Project):
         self.project = project
         self.chat_model = ChatModel()
-        self.retriever = Retriever("./codes/graph_embedder_output.graphml")
+        self.retriever = Retriever()
         
     def chat(self, message_history: list[Message], question: str, section_id: str) -> str:
         # upload project file

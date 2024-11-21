@@ -37,7 +37,7 @@ class EvalAgent:
         self.code_applicability_assessor = CodeApplicabilityAssessor()
         self.project = project
         self.chat_model = ChatModel()
-        self.retriever = Retriever("./codes/graph_embedder_output.graphml")
+        self.retriever = Retriever()
 
     def check_applicability(self, section_number: str, applicability_type: ApplicabilityType) -> ApplicabilityResult:
         if applicability_type == ApplicabilityType.FUNDAMENTAL:

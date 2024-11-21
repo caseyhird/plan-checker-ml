@@ -4,6 +4,7 @@ import sys
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 import os
+from knowledge_graph.retriever.demo_graph import load_demo_graph
 
 from pydantic import BaseModel
 from chat_agent import ChatAgent, Message
@@ -17,6 +18,9 @@ logging.basicConfig(
     level=logging.INFO,
     stream=sys.stdout,
 )
+
+# just force the download to run when starting server
+from knowledge_graph.retriever.demo_graph import DEMO_GRAPH
 
 app = FastAPI()
 

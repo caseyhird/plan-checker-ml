@@ -7,7 +7,7 @@ def upload_file(local_file_path: str, remote_file_path: str):
 
     
 if __name__ == "__main__":
-    for i in range(20):
+    for i in range(1, 29):
         print(f"Uploading split {i}")
-        upload_file(f"./split_{i}.graphml", f"graph/split_{i}.graphml")
+        upload_file(f"./graph_parts/graph.part{i}", f"graph/graph.part{i}")
         print(f"Uploaded split {i}")
