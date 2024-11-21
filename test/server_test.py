@@ -20,6 +20,9 @@ def chat(url: str, project_id: str, section_id: str, question: str, message_hist
     }
     return requests.post(url, json=input)
 
+def test_back(url: str, input: str):
+    return requests.post(url, json={"input": input})
+
 if __name__ == "__main__":
     logging.basicConfig(
         format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
@@ -47,6 +50,9 @@ if __name__ == "__main__":
     elif test_function.startswith("c"):
         url = f"{base_url}/chat-project"
         response = chat(url, project_id, section_id, question, message_history)
+    elif test_function.startswith("t"):
+        url = f"{base_url}/test-back"
+        response = test_back(url, "test input")
 
     print(f"Response status code: {response.status_code}")
     print(f"Response text: {response.text}")

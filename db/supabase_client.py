@@ -57,6 +57,14 @@ class SupabaseClient:
             print(f"Error getting project {project_id}: {e}")
             raise e
         
+    # TODO: setup real ORM
+    def update_project(self, project_id: str, analysis: str) -> None:
+        try:
+            self.supabase.table("projects").update({"analysis": analysis}).eq("id", project_id).execute()
+        except Exception as e:
+            print(f"Error updating project {project_id}: {e}")
+            raise e
+        
     def get_template(self, template_id: str) -> Template:
         try:
             response = self.supabase.table("plan_analysis_templates").select("*").eq("id", template_id).execute()

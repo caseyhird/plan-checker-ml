@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import BackgroundTasks, FastAPI
 import logging
 import sys
 from fastapi.middleware.cors import CORSMiddleware
@@ -7,8 +7,8 @@ import os
 
 from pydantic import BaseModel
 from chat_agent import ChatAgent, Message
-from eval_agent import EvaluationResult, EvalAgent
 from db.supabase_client import SupabaseClient
+from server_tasks import analyze_project_task
 
 load_dotenv()
 
@@ -39,12 +39,10 @@ class AnalyzeProjectRequest(BaseModel):
     template_id: str
 
 class AnalyzeProjectResponse(BaseModel):
-    code_section: str
-    result: EvaluationResult
+    message: str
 
-# TODO: how to choose sections?
 @app.post("/analyze-project")
-async def analyze_project(request: AnalyzeProjectRequest) -> list[AnalyzeProjectResponse]:
+async def analyze_project(request: AnalyzeProjectRequest, background_tasks: BackgroundTasks) -> AnalyzeProjectResponse:
     print(f"Running analyze_project with project {request.project_id} and template {request.template_id}")
 
     try:
@@ -60,15 +58,8 @@ async def analyze_project(request: AnalyzeProjectRequest) -> list[AnalyzeProject
         logging.error(f"Error getting template: {e}")
         raise e
     
-    try:
-        agent = EvalAgent(project)
-        result = agent.evaluate_template(template)
-        logging.info(f"Processed project. Result: {result}")
-    except Exception as e:
-        logging.error(f"Error processing project: {e}")
-        raise e
-    
-    return [AnalyzeProjectResponse(code_section=code_section, result=section_result) for code_section, section_result in result.items()]
+    background_tasks.add_task(analyze_project_task, project, template)
+    return AnalyzeProjectResponse(message="Project analysis started")
 
 
 class ChatRequest(BaseModel):
