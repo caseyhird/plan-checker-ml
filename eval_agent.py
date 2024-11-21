@@ -19,10 +19,11 @@ class ApplicabilityResult(BaseModel):
     explanation: str
 
 class RequirementResult(BaseModel):
-    requirement: str
+    comment: str
     applies: bool
     complies: bool | None
-    reason: str
+    recommendation: str | None
+    summary: str
     code_source: str | None
     project_source: str | None
     page_number: int | None

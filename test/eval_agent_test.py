@@ -19,7 +19,10 @@ agent = EvalAgent(project)
 
 logging.info(f"Evaluating project {project_id} with code sections: {code_sections}")
 
-result = agent.evaluate_code_sections(code_sections, num_retries=1)
+template = Template(type="test", template={
+                                           })
+
+result = agent.evaluate_template(template, num_retries=1)
 
 logging.info(f"Evaluation results: {result}")
 print(f"Evaluation results: {result}")

@@ -59,10 +59,11 @@ Follow the following steps to evaluate the project:
 REQUIREMENT_JSON_EXAMPLE = """
 [
     {
-        "requirement": str,
+        "comment": str,
         "applies": bool,
         "complies": ?bool,
-        "reason": str,
+        "recommendation": str,
+        "summary": str,
         "code_source": ?str,
         "project_source": ?str,
         "page_number": ?int
@@ -74,10 +75,11 @@ FORMAT_PROMPT=f"""
 Take the results above and collect them into a list of json objects that match this format:
 {REQUIREMENT_JSON_EXAMPLE}
 
-“requirement” is the requirement text.
+"comment" is a detailed comment (no more than 200 words) that you as a reviewer would like to leave on these project plans.
 “applies” is true if this requirement applies to the project, and false otherwise.
 “complies” (optional) is true if the project meets this requirement, false if the project violates this requirement, and null if this requirement does not comply or if there is not sufficient information
-“reason” is a brief (<100 words) explanation of this decision.
+"recommendation" (optional) (no more than 200 words) is what you recommend the project team do to address this requirement (this is not necessary if the project complies with the requirement).
+"summary" is a brief (~30 characters) summary of this comment that can be used in a UI.
 "code_source" (optional) is the source of the requirement, i.e. a selection from the planning codes
 "project_source" (optional) is the source information from the project that was used to evaluate this requirement
 "page_number" (optional) is the page number in the architectural plans where this requirement is found
