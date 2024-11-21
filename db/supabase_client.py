@@ -82,3 +82,12 @@ class SupabaseClient:
         except Exception as e:
             print(f"Error adding template {template}: {e}")
             raise e
+        
+    def upload_file(self, local_file_path: str, remote_file_path: str):
+        with open(local_file_path, 'rb') as f:
+            response = self.supabase.storage.from_("plan-checker-files").upload(
+                file=f,
+                path=remote_file_path,
+                file_options={"cache-control": "3600", "upsert": "false"},
+            )
+            return response
