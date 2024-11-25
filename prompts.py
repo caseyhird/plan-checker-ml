@@ -121,6 +121,16 @@ BOOL_WITH_EXPLANATION_JSON_EXAMPLE = """
 }
 """
 
+VALUE_FORMAT_PROMPT = """
+Respond with the following json format:
+{
+    "value": str
+}
+Where "value" is the value that was requested. If this value is not present, set value to "null".
+
+This output is going to be used downstream as input to another automated system, so make sure that your response is 100% valid json and matches the format exactly so it can be parsed correctly, e.g. don't include any '```json' or '```' in your response.
+"""
+
 COMMERCIAL_TO_RESIDENTIAL_ADAPTIVE_REUSE_PROMPT = """
 Here is a project being built in SF:
 {project_summary}

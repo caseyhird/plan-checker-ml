@@ -4,7 +4,7 @@ import requests
 import json
 import logging
 
-from prompts import BOOL_FORMAT_PROMPT, BOOL_WITH_EXPLANATION_FORMAT_PROMPT
+from prompts import BOOL_FORMAT_PROMPT, BOOL_WITH_EXPLANATION_FORMAT_PROMPT, VALUE_FORMAT_PROMPT
 
 class ChatModel:
     def __init__(self):
@@ -147,6 +147,13 @@ class ChatModel:
             return json.loads(content)["answer"] == "Y", json.loads(content)["explanation"]
         except:
             raise ValueError(f"Invalid json response: {content}")
+        
+    def get_value_response(self, prompt: str, prev_messages: list[dict] = []) -> str:
+        content, _ = self.get_str_response(prompt + VALUE_FORMAT_PROMPT, prev_messages)
+        try:
+            return json.loads(content)["value"]
+        except:
+            raise ValueError(f"Invalid value response: {content}")
         
 
 if __name__ == "__main__":
