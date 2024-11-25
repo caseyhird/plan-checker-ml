@@ -4,6 +4,8 @@ import requests
 import json
 import logging
 
+from prompts import BOOL_FORMAT_PROMPT, BOOL_WITH_EXPLANATION_FORMAT_PROMPT
+
 class ChatModel:
     def __init__(self):
         self.client = OpenAI()
@@ -129,6 +131,22 @@ class ChatModel:
             return json.loads(stripped_content)
         except:
             raise ValueError(f"Invalid JSON response: {content}")
+        
+    def get_bool_response(self, prompt: str, prev_messages: list[dict] = []) -> bool:
+        content, _ = self.get_str_response(prompt + BOOL_FORMAT_PROMPT, prev_messages)
+        if content == "Y":
+            return True
+        elif content == "N":
+            return False
+        else:
+            raise ValueError(f"Invalid boolean response: {content}")
+        
+    def get_bool_with_explanation(self, prompt: str, prev_messages: list[dict] = []) -> tuple[bool, str]:
+        content, _ = self.get_str_response(prompt + BOOL_WITH_EXPLANATION_FORMAT_PROMPT, prev_messages)
+        try:
+            return json.loads(content)["answer"] == "Y", json.loads(content)["explanation"]
+        except:
+            raise ValueError(f"Invalid json response: {content}")
         
 
 if __name__ == "__main__":

@@ -100,3 +100,75 @@ I want to help this user with this project:
 Here is some context retrieved from the SF Planning Code knowledge graph that might be helpful. I'll use this to answer your question if it seems relevant:
 {context}
 """
+
+BOOL_FORMAT_PROMPT = """
+Respond with **exactly** one character: "Y" if the answer is yes, and "N" if the answer is no.
+This is going to be parsed as a boolean value, so make sure your response is exactly one of these characters.
+"""
+
+BOOL_WITH_EXPLANATION_FORMAT_PROMPT = """
+Respond with the following json format:
+{BOOL_WITH_EXPLANATION_JSON_EXAMPLE}
+
+This output is going to be used downstream as input to another automated system, so make sure that your response is 100% valid json and matches the format exactly so it can be parsed correctly, e.g. don't include any '```json' or '```' in your response.
+
+"""
+
+BOOL_WITH_EXPLANATION_JSON_EXAMPLE = """
+{
+    "answer": "Y" or "N",
+    "explanation": str
+}
+"""
+
+COMMERCIAL_TO_RESIDENTIAL_ADAPTIVE_REUSE_PROMPT = """
+Here is a project being built in SF:
+{project_summary}
+
+Here is this property's existing use:
+{existing_use}
+
+Is this a "Commercial to Residential Adaptive Reuse" project?
+
+"""
+
+IS_HISTORIC_PROMPT = """
+Here is a project being built in SF:
+{project_summary}
+
+Is this a "Historic" project that does *not* include a new addition to a historic building?
+"""
+
+IS_CONVERSION_FROM_NONCONFORMING_TO_PERMITTED_RESIDENTIAL_PROMPT = """
+Here is a project being built in SF:
+{project_summary}
+
+Is this project a "Conversion of Non-conforming Use to Residential Use"?
+"""
+
+IS_ADU_PROMPT = """
+Here is a project being built in SF:
+{project_summary}
+
+Is this an "Accessory Dwelling Unit" project?
+"""
+
+IS_DWELLING_UNIT_PROMPT = """
+Here is a project being built in SF:
+{project_summary}
+
+Here is the definition of a "Dwelling Unit":
+{dwelling_unit_definition}
+
+Is this a "Dwelling Unit" project?
+"""
+
+IS_GROUP_HOUSING_PROMPT = """
+Here is a project being built in SF:
+{project_summary}
+
+Here is the definition of "Group Housing":
+{group_housing_definition}
+
+Is this a "Group Housing" project?
+"""
