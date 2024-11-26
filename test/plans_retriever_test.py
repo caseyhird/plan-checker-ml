@@ -1,5 +1,5 @@
 from retrieval.plans.plans_retriever import PlansRetriever
-from project import Project
+from project import PlansInfo
 
 if __name__ == "__main__":
     from dotenv import load_dotenv
@@ -7,11 +7,12 @@ if __name__ == "__main__":
     
     # plans_file = "./plans/100_Carmelita_plans.pdf"
     # plans_file = "./plans/13_Forest_Knolls_plans.pdf"
-    plans_file = "./plans/263_Lee_plans.pdf"
-    project = Project()
+    # plans_file = "./plans/263_Lee_plans.pdf"
+    plans_file = "./plans/1918_Powell_plans.pdf"
+    plans_info = PlansInfo()
     
     retriever = PlansRetriever(plans_file)
     print("Retrieving project info for plans file: ", plans_file)
-    project = retriever.retrieve_info_from_pdf(project)
-    print("Project info retrieved:")
-    print(project)
+    plans_info = retriever.retrieve_info_from_pdf(plans_info)
+    print("Plans info retrieved:")
+    print(plans_info)

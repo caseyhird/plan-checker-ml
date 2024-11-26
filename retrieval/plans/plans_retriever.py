@@ -1,6 +1,6 @@
 from retrieval.plans.models.gpt_page_model import GPTPageModel
 from retrieval.plans.models.claude_pdf_model import ClaudePDFModel
-from project import Project
+from project import PlansInfo
 import pymupdf
 import base64
 from io import BytesIO
@@ -33,24 +33,24 @@ class PlansRetriever:
 
         return pages
     
-    def retrieve_info_from_pdf(self, project: Project, num_iterations: int = 3) -> Project:
+    def retrieve_info_from_pdf(self, plans_info: PlansInfo, num_iterations: int = 3) -> PlansInfo:
         for _ in range(num_iterations):
-            remaining_fields = project.get_json_remaining_fields()
+            remaining_fields = plans_info.get_json_remaining_fields()
             if len(remaining_fields) == 0:
                 break
             response = self.claude_model.get_response(str(remaining_fields), self.pdf_base64)
             print(response)
-            project = project.model_copy(update=response)
-        return project
+            plans_info = plans_info.model_copy(update=response)
+        return plans_info
         
-    def retrieve_info_from_pages(self, project: Project) -> Project:
+    def retrieve_info_from_pages(self, plans_info: PlansInfo) -> PlansInfo:
         for page in self.plans_pages:
             # all fields we haven't yet retrieved
-            remaining_fields = project.get_json_remaining_fields()
+            remaining_fields = plans_info.get_json_remaining_fields()
             if len(remaining_fields) == 0:
                 break
             response = self.gpt_model.get_response(str(remaining_fields), f"data:image/png;base64,{page}")
             print(response)
-            project = project.model_copy(update=response)
+            plans_info = plans_info.model_copy(update=response)
 
-        return project
+        return plans_info

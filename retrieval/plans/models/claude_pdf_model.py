@@ -26,7 +26,7 @@ class ClaudePDFModel():
     def __init__(self):
         self.client = anthropic.Anthropic()
     
-    def get_response(self, remaining_fields: str, pdf_data: str) -> str:
+    def get_response(self, remaining_fields: str, pdf_data: str) -> dict:
         prompt = PROMPT.format(input_example=INPUT_EXAMPLE, output_example=OUTPUT_EXAMPLE, fields=remaining_fields)
         message = self.client.beta.messages.create(
             model="claude-3-5-sonnet-20241022",
