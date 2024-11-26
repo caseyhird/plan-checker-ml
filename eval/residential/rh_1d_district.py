@@ -1,7 +1,7 @@
 from typing import Callable
 import logging
-from tables.district import ComplianceStatus, District, DistrictID, EvaluationResult
-from tables.rule import Rule
+from eval.district import ComplianceStatus, District, DistrictID, EvaluationResult
+from eval.rule import Rule
 from models.chat_model import ChatModel
 
 class RH1DDistrict(District):
@@ -28,7 +28,7 @@ class RH1DDistrict(District):
         
     def _get_value_response_and_log(self, plans_model: ChatModel, question: str, previous_messages: list[dict] = []) -> str:
         logging.info(f"Getting value response for {question}")
-        response = plans_model.get_value_response(question, previous_messages)
+        response = plans_model._get_value_response_and_log(question, previous_messages)
         logging.info(f"Got value response for {question}: {response}")
         return response
 
@@ -38,8 +38,8 @@ class RH1DDistrict(District):
     def _height_evaluation(self, plans_model: ChatModel) -> EvaluationResult:
         chain_of_thought = []
         chain_of_thought.append("Evaluating height of dwelling and non-dwelling structures in plans")
-        dwelling_height = plans_model.get_value_response("If these plans contain any Dwelling Unit, what is the height of the tallest Dwelling Unit in feet?")
-        other_height = plans_model.get_value_response("If these plans contain any structure that is not a Dwelling Unit, what is the height of the tallest structure in feet?")
+        dwelling_height = plans_model._get_value_response_and_log("If these plans contain any Dwelling Unit, what is the height of the tallest Dwelling Unit in feet?")
+        other_height = plans_model._get_value_response_and_log("If these plans contain any structure that is not a Dwelling Unit, what is the height of the tallest structure in feet?")
         
         dwelling_height = float(dwelling_height) if dwelling_height != "null" else None
         other_height = float(other_height) if other_height != "null" else None
@@ -68,7 +68,7 @@ class RH1DDistrict(District):
     def _front_setback_evaluation(self, plans_model: ChatModel) -> EvaluationResult:
         chain_of_thought = []
         chain_of_thought.append(f"Evaluating front setback of structure in plans")
-        front_setback = plans_model.get_value_response("What is the front setback of the structure in feet?")
+        front_setback = plans_model._get_value_response_and_log("What is the front setback of the structure in feet?")
         
         front_setback = float(front_setback) if front_setback != "null" else None
         chain_of_thought.append(f"Found front setback: {front_setback}")
@@ -85,10 +85,10 @@ class RH1DDistrict(District):
         # check neighboring lots
         chain_of_thought.append(f"Checking neighboring lots for front setback requirements")
         left_question = "What is the front setback of the lot to the left in feet?"
-        left_lot_front_setback = plans_model.get_value_response(left_question)
+        left_lot_front_setback = plans_model._get_value_response_and_log(left_question)
         # include previous message to avoid confusing left and right
         prev_messages = [{"role": "user", "content": left_question}, {"role": "assistant", "content": left_lot_front_setback}]
-        right_lot_front_setback = plans_model.get_value_response("What is the front setback of the lot to the right in feet?", prev_messages)
+        right_lot_front_setback = plans_model._get_value_response_and_log("What is the front setback of the lot to the right in feet?", prev_messages)
         
         left_lot_front_setback = float(left_lot_front_setback) if left_lot_front_setback != "null" else None
         right_lot_front_setback = float(right_lot_front_setback) if right_lot_front_setback != "null" else None
@@ -107,7 +107,7 @@ class RH1DDistrict(District):
     def _rear_yard_evaluation(self, plans_model: ChatModel) -> EvaluationResult:
         chain_of_thought = []
         chain_of_thought.append(f"Evaluating rear yard of structure in plans")
-        rear_yard_depth = plans_model.get_value_response("What is the depth of the rear yard in feet?")
+        rear_yard_depth = plans_model._get_value_response_and_log("What is the depth of the rear yard in feet?")
         
         rear_yard_depth = float(rear_yard_depth) if rear_yard_depth != "null" else None
         chain_of_thought.append(f"Found rear yard depth: {rear_yard_depth}")
@@ -122,7 +122,7 @@ class RH1DDistrict(District):
         
         # compare with total lot depth
         chain_of_thought.append(f"Checking total lot depth to compare with rear yard depth")
-        total_lot_depth = plans_model.get_value_response("What is the depth of the entire lot in feet?")
+        total_lot_depth = plans_model._get_value_response_and_log("What is the depth of the entire lot in feet?")
         
         total_lot_depth = float(total_lot_depth) if total_lot_depth != "null" else None
         chain_of_thought.append(f"Found total lot depth: {total_lot_depth}")
@@ -143,7 +143,7 @@ class RH1DDistrict(District):
     def _side_yard_evaluation(self, plans_model: ChatModel) -> EvaluationResult:
         chain_of_thought = []
         chain_of_thought.append(f"Evaluating lot width of structure in plans")
-        lot_width = plans_model.get_value_response("What is the width of the entire lot in feet?")
+        lot_width = plans_model._get_value_response_and_log("What is the width of the entire lot in feet?")
         
         lot_width = float(lot_width) if lot_width != "null" else None
         chain_of_thought.append(f"Found lot width: {lot_width}")
@@ -157,9 +157,9 @@ class RH1DDistrict(District):
             return EvaluationResult(status=ComplianceStatus.COMPLIANT, chain_of_thought=chain_of_thought)
         
         left_question = "What is the width of the left side yard in feet?"
-        left_side_yard_width = plans_model.get_value_response(left_question)
+        left_side_yard_width = plans_model._get_value_response_and_log(left_question)
         prev_messages = [{"role": "user", "content": left_question}, {"role": "assistant", "content": left_side_yard_width}]
-        right_side_yard_width = plans_model.get_value_response("What is the width of the right side yard in feet?", prev_messages)
+        right_side_yard_width = plans_model._get_value_response_and_log("What is the width of the right side yard in feet?", prev_messages)
         
         left_side_yard_width = float(left_side_yard_width) if left_side_yard_width != "null" else None
         right_side_yard_width = float(right_side_yard_width) if right_side_yard_width != "null" else None
