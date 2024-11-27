@@ -3,7 +3,7 @@ from retrieval.plans.plans_retriever import PlansRetriever
 from retrieval.geo.special_use_retriever import SpecialUseRetriever
 from retrieval.geo.height_bulk_retriever import HeightBulkRetriever
 from retrieval.geo.zone_retriever import ZoneRetriever
-from project import Project
+from hardcode_approach.project import Project
 
 class ProjectRetriever:
     def __init__(self, address: str, plans_file: str):

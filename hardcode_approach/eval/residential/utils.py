@@ -1,5 +1,5 @@
 from eval.rule import EvaluationResult
-from project import Project
+from hardcode_approach.project import Project
 from eval.zoning_district import ComplianceStatus
 
 def front_setback_with_neighbors_and_global_min(project: Project, global_max_min: int) -> EvaluationResult:

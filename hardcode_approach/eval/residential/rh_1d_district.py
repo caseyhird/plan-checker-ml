@@ -1,7 +1,7 @@
 from eval.zoning_district import ComplianceStatus, ZoningDistrict, ZoningDistrictID, EvaluationResult
 from eval.residential.utils import front_setback_with_neighbors_and_global_min, rear_yard_depth_with_percentage_and_global_min
 from eval.rule import Rule
-from project import Project
+from hardcode_approach.project import Project
 
 class RH1DDistrict(ZoningDistrict):
     DISTRICT_NAME = ZoningDistrictID.RH_1D

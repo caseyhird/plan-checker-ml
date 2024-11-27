@@ -1,5 +1,5 @@
 from retrieval.plans.plans_retriever import PlansRetriever
-from project import PlansInfo
+from hardcode_approach.project import PlansInfo
 
 if __name__ == "__main__":
     from dotenv import load_dotenv

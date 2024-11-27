@@ -4,7 +4,7 @@ import requests
 import json
 import logging
 
-from prompts import BOOL_FORMAT_PROMPT, BOOL_WITH_EXPLANATION_FORMAT_PROMPT, VALUE_FORMAT_PROMPT
+from models.prompts import BOOL_FORMAT_PROMPT, BOOL_WITH_EXPLANATION_FORMAT_PROMPT, VALUE_FORMAT_PROMPT
 
 class ChatModel:
     def __init__(self):

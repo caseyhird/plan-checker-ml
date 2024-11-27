@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from enum import Enum
 from pydantic import BaseModel
-from project import Project
+from hardcode_approach.project import Project
 from typing import Callable
 import logging
 
