@@ -25,6 +25,7 @@ def get_section_contents(section_id: str) -> str:
     Args:
         section_id: The ID of the section to get the contents of.
         Articles can be searched with id="ARTICLE.<num>" (e.g. "ARTICLE.1"), sections or subsections can be searched with id="<num>" or "<num>.<letter>" (e.g. "124", "124.1", "124.2.a")
+        Tables can be searched with id="<num>.table.<num>" (e.g. "124.table.1") and images with id="<num>.image.<num>" (e.g. "124.image.1")
     """
     # TODO: only show parts that should exist in the section
     # TODO: maybe show children/descendants too?
@@ -33,7 +34,8 @@ def get_section_contents(section_id: str) -> str:
     title_str = f"Title: {node.get('title', '')}" if node.get('title', '') != '' else None
     text_str = f"Text: {node.get('text', '')}" if node.get('text', '') != '' else None
     table_str = f"Table: {node.get('table', '')}" if node.get('table', '') != '' else None
-    return "\n".join(filter(lambda x: x is not None, [id_str, title_str, text_str, table_str]))
+    image_str = f"Image: {node.get('image', '')}" if node.get('image', '') != '' else None
+    return "\n".join(filter(lambda x: x is not None, [id_str, title_str, text_str, table_str, image_str]))
 
 def view_section_children(section_id: str) -> str:
     """
@@ -43,7 +45,13 @@ def view_section_children(section_id: str) -> str:
         section_id: The ID of the section to get the children of, e.g. 124, 125.1, 324.2.a, etc.
     """
     children = codes_graph.successors(section_id)
-    return "\n".join(f"{child}: {codes_graph.nodes[child].get('title', 'No title')}" for child in sorted(children))
+    results = []
+    for child in sorted(children):
+        title = codes_graph.nodes[child].get('title', '')
+        if title == '':
+            title = 'No title'
+        results.append(f"{child}: {title}")
+    return "\n".join(results)
 
 def view_section_descendants(section_id: str) -> str:
     """

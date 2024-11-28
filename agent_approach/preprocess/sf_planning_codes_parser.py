@@ -237,12 +237,17 @@ class SFPlanningCodesParser:
                     title_pos = text.find("TABLE")
                 if title_pos != -1:
                     # get start of "table" and assume space + 3 digits after (from 124)
-                    table_node_title = text[title_pos:title_pos+9].strip()
-                    # find nearest ">" before title_pos and "<" after title_pos
-                    """ start_pos = text[:title_pos].rfind(">")
-                    end_pos = text[title_pos:].find("<")
-                    if start_pos != -1 and end_pos != -1:
-                        table_node_title = text[start_pos+1:end_pos].strip() """
+                    # table_node_title = text[title_pos:title_pos+9].strip()
+                    # search for <span> descendant of element that contains "Table" or "TABLE"
+                    for child in element.descendants:
+                        if ("Table" in child.text or "TABLE" in child.text):
+                            # judgement call of whether this is a title or just text
+                            child_text = child.text.strip()
+                            if len(child_text) < 100:
+                                table_node_title = child_text
+                            else:
+                                table_node_title = child_text[title_pos:title_pos+9].strip()
+                            break
                 # look backward if we didn't find a title
                 if len(table_node_title) == 0:
                     title_search_pos = children_pos-1
@@ -269,17 +274,34 @@ class SFPlanningCodesParser:
             print(children[i]) """
         return [child for i, child in enumerate(children) if i not in indices_to_remove]
     
+    def _parse_section_images(self, element: element.Tag, current_node_id: str) -> None:
+        images_urls = []
+        for child in element.descendants:
+            if child.name == "img":
+                images_urls.append(child.attrs.get("src", ""))
+        if len(images_urls) == 0:
+            return
+        
+        # check if current node already has any image children
+        num_existing_images = 0
+        for child in self.graph.neighbors(current_node_id):
+            if child.startswith(f"{current_node_id}.image."):
+                num_existing_images += 1
+        # add all images
+        for i, url in enumerate(images_urls):
+            image_node_id = f"{current_node_id}.image.{i+1+num_existing_images}"
+            self.graph.add_node(image_node_id, image=url)
+            self.graph.add_edge(current_node_id, image_node_id)
+    
     def _parse_section_contents(self, children: list[element.Tag], current_node_id: str) -> None:
-        num_children_before = len(children)
         children = self._parse_section_tables(children, current_node_id)
-        num_children_after = len(children)
-        # if num_children_before - num_children_after > 0:
-            # print(f"Removed {num_children_before - num_children_after} children from section {current_node_id}")
         section_stack = [(self.SubSectionType.TOP_LEVEL, current_node_id)]
         children_pos = 0
         while children_pos < len(children):
             element = children[children_pos]
             children_pos += 1
+            
+            self._parse_section_images(element, current_node_id)
             
             text = element.text.strip()
             if self._is_section_end(text):
@@ -299,10 +321,17 @@ class SFPlanningCodesParser:
                         section_stack = section_stack[:i]
                         break
                 
+                new_node_title = ""
+                # search for title by looking for any descendant of element that is a <span> with "font-weight: bold" style
+                for child in element.descendants:
+                    if child.name == "span" and "font-weight: bold" in child.attrs.get("style", ""):
+                        new_node_title = child.text.strip()
+                        break
+                
                 new_parent_id = ".".join([item[1] for item in section_stack])
                 section_stack.append((subsection_type, subsection_id))
                 new_node_id =  ".".join([item[1] for item in section_stack])
-                self.graph.add_node(new_node_id)
+                self.graph.add_node(new_node_id, title=new_node_title)
                 self.graph.add_edge(new_parent_id, new_node_id)
                 current_node_id = new_node_id
 
