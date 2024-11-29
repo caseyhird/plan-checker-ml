@@ -22,7 +22,13 @@ def test_get_section_contents():
         {"node_id": "132.c.2.image.2", "expected": "ID: 132.c.2.image.2\nImage: https://export.amlegal.com/media/6eeea56e640bcc3f7efc8ffa933908ec4a729cb3/IMAGES/0-0-0-5518.jpg"},
         {"node_id": "249.9.e.image.1", "expected": "ID: 249.9.e.image.1\nImage: https://export.amlegal.com/media/6eeea56e640bcc3f7efc8ffa933908ec4a729cb3/IMAGES/0-0-0-16057.png"}
     ]
-        # TODO: tests with images
+    for case in test_cases:
+        # add "children" part to case (just copy this code from agent_tools.py since it's no really what's being tested here)
+        children = view_section_children(case["node_id"])
+        if children != "":
+            case["expected"] += "\n" + "Children: " + children
+        
+    # TODO: tests with images
     for test_case in test_cases:
         node_id = test_case["node_id"]
         result = repr(get_section_contents(node_id))
@@ -98,10 +104,21 @@ def test_view_section_descendants():
     pass
 
 def test_view_section_path():
-    pass
+    test_cases = [
+        {"node_id": "124", "expected": "\n".join(["San Francisco Planning Code: San Francisco Planning Code", "ARTICLE.1.2: DIMENSIONS, AREAS, AND OPEN SPACES", "124: BASIC FLOOR AREA RATIO."])},
+        {"node_id": "249.20.c.4", "expected": "\n".join(["San Francisco Planning Code: San Francisco Planning Code", "ARTICLE.2: USE DISTRICTS", "249.20: GEARY-MASONIC SPECIAL USE DISTRICT.", "249.20.c: Development Controls.", "249.20.c.4: Parking and Loading Access."])}
+    ]
+    for test_case in test_cases:
+        node_id = test_case["node_id"]
+        result = view_section_path(node_id)
+        if result != test_case["expected"]:
+            print(f"Failed test case: {node_id}:\n\tExpected: {test_case['expected']}\n\tGot: {result}")
 
 def test_view_root_section():
-    pass
+    expected = "San Francisco Planning Code: San Francisco Planning Code"
+    result = view_root_section()
+    if result != expected:
+        print(f"Failed test case: view_root_section():\n\tExpected: {expected}\n\tGot: {result}")
 
 def test_get_dictionary_definition():
     test_cases = [
@@ -132,11 +149,3 @@ if __name__ == "__main__":
     print("Testing get dictionary definition...\n")
     test_get_dictionary_definition()
     
-    
-"""
-TODO in parser
-- known weird sections
-  - will just need to read them and see
-- image titles (maybe not really needed)
-- missing subsections that have annotation after id in text. Check out 209.3 (8)
-"""

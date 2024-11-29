@@ -20,7 +20,7 @@ def embedding_search(query: str, top_n: int = 5) -> str:
 
 def get_section_contents(section_id: str) -> str:
     """
-    Get the contents of a section.
+    Get the contents of a section, including any title, text, table, or image in this section, plus references to any children.
     
     Args:
         section_id: The ID of the section to get the contents of.
@@ -35,7 +35,9 @@ def get_section_contents(section_id: str) -> str:
     text_str = f"Text: {node.get('text', '')}" if node.get('text', '') != '' else None
     table_str = f"Table: {node.get('table', '')}" if node.get('table', '') != '' else None
     image_str = f"Image: {node.get('image', '')}" if node.get('image', '') != '' else None
-    return "\n".join(filter(lambda x: x is not None, [id_str, title_str, text_str, table_str, image_str]))
+    children = view_section_children(section_id)
+    children_str = f"Children: {children}" if children != '' else None
+    return "\n".join(filter(lambda x: x is not None, [id_str, title_str, text_str, table_str, image_str, children_str]))
 
 def view_section_children(section_id: str) -> str:
     """
@@ -71,13 +73,21 @@ def view_section_path(section_id: str) -> str:
         section_id: The ID of the section to get the path to, e.g. 124, 125.1, 324.2.a, etc.
     """
     path = nx.shortest_path(codes_graph, ROOT_NODE_ID, section_id)
-    return "\n".join(f"{node}: {codes_graph.nodes[node].get('title', 'No title')}" for node in path)
+    steps = []
+    for i in range(len(path)):
+        node_id = path[i]
+        node_title = codes_graph.nodes[node_id].get('title', '')
+        if node_title == '':
+            node_title = 'No title'
+        steps.append(f"{node_id}: {node_title}")
+    return "\n".join(steps)
 
 def view_root_section() -> str:
     """
     Get the id and title of the root section.
     """
-    return f"{ROOT_NODE_ID}: {codes_graph.nodes[ROOT_NODE_ID].get('title', 'No title')}"
+    node_title = codes_graph.nodes[ROOT_NODE_ID].get('title', 'No title')
+    return f"{ROOT_NODE_ID}: {node_title}"
 
 def get_dictionary_definition(term: str) -> str:
     """
