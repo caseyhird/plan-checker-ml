@@ -26,4 +26,4 @@ project_842 = Project(
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, stream=sys.stdout)
     agent = Agent(project=project_842)
-    agent.evaluate(question="What are the front setback requirements for this project?")
+    agent.evaluate(question="What are the front setback requirements for this house I'm building in the R2 district?")

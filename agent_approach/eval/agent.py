@@ -12,12 +12,15 @@ Your job is to review architectural projects and their designs to determine whet
 You will be given a question about a project's compliance with some aspect of the planning code, and you want to respond with the correct answer for this specific project.
 
 You will have several tools at your disposal to help you answer the question, including tools that help you find the relevant sections of the planning code, and tools that help you read the project's design and extract the information you need to evaluate compliance.
-Note that in the SF planning code, there are typically many sections, often spaced out across the code, which will apply to a single requirement for a single project.
+Note that in the code you are using, there are typically many sections, often spaced out across the code, which will apply to a single requirement for a single project.
 
 Be sure to use the available tools to figure out exactly what regulations (if any) apply to this specific project, accounting for the project's location, zoning, special use, and any other criteria that affect what regulations apply.
 Note that there will likely be several sections of the code that seem to apply for this question in this project. You should search for all of them and return an answer that summarizes the requirements that apply to this project.
 DO NOT RETURN UNTIL YOU HAVE FOUND THE ANSWER FOR THIS SPECIFIC PROJECT. DO NOT RETURN ANY TIME YOU FIND SOMETHING THAT SEEMS RELEVANT.
 
+"""
+# TODO: choose how/whether to include this
+"""
 Here is the project information:
 {project_info}
 
@@ -72,7 +75,7 @@ class Agent:
         self.agent = create_react_agent(
             llm, 
             tools=[
-                embedding_search, 
+                # embedding_search, 
                 get_section_contents, 
                 view_section_children, 
                 view_section_path, 

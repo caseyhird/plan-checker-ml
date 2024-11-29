@@ -6,8 +6,9 @@ from agent_approach.vector_store import VectorStore
 
 DICTIONARY_FILE = "./codes/san-francisco-ca-planning-definitions.json"
 dictionary = json.load(open(DICTIONARY_FILE))
-codes_tree = CodesTree(Code.SF_PLANNING_CODE)
-vector_store = VectorStore(Code.SF_PLANNING_CODE)
+# TODO: add class so we can choose the code
+codes_tree = CodesTree(Code.REDWOOD_ZONING_CODE)
+vector_store = VectorStore(Code.REDWOOD_ZONING_CODE)
 
 def embedding_search(query: str, top_n: int = 20) -> str:
     """
