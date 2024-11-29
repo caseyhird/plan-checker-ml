@@ -1,18 +1,14 @@
 import networkx as nx
-from pydantic import BaseModel
+from agent_approach.codes_tree import NodeData
 from agent_approach.preprocess.sf_planning_codes_parser import SFPlanningCodesParser
 
-class TreeNodeContents(BaseModel):
-    title: str = ""
-    text: str = ""
-    table: str = ""
 
 class TreeBuilder:
     def __init__(
         self, 
         codes_path: str, 
         root_node_id: str,
-        root_node_contents: TreeNodeContents
+        root_node_contents: NodeData
     ) -> None:
         self.codes_path = codes_path
         self.root_node_id = root_node_id
@@ -42,7 +38,7 @@ if __name__ == "__main__":
     tree_builder = TreeBuilder(
         codes_path="./codes/san_francisco-ca-planning-full.html", 
         root_node_id="San Francisco Planning Code",
-        root_node_contents=TreeNodeContents(title="San Francisco Planning Code")
+        root_node_contents=NodeData(title="San Francisco Planning Code")
     )
     tree_builder.build()
     tree_builder.save("./test_tree.graphml")

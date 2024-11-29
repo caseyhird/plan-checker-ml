@@ -2,18 +2,16 @@ import logging
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_openai import OpenAIEmbeddings
-from pydantic import BaseModel
-
-COLLECTION_NAME = "sf_planning_code"
-CHROMA_DIRECTORY = "./chroma_db"
+from agent_approach.code_options import Code, get_code_info
 
 class VectorStore:
-    def __init__(self, model: str = "text-embedding-3-small"):
+    def __init__(self, code: Code, model: str = "text-embedding-3-small"):
         embedding_func = OpenAIEmbeddings(model=model)
+        code_info = get_code_info(code)
         self.vector_store = Chroma(
-            collection_name=COLLECTION_NAME,
+            collection_name=code_info.vector_store_collection_name,
             embedding_function=embedding_func,
-            persist_directory=CHROMA_DIRECTORY,
+            persist_directory=code_info.vector_store_path,
         )
         
     def search(self, query: str, k: int) -> list[Document]:

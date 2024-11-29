@@ -43,6 +43,8 @@ TODO:
     - compute optimization
         - probably not a big deal now, but may end up using a ton of queries
         - maybe smaller model for some, encourage multiple tool calls per query (if hitting query instead of token limit), etc.
+    - get some grounded test cases
+        - or other forms of evaluation. Maybe a good time to revist having our agent take a licensing exam?
 
 - project data gathering 
     - need to try some approaches
@@ -52,8 +54,7 @@ TODO:
         - human in the loop? Could the output from our agent just the requirements and let the human fill in the data from the plans where needed?
 
 - preprocessing
-    - add "summary" for each section that includes context, i.e. where this section is located in the code
-        - can use for embedding search or could do keyword search
+    - try with other codes and see if performance is any better anecdotally
     - known weird sections
         - will just need to read them and see
     - image titles (maybe not really needed)
@@ -88,15 +89,16 @@ class Agent:
             ]
         }
         logging.info(f"Starting evaluation with messages:\n{'\n'.join([m.pretty_repr() for m in inputs['messages']])}")
-        chain_of_thought = []
+        chain_of_thought = inputs["messages"].copy()
         steps = 0
         for s in self.agent.stream(inputs, stream_mode="values"):
-            message = s["messages"][-1]
-            chain_of_thought.append(message)
-            if isinstance(message, tuple):
-                print(message)
-            else:
-                message.pretty_print()
+            new_messages = s["messages"][len(chain_of_thought):]
+            chain_of_thought.extend(new_messages)
+            for message in new_messages:
+                if isinstance(message, tuple):
+                    print(message)
+                else:
+                    message.pretty_print()
                 
             steps += 1
             if steps > max_steps:

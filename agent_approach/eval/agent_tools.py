@@ -1,15 +1,13 @@
 import networkx as nx
 import json
+from agent_approach.codes_tree import CodesTree
+from agent_approach.code_options import Code
 from agent_approach.vector_store import VectorStore
-
-CODES_FILE = "./test_tree.graphml"
-ROOT_NODE_ID = "San Francisco Planning Code"
-codes_graph: nx.DiGraph = nx.read_graphml(CODES_FILE)
 
 DICTIONARY_FILE = "./codes/san-francisco-ca-planning-definitions.json"
 dictionary = json.load(open(DICTIONARY_FILE))
-
-vector_store = VectorStore()
+codes_tree = CodesTree(Code.SF_PLANNING_CODE)
+vector_store = VectorStore(Code.SF_PLANNING_CODE)
 
 def embedding_search(query: str, top_n: int = 20) -> str:
     """
@@ -23,7 +21,7 @@ def embedding_search(query: str, top_n: int = 20) -> str:
     ids = [result.metadata["id"] for result in search_results]
     results = []
     for id in ids:
-        title = codes_graph.nodes[id].get('title', 'No title')
+        title = codes_tree.get_node_data(id).title
         path = " --> ".join(_get_section_path(id))
         results.append(f"{id}: {title}\nPath: {path}")
     return "\n".join(results)
@@ -39,12 +37,12 @@ def get_section_contents(section_id: str) -> str:
     """
     # TODO: only show parts that should exist in the section
     # TODO: maybe show children/descendants too?
-    node = codes_graph.nodes[section_id]
+    node = codes_tree.get_node_data(section_id)
     id_str = f"ID: {section_id}"
-    title_str = f"Title: {node.get('title', '')}" if node.get('title', '') != '' else None
-    text_str = f"Text: {node.get('text', '')}" if node.get('text', '') != '' else None
-    table_str = f"Table: {node.get('table', '')}" if node.get('table', '') != '' else None
-    image_str = f"Image: {node.get('image', '')}" if node.get('image', '') != '' else None
+    title_str = f"Title: {node.title}" if node.title != '' else None
+    text_str = f"Text: {node.text}" if node.text != '' else None
+    table_str = f"Table: {node.table}" if node.table != '' else None
+    image_str = f"Image: {node.image}" if node.image != '' else None
     children = view_section_children(section_id)
     children_str = f"Children: {children}" if children != '' else None
     return "\n".join(filter(lambda x: x is not None, [id_str, title_str, text_str, table_str, image_str, children_str]))
@@ -56,10 +54,10 @@ def view_section_children(section_id: str) -> str:
     Args:
         section_id: The ID of the section to get the children of, e.g. 124, 125.1, 324.2.a, etc.
     """
-    children = codes_graph.successors(section_id)
+    children = codes_tree.get_node_children(section_id)
     results = []
     for child in sorted(children):
-        title = codes_graph.nodes[child].get('title', '')
+        title = codes_tree.get_node_data(child).title
         if title == '':
             title = 'No title'
         results.append(f"{child}: {title}")
@@ -72,15 +70,15 @@ def view_section_descendants(section_id: str) -> str:
     Args:
         section_id: The ID of the section to get the descendants of, e.g. 124, 125.1, 324.2.a, etc.
     """
-    descendants = nx.descendants(codes_graph, section_id)
-    return "\n".join(f"{descendant}: {codes_graph.nodes[descendant].get('title', 'No title')}" for descendant in descendants)
+    descendants = codes_tree.descendants(section_id)
+    return "\n".join(f"{descendant}: {codes_tree.get_node_data(descendant).title}" for descendant in descendants)
 
 def _get_section_path(section_id: str) -> list[str]:
-    path = nx.shortest_path(codes_graph, ROOT_NODE_ID, section_id)
+    path = codes_tree.get_node_path(section_id)
     steps = []
     for i in range(len(path)):
         node_id = path[i]
-        node_title = codes_graph.nodes[node_id].get('title', '')
+        node_title = codes_tree.get_node_data(node_id).title
         if node_title == '':
             node_title = 'No title'
         steps.append(f"{node_id}: {node_title}")
@@ -99,8 +97,8 @@ def view_root_section() -> str:
     """
     Get the id and title of the root section.
     """
-    node_title = codes_graph.nodes[ROOT_NODE_ID].get('title', 'No title')
-    return f"{ROOT_NODE_ID}: {node_title}"
+    node_title = codes_tree.get_node_data(codes_tree.root_node_id).title
+    return f"{codes_tree.root_node_id}: {node_title}"
 
 def get_dictionary_definition(term: str) -> str:
     """
