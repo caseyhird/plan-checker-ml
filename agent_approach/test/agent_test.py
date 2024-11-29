@@ -13,8 +13,17 @@ project_3300 = Project(
         special_use_districts=["Mission Alcohol Restrict", "Within 1/4 Mile of an Existing Fringe Financial Service", "Mission Street Formula Retail Restaurant Subdistrict", "Fringe Financial Services RUD"]
     )
 )
+project_842 = Project(
+    address="842 CALIFORNIA ST, San Francisco, CA 94103", 
+    description="The approximately 6,085-square-foot project site contains four existing buildings containing a total of five residential units and two commercial units. The height of the existing buildings on the project site ranges from approximately 10 feet to 35 feet. The project sponsor proposes to demolish the four existing buildings and construct an 89-foot-tall (101-foot-tall with elevator penthouse), eight-story residential building with 33 dwelling units. The proposed dwelling unit mix would be 4 three-bedroom units, 11 two-bedroom units, 14 one-bedroom units, and 4 studio units. The proposed building would be approximately 40,949 gross square feet in size and would include a 6,000-gross-square-foot subterranean garage. The proposed garage, which would be accessed by a 16-foot, 4-inch curb cut on Joice Street, would include 9 vehicular parking spaces and 34 Class 1 bicycle parking spaces. The project would provide approximately 1,693 square feet of private usable open space via balconies and 1,732 square feet of common usable open space via a common roof deck. The proposed sidewalk on Joice Street in front of the project site would be widened to 4 feet, 6 inches. The project would remove three trees on the project site. Project construction would require approximately 2,800 cubic yards of excavation with a maximum depth of approximately 25 feet below ground surface. Construction duration is estimated for 24 months. The proposed building foundation would be drilled piers. Pursuant to California Government Code Section 65915, the project sponsor has elected to use the State Density Bonus Law and has requested waivers from the Planning Code for Front Setback (Section 132), Rear Yard (Section 134), Dwelling Unit Exposure (Section 140), Height Limit (Section 260) to accommodate the additional units.", 
+    zoning_info=ZoneInfo(
+        zoning_district="RM-4 - residential- mixed, high density",
+        height_bulk_district="65-A", 
+        special_use_districts=["Within 1/4 Mile of an Existing Fringe Financial Service", "Nob Hill", "Group Housing Special Use District", "Priority Equity Geographies SUD"]
+    )
+)
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, stream=sys.stdout)
-    agent = Agent(project=project_3300)
-    agent.evaluate(question="What are the open space requirements for this project?")
+    agent = Agent(project=project_842)
+    agent.evaluate(question="Can I add a restaurant in the bottom floor of the building in this project?")

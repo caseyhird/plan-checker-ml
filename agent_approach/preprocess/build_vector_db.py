@@ -1,6 +1,7 @@
 import networkx as nx
 import logging
 import sys
+from agent_approach.eval.agent_tools import _get_section_path
 from agent_approach.vector_store import VectorStore
 from langchain_core.documents import Document
 from typing import Optional
@@ -17,11 +18,12 @@ class VectorDBBuilder:
         title = self.codes_graph.nodes[node_id].get("title", "")
         text = self.codes_graph.nodes[node_id].get("text", "")
         table = self.codes_graph.nodes[node_id].get("table", "")
+        path = " -> ".join(_get_section_path(node_id)[1:])
         
         # skipping over image nodes for now
         if text == "" and table == "":
             return None
-        content = f"ID: {node_id}\n" + (f"Title: {title}\n" if title != "" else "") + (f"Text: {text}\n" if text != "" else "") + (f"Table: {table}\n" if table != "" else "")
+        content = f"ID: {node_id}\n" + f"Path: {path}\n" + (f"Title: {title}\n" if title != "" else "") + (f"Text: {text}\n" if text != "" else "") + (f"Table: {table}\n" if table != "" else "")
 
         # TODO: additional metadata
         return Document(id=node_id, page_content=content, metadata={"id": node_id, "has_table": table != ""})

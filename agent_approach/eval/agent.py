@@ -14,7 +14,9 @@ You will be given a question about a project's compliance with some aspect of th
 You will have several tools at your disposal to help you answer the question, including tools that help you find the relevant sections of the planning code, and tools that help you read the project's design and extract the information you need to evaluate compliance.
 Note that in the SF planning code, there are typically many sections, often spaced out across the code, which will apply to a single requirement for a single project.
 
-Be sure to use the available tools to figure out exactly what regulations (if any) apply to this specific project, accounting for the project's location, zoning, use, and any other criteria that affect what regulations apply.
+Be sure to use the available tools to figure out exactly what regulations (if any) apply to this specific project, accounting for the project's location, zoning, special use, and any other criteria that affect what regulations apply.
+Note that there will likely be several sections of the code that seem to apply for this question in this project. You should search for all of them and return an answer that summarizes the requirements that apply to this project.
+DO NOT RETURN UNTIL YOU HAVE FOUND THE ANSWER FOR THIS SPECIFIC PROJECT. DO NOT RETURN ANY TIME YOU FIND SOMETHING THAT SEEMS RELEVANT.
 
 Here is the project information:
 {project_info}
@@ -50,7 +52,8 @@ TODO:
         - human in the loop? Could the output from our agent just the requirements and let the human fill in the data from the plans where needed?
 
 - preprocessing
-    - Add generated titles for all sections
+    - add "summary" for each section that includes context, i.e. where this section is located in the code
+        - can use for embedding search or could do keyword search
     - known weird sections
         - will just need to read them and see
     - image titles (maybe not really needed)
@@ -62,7 +65,7 @@ class AgentResponse(BaseModel):
     chain_of_thought: list[BaseMessage]
 
 class Agent:
-    def __init__(self, project: Project, model: str = "gpt-4o-mini", api_key_name: str = "OPENAI_API_KEY", temperature: float = 0):
+    def __init__(self, project: Project, model: str = "gpt-4o", api_key_name: str = "OPENAI_API_KEY", temperature: float = 0):
         self.project = project
         llm = ChatOpenAI(model=model, temperature=temperature, api_key=os.getenv(api_key_name))
         self.agent = create_react_agent(
