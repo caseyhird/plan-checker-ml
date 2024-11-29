@@ -3,3 +3,4 @@ __pycache__/
 .env
 test/test_data/codes/
 codes/graph_embedder*
+chroma_db/*
