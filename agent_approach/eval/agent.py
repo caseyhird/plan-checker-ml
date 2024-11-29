@@ -3,8 +3,9 @@ from pydantic import BaseModel
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 from langgraph.prebuilt import create_react_agent
+from agent_approach.code_options import Code
 from agent_approach.eval.project import Project
-from agent_approach.eval.agent_tools import embedding_search, get_section_contents, view_section_children, view_section_path, view_root_section, get_dictionary_definition
+from agent_approach.eval.agent_tools import AgentTools
 import os
 
 SYSTEM_PROMPT = """
@@ -69,20 +70,11 @@ class AgentResponse(BaseModel):
     chain_of_thought: list[BaseMessage]
 
 class Agent:
-    def __init__(self, project: Project, model: str = "gpt-4o", api_key_name: str = "OPENAI_API_KEY", temperature: float = 0):
+    def __init__(self, project: Project, code: Code, model: str = "gpt-4o", api_key_name: str = "OPENAI_API_KEY", temperature: float = 0):
         self.project = project
         llm = ChatOpenAI(model=model, temperature=temperature, api_key=os.getenv(api_key_name))
-        self.agent = create_react_agent(
-            llm, 
-            tools=[
-                # embedding_search, 
-                get_section_contents, 
-                view_section_children, 
-                view_section_path, 
-                view_root_section, 
-                get_dictionary_definition
-            ]
-        )
+        self.tools = AgentTools(code)
+        self.agent = create_react_agent(llm, tools=self.tools.get_tools())
         
     def evaluate(self, question: str, max_steps: int = 30) -> AgentResponse:
         inputs = {
