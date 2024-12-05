@@ -25,5 +25,8 @@ class CodesTree:
     def get_node_children(self, node_id: NodeID) -> list[NodeID]:
         return list(self.graph.successors(node_id))
     
+    def get_node_descendants(self, node_id: NodeID) -> list[NodeID]:
+        return list(nx.descendants(self.graph, node_id))
+    
     def get_node_path(self, node_id: NodeID) -> list[NodeID]:
         return list(nx.shortest_path(self.graph, node_id))

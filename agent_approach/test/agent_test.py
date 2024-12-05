@@ -23,6 +23,15 @@ project_842 = Project(
         special_use_districts=["Within 1/4 Mile of an Existing Fringe Financial Service", "Nob Hill", "Group Housing Special Use District", "Priority Equity Geographies SUD"]
     )
 )
+project_5214 = Project(
+    address="5214 Diamond Heights Blvd, San Francisco, CA 94131",
+    description="The Project proposes a 1,358 sf fitness studio in an existing vacant ground floor retail space, DBA Club Pilates. A Conditional Use Authorization for Formula Retail is requested.",
+    zoning_info=ZoneInfo(
+        zoning_district="NC-S - neighborhood commercial, shopping center",
+        height_bulk_district="40-X",
+        special_use_districts=["Central Neighborhoods Large Residence", "Family and Senior Housing Opportunity SUD"]
+    )
+)
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, stream=sys.stdout)

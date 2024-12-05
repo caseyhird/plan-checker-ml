@@ -25,11 +25,33 @@ class AgentTools:
         Find the top N sections by content embedding similarity.
         
         Args:
-            query: The query to search for. This will be embedded and compared to the section contents.
-            top_n: The number of sections to return.
+        query: The query to search for. This will be embedded and compared to the section contents.
+top_n: The number of sections to return.
         """
         search_results = self.vector_store.search(query, top_n)
         ids = [result.metadata["id"] for result in search_results]
+        return self._view_path(ids)
+
+    def string_find(self, pattern: str, subtree_root: str, top_n: int = 20) -> str:
+        """
+        Find the top N sections in the code that contain the given pattern the most times.
+        Args:
+            pattern: The pattern to search for.
+            subtree_root: The root of the subtree to search in.
+            top_n: The number of sections to return.
+        Returns:
+            A string containing the top N sections that match the pattern.
+        """
+        results = []
+        for id in self.codes_tree.get_node_descendants(subtree_root):
+            node_data = self.codes_tree.get_node_data(id)
+            count = node_data.text.count(pattern) + node_data.title.count(pattern)
+            if count > 0:
+                results.append((count, id))
+        results.sort(key=lambda x: x[0], reverse=True)
+        return self._view_path([id for _, id in results[:top_n]])
+
+    def _view_path(self, ids: list[str]) -> str:
         results = []
         for id in ids:
             title = self.codes_tree.get_node_data(id).title
