@@ -1,26 +1,21 @@
-import json
 import asyncio
-from db.supabase_client import SupabaseClient, Project, Template
-from eval_agent import EvalAgent
-import logging
+from typing import AsyncGenerator
+from pydantic import BaseModel, Field
+from langchain_core.messages import BaseMessage as Message
+from db.supabase_client import Project, Template
 
 async def analyze_project_task(project: Project, template: Template) -> None:
     await asyncio.sleep(5)
-    
-    try:
-        agent = EvalAgent(project)
-        result = agent.evaluate_template(template)
-        logging.info(f"Processed project. Result: {result}")
-    except Exception as e:
-        logging.error(f"Error processing project: {e}")
-        raise e
-    
-    # serialize result
-    result_dict = {}
-    for code_section, section_result in result.items():
-        result_dict[code_section] = section_result.model_dump()
-    result_str = json.dumps(result_dict)
+    raise NotImplementedError("Not implemented")
 
-    # record results in db
-    client = SupabaseClient()
-    client.update_project(project.id, result_str)
+class ChatRequest(BaseModel):
+    messages: list[Message] = Field(..., description="All the messages of the conversation so far, including the last one sent by the user")
+
+class ChatResponse(BaseModel):
+    answer: str
+
+async def stream_chat_task(request: ChatRequest) -> AsyncGenerator[str, None]:
+    latest_message = request.messages[-1]
+    for i in range(5):
+        await asyncio.sleep(1)
+        yield f"Chunk {i+1} of response to message {latest_message}\n"

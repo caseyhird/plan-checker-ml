@@ -5,10 +5,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 import os
 
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
-from chat_agent import ChatAgent, Message
-from db.supabase_client import SupabaseClient
-from server_tasks import analyze_project_task
+from server_tasks import ChatRequest, ChatResponse, analyze_project_task, stream_chat_task
 
 load_dotenv()
 
@@ -63,34 +62,10 @@ async def analyze_project(request: AnalyzeProjectRequest, background_tasks: Back
     return AnalyzeProjectResponse(message="Project analysis started")
 
 
-class ChatRequest(BaseModel):
-    project_id: str
-    section_id: str
-    question: str
-    message_history: list[Message]
-
-class ChatResponse(BaseModel):
-    answer: str
-
-@app.post("/chat-project")
-async def chat_project(request: ChatRequest) -> ChatResponse:
-    logging.info(f"Running chat_project for request {request}")
-    
-    try:
-        client = SupabaseClient()
-        project = client.get_project(request.project_id)
-    except Exception as e:
-        logging.error(f"Error getting project: {e}")
-        raise e
-    
-    try:
-        agent = ChatAgent(project)
-        answer = agent.chat(request.message_history, request.question, request.section_id)
-    except Exception as e:
-        logging.error(f"Error processing chat: {e}")
-        raise e
-    
-    return ChatResponse(answer=answer)
+@app.post("/stream-chat")
+async def stream_chat(request: ChatRequest) -> ChatResponse:
+    logging.info(f"Running stream chat for request {request}")
+    return StreamingResponse(stream_chat_task(request), media_type="text/plain")
 
 if __name__ == '__main__':
     import uvicorn

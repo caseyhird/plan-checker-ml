@@ -19,9 +19,6 @@ Be sure to use the available tools to figure out exactly what regulations (if an
 Note that there will likely be several sections of the code that seem to apply for this question in this project. You should search for all of them and return an answer that summarizes the requirements that apply to this project.
 DO NOT RETURN UNTIL YOU HAVE FOUND THE ANSWER FOR THIS SPECIFIC PROJECT. DO NOT RETURN ANY TIME YOU FIND SOMETHING THAT SEEMS RELEVANT.
 
-"""
-# TODO: choose how/whether to include this
-"""
 Here is the project information:
 {project_info}
 
@@ -38,9 +35,9 @@ ARTICLE.3.5: FEES
 
 """
 TODO:
-- agent
-    - Make our own react agent -- include "thought" with action
-        _ **** Does create_react_agent not handle multiple tools calls in one response? ****
+- retrieval agent
+    - More sophisticated agent architecture
+        - e.g. something like "Language Agent Tree Search"
     - Add tools for querying additional documents (e.g. state density bonus, residential design guidelines)
     - thorough evaluation of agent performance
         - maybe set up actual test cases like we have for tools where we have an expected correct answer
@@ -50,7 +47,11 @@ TODO:
     - get some grounded test cases
         - or other forms of evaluation. Maybe a good time to revist having our agent take a licensing exam?
 
-- project data gathering 
+- other retrieval tools
+    - maybe add a generic search engine API for other definitions, concepts?
+    - could just do a string find and search for exact text (like doing cmd+f in the browser)
+
+- data extraction agent
     - need to try some approaches
         - separate agent for collecting info from pdf plans (+ description?)
         - extract from IFC files
@@ -59,6 +60,7 @@ TODO:
 
 - preprocessing
     - try with other codes and see if performance is any better anecdotally
+        - other jurisdictions and other types of codes
     - known weird sections
         - will just need to read them and see
     - image titles (maybe not really needed)

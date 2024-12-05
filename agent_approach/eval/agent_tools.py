@@ -122,7 +122,3 @@ class AgentTools:
             The definition of the term, or "" if the term is not found.
         """
         return self.dictionary.get(term, "")
-
-    # TODO: maybe add a generic search engine API for other definitions, concepts?
-
-    # TODO: figure out functions for accessing BIM/IFC data
