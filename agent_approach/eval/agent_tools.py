@@ -1,5 +1,5 @@
 from typing import Callable
-import json
+import json  
 from agent_approach.codes_tree import CodesTree
 from agent_approach.code_options import Code, get_code_info
 from agent_approach.vector_store import VectorStore
@@ -23,7 +23,7 @@ class AgentTools:
     def embedding_search(self, query: str, top_n: int = 20) -> str:
         """
         Find the top N sections by content embedding similarity.
-        
+
         Args:
         query: The query to search for. This will be embedded and compared to the section contents.
 top_n: The number of sections to return.
