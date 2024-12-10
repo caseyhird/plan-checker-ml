@@ -19,6 +19,8 @@ if __name__ == "__main__":
     image_info = PDFPNGConverter().convert(pdf_path, page_num)
     tools = ExtractionTools(pdf_path, page_num, image_info)
     tools.get_all_text()
-    bounding_boxes = [e.bounding_box for e in tools.text_elements]
+    # bounding_boxes = [e.bounding_box for e in tools.text_elements]
     
-    draw_bounding_boxes(image_info.base64, bounding_boxes, "output.png")
+    for e in tools.text_elements:
+        print(f"{e.text} --> {e.bounding_box}")
+    # draw_bounding_boxes(image_info.base64, bounding_boxes, "output.png")

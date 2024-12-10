@@ -64,7 +64,7 @@ TASK REQUIREMENT:
 
 class ExtractionAgent:
     
-    # TODO: use better model 
+    # TODO: use better model "claude-3-haiku-20240307" "claude-3-5-sonnet-20241022"
     def __init__(self, pdf_path: str, page_num: int, model: str = "claude-3-haiku-20240307", max_steps: int = 10):
         self.image_info = PDFPNGConverter().convert(pdf_path, page_num)
         self.tools = ExtractionTools(pdf_path, page_num, self.image_info)

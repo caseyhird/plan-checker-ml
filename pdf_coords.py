@@ -1,5 +1,5 @@
 import fitz  # PyMuPDF
-import math
+
 def extract_text_with_coordinates(pdf_path: str, page_number: int) -> list[dict]:
     # Open the PDF file
     pdf_document = fitz.open(pdf_path)

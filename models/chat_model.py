@@ -5,6 +5,7 @@ import logging
 from abc import ABC, abstractmethod
 from anthropic import Anthropic
 from anthropic.types import TextBlock, ToolUseBlock, ImageBlockParam, ToolResultBlockParam
+from google.generativeai import GenerativeModel as GoogleChatClient
 from typing import Union
 from pydantic import BaseModel
 import os
