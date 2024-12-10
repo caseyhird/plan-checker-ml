@@ -4,3 +4,4 @@ __pycache__/
 test/test_data/codes/
 codes/graph_embedder*
 chroma_db/*
+.DS_Store
