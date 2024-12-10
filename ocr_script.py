@@ -1,4 +1,4 @@
-from extraction_agent.plans_retriever import PlansRetriever
+from extraction_agent.pdf_png_converter import PDFPNGConverter
 from extraction_agent.ocr import OCR
 import json
 
@@ -9,8 +9,7 @@ if __name__ == "__main__":
 
     plans_file_path = "./plans/5214_Diamond_Height_plans.pdf"
     plans_page_num = 5
-    retriever = PlansRetriever(plans_file_path=plans_file_path)
-    base64_image = retriever.mock_retrieve_plans(plans_page_num)
+    base64_image = PDFPNGConverter().convert(plans_file_path, plans_page_num)
     base64_image = f"data:image/png;base64,{base64_image}"
 
     

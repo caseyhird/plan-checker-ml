@@ -1,6 +1,5 @@
-from extraction_agent.plans_retriever import PlansRetriever
+from extraction_agent.pdf_png_converter import PDFPNGConverter
 from extraction_agent.extraction_tools import ExtractionTools
-from google.cloud.vision import EntityAnnotation
 from models.chat_model import AnthropicChatModel, Message
 from anthropic.types import TextBlock, ToolUseBlock, ToolResultBlockParam, ImageBlockParam
 
@@ -13,18 +12,22 @@ Use the tools available to you as you see fit to answer the question. You can us
 
 Use the following format:
 QUESTION: [The input question you must answer]
-TASK REQUIREMENT: [You should provide a comprehensive analysis of the criteria to choose between each option. Include key factors to focus on in solving this task, such as specific visual elements, data points, trends, patterns, and any contextual information that mightinfluence the decision. You can also try to decompose the problem into several key subproblems, with clues inferred from the following steps.]
-THOUGHT: [Your reasoning about the question or the last iteration’s observations. You should prioritize to think about which tools to use (and which parameters to input) and if you believe no existing tools will help further, use your own knowledge to reason towards the final answer. If there is no observation from the last iteration’s tool calling, you should examine the format of tool calling and recall the tool with proper format]
-TOOL RESULT: [The output of the called tools.]
-... (You can repeat Thought and tool calls as needed and will receive a tool result for each tool call. You may want spend several iterations thinking and you may want to call tools several times) 
-THOUGHT: [Your final reasoning based on all information gathered]
+IMAGE INFO: [Metadata about the image to help you use tools]
+TASK REQUIREMENT: [You should provide a comprehensive analysis of the steps you will take to answer the question. Include key factors to focus on in solving this task, and be as granular as possible so at each step you only have to focus on a single small task.]
 
+THOUGHT: [Your reasoning about the question or the last step's observations. Make sure you think about which tools to use (and which parameters to input), as well as using your own knowledge to reason towards the final answer.]
+TOOL RESULT: [The output of the called tools.]
+... (Repeat Thought and tool calls as needed and will receive a tool result for each tool call. You may want spend several iterations thinking and you may want to call tools several times) 
+
+FINAL ANSWER: [Your final answer to the question]
 """
 
 AGENT_PROMPT = """
 Begin! Let’s work on the following question -- remember to use the tools available to you and to check your answers. Make sure that any specific information you provide is coming from the image. If there is some information that is missing from the image which is needed to answer the question, you should say so. Use the "final_answer" tool to return the final answer to the user.
 QUESTION: {question}
+IMAGE INFO: {image_info}
 TASK REQUIREMENT: 
+
 """
 
 FOLLOW_UP_SYSTEM_PROMPT = """
@@ -38,29 +41,33 @@ Use the tools available to you as you see fit to answer the question. Use the "f
 
 Use the following format:
 QUESTION: [The input question you must answer]
+IMAGE INFO: [Metadata about the image to help you use tools]
 TEAMMATE ANSWER: [The answer provided by your teammate]
-THOUGHT: [Your reasoning about the question or the last iteration’s observations. You should prioritize to think about which tools to use (and which parameters to input) and if you believe no existing tools will help further, use your own knowledge to reason towards the final answer. If there is no observation from the last iteration’s tool calling, you should examine the format of tool calling and recall the tool with proper format]
+TASK REQUIREMENT: [You should provide a comprehensive analysis of the steps you will take to answer the question. Include key factors to focus on in solving this task, and be as granular as possible so at each step you only have to focus on a single small task.]
+
+THOUGHT: [Your reasoning about the question or the last step's observations. Make sure you think about which tools to use (and which parameters to input), as well as using your own knowledge to reason towards the final answer.]
 TOOL RESULT: [The output of the called tools.]
-... (You can repeat Thought and tool calls as needed and will receive a tool result for each tool call. You may want spend several iterations thinking and you may want to call tools several times) 
-THOUGHT: [Your final reasoning based on all information gathered]
+... (Repeat Thought and tool calls as needed and will receive a tool result for each tool call. You may want spend several iterations thinking and you may want to call tools several times) 
+
 FINAL ANSWER: [Your final answer to the question]
+
 """
 
 FOLLOW_UP_AGENT_PROMPT = """
 Begin! Let’s work on the following question -- remember to use the tools available to you and to check your answers. Make sure that any specific information you provide is coming from the image. If there is some information that is missing from the image which is needed to answer the question, you should say so. Use the "final_answer" tool to return the final answer to the user.
 QUESTION: {question}
+IMAGE INFO: {image_info}
 TEAMMATE ANSWER: {teammate_answer}
-THOUGHT:
+TASK REQUIREMENT:
+
 """
 
 class ExtractionAgent:
     
     # TODO: use better model 
-    def __init__(self, pdf_path: str, page_num: int, mock_ocr_results: list[EntityAnnotation], model: str = "claude-3-haiku-20240307", max_steps: int = 10):
-        # self.plans_retriever = PlansRetriever(pdf_path)
-        
-        # self.image_base64 = self.plans_retriever.mock_retrieve_plans(mock_plans_page_num)
-        self.tools = ExtractionTools(pdf_path, page_num, mock_ocr_results)
+    def __init__(self, pdf_path: str, page_num: int, model: str = "claude-3-haiku-20240307", max_steps: int = 10):
+        self.image_info = PDFPNGConverter().convert(pdf_path, page_num)
+        self.tools = ExtractionTools(pdf_path, page_num, self.image_info)
         
         self.chat_model = AnthropicChatModel(model=model, tools=self.tools.get_tools())
         self.max_steps = max_steps
@@ -93,9 +100,9 @@ class ExtractionAgent:
             )
         
     def answer_question(self, question: str, num_iterations: int = 1) -> str:
-        answer = self._generate_final_answer(SYSTEM_PROMPT, AGENT_PROMPT.format(question=question))
+        answer = self._generate_final_answer(SYSTEM_PROMPT, AGENT_PROMPT.format(question=question, image_info=self.image_info.get_summary()))
         for _ in range(num_iterations-1):
-            answer = self._generate_final_answer(FOLLOW_UP_SYSTEM_PROMPT, FOLLOW_UP_AGENT_PROMPT.format(question=question, teammate_answer=answer))
+            answer = self._generate_final_answer(FOLLOW_UP_SYSTEM_PROMPT, FOLLOW_UP_AGENT_PROMPT.format(question=question, teammate_answer=answer, image_info=self.image_info.get_summary()))
         return answer
 
     def _generate_final_answer(self, system_prompt: str, agent_prompt: str) -> str:
@@ -106,7 +113,7 @@ class ExtractionAgent:
                     source={
                         "type": "base64",
                         "media_type": "image/png",
-                        "data": self.image_base64,
+                        "data": self.image_info.base64,
                     },
                 ),
                 TextBlock(
