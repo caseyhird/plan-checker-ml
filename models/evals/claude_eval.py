@@ -2,7 +2,7 @@ from models.chat_model import AnthropicChatModel, Message, ImageBlockParam, Text
 import base64 
 
 if __name__ == "__main__":
-    image_path = "not_sign.png"
+    image_path = "./models/evals/not_rear_yard.png"
     with open(image_path, 'rb') as image_file:
         image_data = image_file.read()
         base64_string = base64.b64encode(image_data).decode('utf-8')
@@ -11,11 +11,11 @@ if __name__ == "__main__":
 An upstream agent is reviewing the project as a whole, and decided to take a screenshot from a page of the plans and pass this screenshot on to you.
 
 You are given the following description of the project:
-"The Project proposes a 1,358 sf fitness studio in an existing vacant ground floor retail space, DBA Club Pilates. A Conditional Use Authorization for Formula Retail is requested."
+"Revised scope of work to not demolish existing one-story garage. Construct a 3-story over basement two-family residence with off-street parking. Legalize legal nonconforming structure in rear through DBI unit verification process."
 
 And your job is to answer the following question(s):
-Does this image show any signs?
-If so, what are the dimensions of the sign?
+Does this image show the rear yard of the project?
+If so, what is the depth of the rear yard?
 """
 
     models = [
