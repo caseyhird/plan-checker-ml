@@ -25,8 +25,8 @@ class AgentTools:
         Find the top N sections by content embedding similarity.
         
         Args:
-        query: The query to search for. This will be embedded and compared to the section contents.
-top_n: The number of sections to return.
+            query: The query to search for. This will be embedded and compared to the section contents.
+            top_n: The number of sections to return.
         """
         search_results = self.vector_store.search(query, top_n)
         ids = [result.metadata["id"] for result in search_results]

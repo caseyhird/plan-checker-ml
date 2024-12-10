@@ -1,12 +1,67 @@
 from openai import OpenAI
-from openai.types.beta.thread_create_params import Message
 import requests
 import json
 import logging
-
+from abc import ABC, abstractmethod
+from anthropic import Anthropic
+from anthropic.types import TextBlock, ToolUseBlock, ImageBlockParam, ToolResultBlockParam
+from typing import Union
+from pydantic import BaseModel
+import os
 from models.prompts import BOOL_FORMAT_PROMPT, BOOL_WITH_EXPLANATION_FORMAT_PROMPT, VALUE_FORMAT_PROMPT
 
-class ChatModel:
+class Message(BaseModel):
+    role: str
+    content: list[Union[TextBlock, ToolUseBlock, ImageBlockParam, ToolResultBlockParam]]
+
+    def pretty_print(self):
+        text = "\n".join([c.text for c in self.content if isinstance(c, TextBlock)])
+        tool_calls = [f"{c.name}: {str(c.input)}" for c in self.content if isinstance(c, ToolUseBlock)]
+        tool_results = [f"{c['tool_use_id']}: {str(c['content'])}" for c in self.content if isinstance(c, dict) and c['type'] == "tool_result"]
+        print(f"\n{self.role}:\n{f'Text: {text}' if len(text) > 0 else ''}\n{f'Tool Calls: \n'.join([str(c) for c in tool_calls]) + '\n' if len(tool_calls) > 0 else ''}\n{f'Tool Results:\n'.join([str(c) for c in tool_results]) + '\n' if len(tool_results) > 0 else ''}")
+
+class ChatModel(ABC):
+    @abstractmethod
+    def get_str_response(self, messages: list[Message]) -> Message:
+        pass
+    
+class AnthropicChatModel(ChatModel):
+    def __init__(self, model: str = "claude-3-haiku-20240307", tools: list[dict] = [], max_tokens: int = 4096):
+        self.client = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+        self.model = model
+        self.max_tokens = max_tokens
+        self.tools = tools
+
+    def get_str_response(self, system_prompt: str, messages: list[Message]) -> tuple[str, Message]:
+        formatted_messages = [
+            {"role": msg.role, "content": msg.content} for msg in messages
+        ]
+
+        try:
+            # Send messages to Claude API
+            response = self.client.messages.create(
+                model=self.model,
+                max_tokens=self.max_tokens,
+                system=system_prompt,
+                messages=formatted_messages,
+                tools=self.tools,
+            )
+
+            # Return the first (and typically only) text content
+            return response.stop_reason, Message(
+                role=response.role,
+                content=response.content if isinstance(response.content, str) else [c.dict() for c in response.content]
+            )
+        
+        except Exception as e:
+            # Handle potential API errors
+            return "error", Message(
+                role="error", 
+                content=[TextBlock(type="text", text=f"API Error: {str(e)}")]
+            )
+
+
+class OpenAIChatModel(ChatModel):
     def __init__(self):
         self.client = OpenAI()
         self.file_ids = []

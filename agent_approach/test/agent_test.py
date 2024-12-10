@@ -32,6 +32,15 @@ project_5214 = Project(
         special_use_districts=["Central Neighborhoods Large Residence", "Family and Senior Housing Opportunity SUD"]
     )
 )
+project_1918 = Project(
+    address="1918 powell st, San Francisco, CA 94133",
+    description="Revised scope of work to not demolish existing one-story garage. Construct a 3-story over basement two-family residence with off-street parking. Legalize legal nonconforming structure in rear through DBI unit verification process.",
+    zoning_info=ZoneInfo(
+        zoning_district="RM-2 - residential- mixed, moderate density",
+        height_bulk_district="40-X",
+        special_use_districts=["Telegraph Hill-NB Residential"]
+    )
+)
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, stream=sys.stdout)
