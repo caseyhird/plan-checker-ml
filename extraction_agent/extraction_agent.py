@@ -32,12 +32,12 @@ What are your final answers to the questions?
 ASSISTANT_AGENT_PROMPT = """
 You are an AI agent who is part of a larger system for reviewing architectural plans to check code compliance.
 An upstream agent is reviewing the project as a whole, and decided to take a screenshot from a page of the plans and pass this screenshot on to you.
-The page was split into {num_pieces} pieces, and you are reviewing the piece at position {piece_position}.
+The page was split into {x_pieces} x {y_pieces} pieces, and you are reviewing the piece at position {x_piece},{y_piece} (0,0 is the top left corner of the page).
 
 You are given the following description of the project:
 {project_description}
 
-And this description of the image you are reviewing:
+And this description of the full page of the plans:
 {image_description}
 
 Review the image you are given and respond with any information in your image that helps answer the following question(s):
@@ -51,7 +51,7 @@ Please respond now with only your answer:
 class ExtractionAgent:
     
     def __init__(self, pdf_path: str, page_num: int, image_split_steps: tuple[int, int], model: str = "claude-3-5-sonnet-20241022"):
-        self.page_info = PDFPNGConverter().convert(pdf_path, page_num, image_split_steps)
+        self.page_info = PDFPNGConverter().convert(pdf_path, page_num, image_split_steps, overlap=0.5, dpi=150)
         self.chat_model = AnthropicChatModel(model=model)
         
     def answer_question(self, questions: str, project_description: str) -> str:
@@ -76,11 +76,11 @@ class ExtractionAgent:
         image_description = image_description_message.content[0].text
         print(f"Image description: {image_description}\n\n")
         
-        num_pieces = len(self.page_info.split_image_info) * len(self.page_info.split_image_info[0])
+        # TODO: process image chunks in parallel
         responses = []
-        for x, image_info_row in enumerate(self.page_info.split_image_info):
+        for y, image_info_row in enumerate(self.page_info.split_image_info):
             response_row = []
-            for y, image_info in enumerate(image_info_row):
+            for x, image_info in enumerate(image_info_row):
                 _, assistant_response_message = self.chat_model.get_str_response(
                     "", 
                     [
@@ -98,8 +98,10 @@ class ExtractionAgent:
                                 TextBlock(
                                     type="text",
                                     text=ASSISTANT_AGENT_PROMPT.format(
-                                        num_pieces=str(num_pieces),
-                                        piece_position=f"{x},{y}",
+                                        x_pieces=str(len(self.page_info.split_image_info[0])),
+                                        y_pieces=str(len(self.page_info.split_image_info)),
+                                        x_piece=str(x),
+                                        y_piece=str(y),
                                         project_description=project_description,
                                         image_description=image_description,
                                         questions=questions
