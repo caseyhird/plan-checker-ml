@@ -32,7 +32,7 @@ class AnthropicChatModel(ChatModel):
         self.max_tokens = max_tokens
         self.tools = tools
 
-    def get_str_response(self, system_prompt: str, messages: list[Message]) -> tuple[str, Message]:
+    def get_str_response(self, system_prompt: str, messages: list[Message]) -> list[str, Message, None]:
         formatted_messages = [
             {"role": msg.role, "content": msg.content} for msg in messages
         ]

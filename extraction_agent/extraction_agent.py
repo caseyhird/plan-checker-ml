@@ -51,16 +51,11 @@ Please respond now with only your answer:
 class ExtractionAgent:
     
     def __init__(self, pdf_path: str, page_num: int, image_split_steps: tuple[int, int], model: str = "claude-3-5-sonnet-20241022"):
-        self.page_info = PDFPNGConverter().convert(pdf_path, page_num, image_split_steps, overlap=0.5, dpi=150)
+        self.page_info = PDFPNGConverter().convert(pdf_path, page_num, image_split_steps)
         self.chat_model = AnthropicChatModel(model=model)
         
     def answer_question(self, questions: str, project_description: str) -> str:
-        _, image_description_message = self.chat_model.get_str_response(
-            DESCRIPTION_AGENT_PROMPT.format(
-                project_description=project_description, 
-                questions=questions
-            ), 
-            [    
+        start_messages = [    
                 Message(role="user", content=[
                     ImageBlockParam(
                         type="image",
@@ -70,8 +65,14 @@ class ExtractionAgent:
                             "data": self.page_info.base_image_info.base64,
                         },
                     )
-                ])
-            ]
+            ])
+        ]
+        _, image_description_message = self.chat_model.get_str_response(
+            DESCRIPTION_AGENT_PROMPT.format(
+                project_description=project_description, 
+                questions=questions
+            ), 
+            start_messages
         )
         image_description = image_description_message.content[0].text
         print(f"Image description: {image_description}\n\n")
@@ -122,7 +123,13 @@ class ExtractionAgent:
         
         _, final_answer_message = self.chat_model.get_str_response(
             "", 
-            [
+            start_messages + [
+                Message(role="assistant", content=[
+                    TextBlock(
+                        type="text",
+                        text=image_description
+                    )
+                ]),
                 Message(role="user", content=[
                     TextBlock(
                         type="text",

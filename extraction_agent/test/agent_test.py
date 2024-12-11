@@ -7,7 +7,7 @@ if __name__ == "__main__":
     # plans_page_num = 5
     # plans_page_num = 10
     plans_page_num = 1
-    image_split_steps = (6,5)
+    image_split_steps = (4,3)
     # project_description = "The Project proposes a 1,358 sf fitness studio in an existing vacant ground floor retail space, DBA Club Pilates. A Conditional Use Authorization for Formula Retail is requested."
     # project_description = "Revised scope of work to not demolish existing one-story garage. Construct a 3-story over basement two-family residence with off-street parking. Legalize legal nonconforming structure in rear through DBI unit verification process."
     project_description = "Certificate of Appropriateness for new dormer at gable roof at rear of property with one new window facing the rear yard. New handrail at front stair."

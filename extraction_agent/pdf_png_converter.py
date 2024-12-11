@@ -2,7 +2,7 @@ import pymupdf
 import base64
 from io import BytesIO
 from pydantic import BaseModel
-from PIL import Image
+from PIL import Image, ImageDraw
 
 DEFAULT_PDF_DPI = 72
 DEFAULT_PNG_DPI = 300
@@ -133,3 +133,90 @@ class PDFPNGConverter:
 
         return window_pieces
 
+    def _sliding_window_with_single_bounding_box(
+        self,
+        image: Image.Image, 
+        steps: tuple[int, int], 
+        overlap: float
+    ) -> list[list[Image.Image]]:
+        """
+        Creates a 2D list of images, where each image is the original with a single red bounding box.
+
+        Args:
+            image (Image.Image): The input image to be analyzed.
+            steps (Tuple[int, int]): The number of steps in the x and y directions (steps_x, steps_y).
+            overlap (float): The overlap fraction between 0 and 1 for the sliding window.
+
+        Returns:
+            List[List[Image.Image]]: A 2D matrix of images, each with a single bounding box.
+        """
+        if not (0 <= overlap < 1):
+            raise ValueError("Overlap must be between 0 (no overlap) and 1 (complete overlap).")
+
+        steps_x, steps_y = steps
+
+        # Get the dimensions of the original image
+        img_width, img_height = image.size
+
+        # Calculate the window size based on the number of steps and overlap
+        window_width = int(img_width / float(steps_x - steps_x*overlap + overlap))
+        window_height = int(img_height / float(steps_y - steps_y*overlap + overlap))
+        
+        # Calculate the step sizes based on the window size and overlap
+        step_size_x = int(window_width * (1 - overlap))
+        step_size_y = int(window_height * (1 - overlap))
+        
+        # Create a 2D list to store the images with bounding boxes
+        window_pieces = []
+
+        # Iterate over the image using the sliding window
+        for y in range(0, img_height - window_height + 1, step_size_y):
+            row_pieces = []
+            for x in range(0, img_width - window_width + 1, step_size_x):
+                # Create a copy of the image to draw on
+                annotated_image = image.copy()
+                draw = ImageDraw.Draw(annotated_image)
+                
+                # Draw a red bounding box
+                box = (x, y, x + window_width, y + window_height)
+                draw.rectangle(box, outline='red', width=8)
+                
+                row_pieces.append(annotated_image)
+            window_pieces.append(row_pieces)
+
+        # Handle the case where the last windows may not align perfectly
+        if (img_width - window_width) % step_size_x != 0:
+            for row_idx, y in enumerate(range(0, img_height - window_height + 1, step_size_y)):
+                # Create a copy of the image to draw on
+                annotated_image = image.copy()
+                draw = ImageDraw.Draw(annotated_image)
+                
+                box = (img_width - window_width, y, img_width, y + window_height)
+                draw.rectangle(box, outline='red', width=8)
+                
+                window_pieces[row_idx].append(annotated_image)
+
+        if (img_height - window_height) % step_size_y != 0:
+            row_pieces = []
+            for x in range(0, img_width - window_width + 1, step_size_x):
+                # Create a copy of the image to draw on
+                annotated_image = image.copy()
+                draw = ImageDraw.Draw(annotated_image)
+                
+                box = (x, img_height - window_height, x + window_width, img_height)
+                draw.rectangle(box, outline='red', width=8)
+                
+                row_pieces.append(annotated_image)
+            window_pieces.append(row_pieces)
+
+        if (img_width - window_width) % step_size_x != 0 and (img_height - window_height) % step_size_y != 0:
+            # Create a copy of the image to draw on
+            annotated_image = image.copy()
+            draw = ImageDraw.Draw(annotated_image)
+            
+            box = (img_width - window_width, img_height - window_height, img_width, img_height)
+            draw.rectangle(box, outline='red', width=8)
+            
+            window_pieces[-1].append(annotated_image)
+
+        return window_pieces
