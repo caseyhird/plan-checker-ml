@@ -1,5 +1,5 @@
 from PIL import Image, ImageDraw
-from extraction_agent.pdf_png_converter import PDFPNGConverter
+from extraction_agent.pdf_handler import PDFHandler
 
 def draw_bbox(image: Image.Image, bbox_proportions: list[float]):
     bbox = [
@@ -23,7 +23,7 @@ if __name__ == "__main__":
         [0.7, 0.05, 0.9, 0.15]
         ]
     
-    pdf_png_converter = PDFPNGConverter()
+    pdf_png_converter = PDFHandler()
     image = pdf_png_converter._to_png_pil_image(pdf_path, page_num, dpi_ratio)
     image.save(f"extraction_agent/test/output/no_bbox.png")
 

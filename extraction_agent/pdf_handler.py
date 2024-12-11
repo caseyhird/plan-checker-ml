@@ -3,6 +3,8 @@ import base64
 from io import BytesIO
 from pydantic import BaseModel
 from PIL import Image, ImageDraw
+from typing import Optional
+import fitz
 
 DEFAULT_PDF_DPI = 72
 DEFAULT_PNG_DPI = 300
@@ -14,42 +16,40 @@ class ImageInfo(BaseModel):
     
     def get_summary(self) -> str:
         return f"Width: {self.width}, Height: {self.height}"
-
-
-class PageInfo(BaseModel):
-    page_num: int
-    dpi_ratio: float
-    base_image_info: ImageInfo
-    split_image_info: list[list[ImageInfo]]
     
-class PDFPNGConverter:
+class TextElement(BaseModel):
+    text: str
+    bounding_box: tuple[int, int, int, int]
     
-    def convert(self, pdf_path: str, page_num: int, steps: tuple[int, int], overlap: float = 0.5, dpi: int = DEFAULT_PNG_DPI) -> PageInfo:
-        """
-        Returns a url (base64 encoded) to the page of the plans that is needed for the question
-        """
-
-        try:
-            dpi_ratio = dpi / DEFAULT_PDF_DPI
-            pil_image = self._to_png_pil_image(pdf_path, page_num, dpi_ratio)
-            window_pieces = self._sliding_window_with_steps(pil_image, steps, overlap)
+class PDFHandler:
+    def __init__(self, pdf_path: str, page_num: int, overlap: float = 0.5, dpi: int = DEFAULT_PNG_DPI, steps: tuple[int, int] = (4, 3)):
+        self.pdf_path = pdf_path
+        self.page_num = page_num
+        self.overlap = overlap
+        self.dpi_ratio = dpi / DEFAULT_PDF_DPI
+        self.steps = steps
+        
+        self.base_image_info: Optional[ImageInfo] = None
+        self.split_image_info: Optional[list[list[ImageInfo]]] = None
+        self.text_elements: Optional[list[TextElement]] = None
+        
+    def get_page_image_info(self) -> ImageInfo:
+        if self.base_image_info is None:
+            self.base_image_info = self._to_image_info(self._to_png_pil_image(self.pdf_path, self.page_num, self.dpi_ratio))
+        return self.base_image_info
+    
+    def get_split_image_info(self) -> list[list[ImageInfo]]:
+        if self.split_image_info is None:
+            window_pieces = self._sliding_window_with_steps(self.get_page_image_info(), self.steps, self.overlap)
             
-            image_info_list = []
+            self.split_image_info = []
             for row in window_pieces:
                 row_image_info_list = []
                 for piece in row:
                     row_image_info_list.append(self._to_image_info(piece))
-                image_info_list.append(row_image_info_list)
-            
-            return PageInfo(
-                page_num=page_num,
-                dpi_ratio=dpi_ratio,
-                base_image_info=self._to_image_info(pil_image),
-                split_image_info=image_info_list
-            )
+                self.split_image_info.append(row_image_info_list)
 
-        except Exception as e:
-            raise RuntimeError(f"Error retrieving plans: {e}")
+        return self.split_image_info
         
     def _to_image_info(self, image: Image.Image) -> ImageInfo:
         buffer = BytesIO()
@@ -220,3 +220,55 @@ class PDFPNGConverter:
             window_pieces[-1].append(annotated_image)
 
         return window_pieces
+    
+    
+    def get_all_text(self) -> list[TextElement]:  
+        if self.text_elements is not None:
+            return self.text_elements
+        
+        def pdf_to_image_coords(bbox: list[float]) -> tuple[int, int, int, int]:
+            x0, y0, x1, y1 = bbox
+            page_image_info = self.get_page_image_info()
+            img_height = page_image_info.height
+            with fitz.open(self.pdf_path) as pdf_document:
+                page = pdf_document[self.page_num]
+                rotation = page.rotation
+                
+                if rotation == 0:
+                    img_x0 = int(x0 * self.dpi_ratio)
+                    img_y0 = int(img_height - y1 * self.dpi_ratio)
+                    img_x1 = int(x1 * self.dpi_ratio)
+                    img_y1 = int(img_height - y0 * self.dpi_ratio)
+                elif rotation == 90:
+                    img_x0 = int(img_height - y1 * self.dpi_ratio)
+                    img_y0 = int(x0 * self.dpi_ratio)
+                    img_x1 = int(img_height - y0 * self.dpi_ratio)
+                    img_y1 = int(x1 * self.dpi_ratio)
+                elif rotation == 180:
+                    img_x0 = int(img_height - x1 * self.dpi_ratio)
+                    img_y0 = int(img_height - y1 * self.dpi_ratio)
+                    img_x1 = int(img_height - x0 * self.dpi_ratio)
+                    img_y1 = int(img_height - y0 * self.dpi_ratio)
+                elif rotation == 270:
+                    img_x0 = int(y0 * self.dpi_ratio)
+                    img_y0 = int(img_height - x1 * self.dpi_ratio)
+                    img_x1 = int(y1 * self.dpi_ratio)
+                    img_y1 = int(img_height - x0 * self.dpi_ratio)
+            return img_x0, img_y0, img_x1, img_y1
+        
+        pdf_document = fitz.open(self.pdf_path)
+        text_data = []
+        # Loop through each page
+        page = pdf_document[self.page_num]
+        
+        for block in page.get_text("dict")["blocks"]:
+            for line in block.get("lines", []):
+                for span in line.get("spans", []):
+                    text_data.append(TextElement(
+                        text=span["text"],
+                        bounding_box=pdf_to_image_coords(span["bbox"]),  # x0, y0, x1, y1
+                        page=self.page_num + 1
+                    ))
+          
+        self.text_elements = text_data
+        return self.text_elements

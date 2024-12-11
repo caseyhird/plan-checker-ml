@@ -1,4 +1,4 @@
-from extraction_agent.pdf_png_converter import PDFPNGConverter
+from extraction_agent.pdf_handler import PDFHandler
 from models.chat_model import AnthropicChatModel, Message
 from anthropic.types import TextBlock, ImageBlockParam
 
@@ -51,7 +51,7 @@ Please respond now with only your answer:
 class ExtractionAgent:
     
     def __init__(self, pdf_path: str, page_num: int, image_split_steps: tuple[int, int], model: str = "claude-3-5-sonnet-20241022"):
-        self.page_info = PDFPNGConverter().convert(pdf_path, page_num, image_split_steps)
+        self.page_info = PDFHandler().convert(pdf_path, page_num, image_split_steps)
         self.chat_model = AnthropicChatModel(model=model)
         
     def answer_question(self, questions: str, project_description: str) -> str:
