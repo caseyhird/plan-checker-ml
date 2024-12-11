@@ -5,7 +5,6 @@ import logging
 from abc import ABC, abstractmethod
 from anthropic import Anthropic
 from anthropic.types import TextBlock, ToolUseBlock, ImageBlockParam, ToolResultBlockParam
-from google.generativeai import GenerativeModel as GoogleChatClient
 from typing import Union
 from pydantic import BaseModel
 import os
@@ -27,7 +26,7 @@ class ChatModel(ABC):
         pass
     
 class AnthropicChatModel(ChatModel):
-    def __init__(self, model: str = "claude-3-haiku-20240307", tools: list[dict] = [], max_tokens: int = 4096):
+    def __init__(self, model: str = "claude-3-5-sonnet-20241022", tools: list[dict] = [], max_tokens: int = 4096):
         self.client = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
         self.model = model
         self.max_tokens = max_tokens
