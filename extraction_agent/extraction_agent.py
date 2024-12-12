@@ -1,4 +1,5 @@
-from extraction_agent.pdf_handler import PDFHandler
+from concurrent.futures import ThreadPoolExecutor
+from extraction_agent.pdf_handler import ImageInfo, PDFHandler
 from models.chat_model import AnthropicChatModel
 import logging
 
@@ -69,29 +70,7 @@ class ExtractionAgent:
         )
         logging.info(f"Image description: {image_description}\n\n")
         
-        # TODO: process image chunks in parallel
-        responses = []
-        for y, image_info_row in enumerate(self.pdf_handler.get_split_image_info()):
-            response_row = []
-            for x, image_info in enumerate(image_info_row):
-                assistant_chat_model = AnthropicChatModel(model=self.model)
-                assistant_response = assistant_chat_model.get_str_response(
-                    ASSISTANT_AGENT_PROMPT.format(
-                        project_description=project_description,
-                        image_description=image_description,
-                        questions=questions,
-                        full_width=self.pdf_handler.get_page_image_info().width,
-                        full_height=self.pdf_handler.get_page_image_info().height,
-                        bounding_box=str(image_info.bounding_box),
-                        text_elements="\n".join([f"\"{text_element.text}\" -> {text_element.bounding_box}" for text_element in self.pdf_handler.get_text_elements()])
-                    ),
-                    image_info.base64
-                )
-                response_message = f"Model response for image cropped from {image_info.bounding_box}: {assistant_response}\n\n"
-                response_row.append(response_message)
-                logging.info(response_message)
-            responses.append(response_row)
-        
+        responses = self._get_assistant_responses(self.pdf_handler.get_split_image_info(), project_description, image_description, questions)
         responses_str = "\n".join([response for response_row in responses for response in response_row])
         
         final_answer = root_chat_model.get_str_response(
@@ -102,6 +81,58 @@ class ExtractionAgent:
         )
         logging.info(f"Final answer: {final_answer}\n\n")
         return final_answer
+    
+    def _get_assistant_responses(self, input_array: list[list[ImageInfo]], project_description: str, image_description: str, questions: str) -> list[list[str]]:
+        """
+        Concurrently processes each element in a the 2D array of cropped images.
+
+        Args:
+            input_array (list[list[ImageInfo]]): The 2D array to process.
+
+        Returns:
+            list[list[str]]: A 2D array with the results from the assistant agents.
+        """
+        # Flatten the input array to a 1D list for easier threading
+        flat_input = [item for row in input_array for item in row]
+
+        # Define a wrapper to track the indices
+        def wrapper(index):
+            row, col = divmod(index, len(input_array[0]))  # Map flat index to 2D index
+            logging.info(f"Processing row {row}, col {col}")
+            return row, col, self._query_assistant_agent(input_array[row][col], project_description, image_description, questions)
+
+        # Use ThreadPoolExecutor to process each element concurrently
+        results = {}
+        with ThreadPoolExecutor() as executor:
+            future_to_index = {executor.submit(wrapper, idx): idx for idx in range(len(flat_input))}
+
+            for future in future_to_index:
+                row, col, result = future.result()
+                logging.info(f"Result for row {row}, col {col}: {result}")
+                results[(row, col)] = result
+
+        # Reconstruct the 2D array from the results
+        output_array = [
+            [results[(i, j)] for j in range(len(input_array[0]))]
+            for i in range(len(input_array))
+        ]
+
+        return output_array
         
+    def _query_assistant_agent(self, image_info: ImageInfo, project_description: str, image_description: str, questions: str) -> str:
+        assistant_chat_model = AnthropicChatModel(model=self.model)
+        assistant_response = assistant_chat_model.get_str_response(
+            ASSISTANT_AGENT_PROMPT.format(
+                project_description=project_description,
+                image_description=image_description,
+                questions=questions,
+                full_width=self.pdf_handler.get_page_image_info().width,
+                full_height=self.pdf_handler.get_page_image_info().height,
+                bounding_box=str(image_info.bounding_box),
+                text_elements="\n".join([f"\"{text_element.text}\" -> {text_element.bounding_box}" for text_element in self.pdf_handler.get_text_elements()])
+            ),
+            image_info.base64
+        )
+        return f"Model response for image cropped from {image_info.bounding_box}: {assistant_response}\n\n"
 
 

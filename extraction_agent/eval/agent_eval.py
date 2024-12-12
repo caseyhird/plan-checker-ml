@@ -1,5 +1,6 @@
 from extraction_agent.extraction_agent import ExtractionAgent
 import logging
+import time
 
 if __name__ == "__main__":
     examples = [
@@ -28,7 +29,7 @@ if __name__ == "__main__":
             "question": "Does this image show the rear yard of 60 Carmelita? If so, what is the depth of the rear yard of 60 Carmelita?"
         }
     ]
-    num_iterations = 3
+    num_iterations = 1
     
     for i, example in enumerate(examples):
         plans_file_path = example["plans_file_path"]
@@ -38,7 +39,7 @@ if __name__ == "__main__":
         address = example["address"]
         question = example["question"]
         for j in range(num_iterations):
-            logging.basicConfig(level=logging.INFO, filename=f"./extraction_agent/eval/output/agent_eval_{i+1}_iteration_{j+1}.log")
+            logging.basicConfig(level=logging.INFO, filename=f"./extraction_agent/eval/output/agent_eval_{time.strftime('%Y-%m-%d_%H-%M-%S')}.log")
             print(f"Example {i+1} Iteration {j+1}:")
             agent = ExtractionAgent(plans_file_path, plans_page_num, image_split_steps)
             answer = agent.answer_question(question, project_description)
