@@ -1,6 +1,6 @@
 from extraction_agent.pdf_handler import PDFHandler
-from models.chat_model import AnthropicChatModel, Message
-from anthropic.types import TextBlock, ImageBlockParam
+from models.chat_model import AnthropicChatModel
+import logging
 
 DESCRIPTION_AGENT_PROMPT = """
 You are an AI agent who is part of a larger system for reviewing architectural plans to check code compliance.
@@ -31,8 +31,7 @@ What are your final answers to the questions?
 
 ASSISTANT_AGENT_PROMPT = """
 You are an AI agent who is part of a larger system for reviewing architectural plans to check code compliance.
-An upstream agent is reviewing the project as a whole, and decided to take a screenshot from a page of the plans and pass this screenshot on to you.
-The page was split into {x_pieces} x {y_pieces} pieces, and you are reviewing the piece at position {x_piece},{y_piece} (0,0 is the top left corner of the page).
+An upstream agent is reviewing the project as a whole, and decided to crop this image out of plans and pass this cropped image on to you.
 
 You are given the following description of the project:
 {project_description}
@@ -43,106 +42,66 @@ And this description of the full page of the plans:
 Review the image you are given and respond with any information in your image that helps answer the following question(s):
 {questions}
 
+The full image has dimensions width={full_width} and height={full_height}.
+And you are reviewing the piece cropped with the bounding box {bounding_box}, where the box is (x0, y0, x1, y1), (x0, y0) is the top left corner of the box and (x1, y1) is the bottom right corner of the box.
+
+Here are all the text elements from this page, and the bounding box of each text element:
+{text_elements}
+
 If there is no information in your image that helps answer the question, please say so very briefly.
 Please respond now with only your answer:
 
 """
 
 class ExtractionAgent:
-    
     def __init__(self, pdf_path: str, page_num: int, image_split_steps: tuple[int, int], model: str = "claude-3-5-sonnet-20241022"):
-        self.page_info = PDFHandler().convert(pdf_path, page_num, image_split_steps)
-        self.chat_model = AnthropicChatModel(model=model)
+        self.pdf_handler = PDFHandler(pdf_path, page_num, steps=image_split_steps)
+        self.model = model
         
     def answer_question(self, questions: str, project_description: str) -> str:
-        start_messages = [    
-                Message(role="user", content=[
-                    ImageBlockParam(
-                        type="image",
-                        source={
-                            "type": "base64",
-                            "media_type": "image/png",
-                            "data": self.page_info.base_image_info.base64,
-                        },
-                    )
-            ])
-        ]
-        _, image_description_message = self.chat_model.get_str_response(
+        root_chat_model = AnthropicChatModel(model=self.model)
+        image_description = root_chat_model.get_str_response(
             DESCRIPTION_AGENT_PROMPT.format(
                 project_description=project_description, 
                 questions=questions
             ), 
-            start_messages
+            self.pdf_handler.get_page_image_info().base64
         )
-        image_description = image_description_message.content[0].text
-        print(f"Image description: {image_description}\n\n")
+        logging.info(f"Image description: {image_description}\n\n")
         
         # TODO: process image chunks in parallel
         responses = []
-        for y, image_info_row in enumerate(self.page_info.split_image_info):
+        for y, image_info_row in enumerate(self.pdf_handler.get_split_image_info()):
             response_row = []
             for x, image_info in enumerate(image_info_row):
-                _, assistant_response_message = self.chat_model.get_str_response(
-                    "", 
-                    [
-                        Message(
-                            role="user", 
-                            content=[
-                                ImageBlockParam(
-                                    type="image",
-                                    source={
-                                        "type": "base64",
-                                        "media_type": "image/png",
-                                        "data": image_info.base64,
-                                    },
-                                ),
-                                TextBlock(
-                                    type="text",
-                                    text=ASSISTANT_AGENT_PROMPT.format(
-                                        x_pieces=str(len(self.page_info.split_image_info[0])),
-                                        y_pieces=str(len(self.page_info.split_image_info)),
-                                        x_piece=str(x),
-                                        y_piece=str(y),
-                                        project_description=project_description,
-                                        image_description=image_description,
-                                        questions=questions
-                                    )
-                                )
-                            ]
-                        )
-                    ]
+                assistant_chat_model = AnthropicChatModel(model=self.model)
+                assistant_response = assistant_chat_model.get_str_response(
+                    ASSISTANT_AGENT_PROMPT.format(
+                        project_description=project_description,
+                        image_description=image_description,
+                        questions=questions,
+                        full_width=self.pdf_handler.get_page_image_info().width,
+                        full_height=self.pdf_handler.get_page_image_info().height,
+                        bounding_box=str(image_info.bounding_box),
+                        text_elements="\n".join([f"\"{text_element.text}\" -> {text_element.bounding_box}" for text_element in self.pdf_handler.get_text_elements()])
+                    ),
+                    image_info.base64
                 )
-                response_row.append(assistant_response_message.content[0].text)
-                print(f"Piece {x},{y} model response: {assistant_response_message.content[0].text}\n\n")
+                response_message = f"Model response for image cropped from {image_info.bounding_box}: {assistant_response}\n\n"
+                response_row.append(response_message)
+                logging.info(response_message)
             responses.append(response_row)
         
-        responses_str = ""
-        for x, response_row in enumerate(responses):
-            for y, response in enumerate(response_row):
-                responses_str += f"Piece {x},{y}: {response}\n"
+        responses_str = "\n".join([response for response_row in responses for response in response_row])
         
-        _, final_answer_message = self.chat_model.get_str_response(
-            "", 
-            start_messages + [
-                Message(role="assistant", content=[
-                    TextBlock(
-                        type="text",
-                        text=image_description
-                    )
-                ]),
-                Message(role="user", content=[
-                    TextBlock(
-                        type="text",
-                        text=ANSWER_AGENT_PROMPT.format(
-                            responses=responses_str,
-                            questions=questions
-                        )
-                    )
-                ])
-            ]
+        final_answer = root_chat_model.get_str_response(
+            ANSWER_AGENT_PROMPT.format(
+                responses=responses_str,
+                questions=questions
+            )
         )
-        print(f"Final answer: {final_answer_message.content[0].text}\n\n")
-        return final_answer_message.content[0].text
+        logging.info(f"Final answer: {final_answer}\n\n")
+        return final_answer
         
 
 

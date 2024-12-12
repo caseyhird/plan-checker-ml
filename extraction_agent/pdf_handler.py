@@ -9,10 +9,13 @@ import fitz
 DEFAULT_PDF_DPI = 72
 DEFAULT_PNG_DPI = 300
 
+MAX_IMAGE_DIMENSION = 8000
+
 class ImageInfo(BaseModel):
     base64: str
     width: int
     height: int
+    bounding_box: tuple[int, int, int, int]
     
     def get_summary(self) -> str:
         return f"Width: {self.width}, Height: {self.height}"
@@ -35,33 +38,42 @@ class PDFHandler:
         
     def get_page_image_info(self) -> ImageInfo:
         if self.base_image_info is None:
-            self.base_image_info = self._to_image_info(self._to_png_pil_image(self.pdf_path, self.page_num, self.dpi_ratio))
+            self.base_image_info = self._to_image_info(self._to_png_pil_image(self.pdf_path, self.page_num, self.dpi_ratio), (0, 0, 0, 0))
         return self.base_image_info
     
     def get_split_image_info(self) -> list[list[ImageInfo]]:
         if self.split_image_info is None:
-            window_pieces = self._sliding_window_with_steps(self.get_page_image_info(), self.steps, self.overlap)
-            
-            self.split_image_info = []
-            for row in window_pieces:
-                row_image_info_list = []
-                for piece in row:
-                    row_image_info_list.append(self._to_image_info(piece))
-                self.split_image_info.append(row_image_info_list)
-
+            self.split_image_info = self._sliding_window_with_steps(self.get_page_image_info(), self.steps, self.overlap)
         return self.split_image_info
         
-    def _to_image_info(self, image: Image.Image) -> ImageInfo:
+    def _to_image_info(self, image: Image.Image, bounding_box: tuple[int, int, int, int]) -> ImageInfo:
         buffer = BytesIO()
         image.save(buffer, format="PNG")
         base64_string = base64.b64encode(buffer.getvalue()).decode('utf-8')
-        return ImageInfo(base64=base64_string, width=image.width, height=image.height)
+        return ImageInfo(base64=base64_string, width=image.width, height=image.height, bounding_box=bounding_box)
 
         
     def _to_png_pil_image(self, pdf_path: str, page_num: int, dpi_ratio: float) -> Image.Image:
         with pymupdf.open(pdf_path) as pdf_file:
             page = pdf_file[page_num]
+            
+            # Calculate initial dimensions
+            width = int(page.rect.width * dpi_ratio)
+            height = int(page.rect.height * dpi_ratio)
+            
+            # Adjust dpi_ratio if dimensions exceed 8000 pixels
+            if width > MAX_IMAGE_DIMENSION or height > MAX_IMAGE_DIMENSION:
+                # Calculate the scaling factor
+                scale_factor = min(MAX_IMAGE_DIMENSION / width, MAX_IMAGE_DIMENSION / height)
+                dpi_ratio *= scale_factor
+                
+                # Recalculate dimensions
+                width = int(page.rect.width * dpi_ratio)
+                height = int(page.rect.height * dpi_ratio)
+            
+            # Generate the pixmap with the adjusted dpi_ratio
             pix = page.get_pixmap(matrix=pymupdf.Matrix(dpi_ratio, dpi_ratio))
+            
             buffer = BytesIO()
             pix.pil_save(buffer, format='PNG')
             
@@ -70,10 +82,10 @@ class PDFHandler:
 
     def _sliding_window_with_steps(
         self,
-        image: Image.Image, 
+        image_info: ImageInfo, 
         steps: tuple[int, int], 
         overlap: float
-    ) -> list[list[Image.Image]]:
+    ) -> list[list[ImageInfo]]:
         """
         Breaks an image into smaller pieces using a sliding window, where the number of steps
         in both x and y directions and the overlap are provided, and the window size is derived.
@@ -93,6 +105,7 @@ class PDFHandler:
         step_size_x, step_size_y = float(steps_x), float(steps_y)
 
         # Get the dimensions of the original image
+        image = Image.open(BytesIO(base64.b64decode(image_info.base64)))
         img_width, img_height = image.size
 
         # Calculate the window size based on the number of steps and overlap
@@ -112,7 +125,7 @@ class PDFHandler:
             for x in range(0, img_width - window_width + 1, step_size_x):
                 # Crop the window from the image
                 box = (x, y, x + window_width, y + window_height)
-                window_piece = image.crop(box)
+                window_piece = self._to_image_info(image.crop(box), box)
                 row_pieces.append(window_piece)
             window_pieces.append(row_pieces)
 
@@ -120,16 +133,16 @@ class PDFHandler:
         if (img_width - window_width) % step_size_x != 0:
             for row_idx, y in enumerate(range(0, img_height - window_height + 1, step_size_y)):
                 box = (img_width - window_width, y, img_width, y + window_height)
-                window_pieces[row_idx].append(image.crop(box))
+                window_pieces[row_idx].append(self._to_image_info(image.crop(box), box))
         if (img_height - window_height) % step_size_y != 0:
             row_pieces = []
             for x in range(0, img_width - window_width + 1, step_size_x):
                 box = (x, img_height - window_height, x + window_width, img_height)
-                row_pieces.append(image.crop(box))
+                row_pieces.append(self._to_image_info(image.crop(box), box))
             window_pieces.append(row_pieces)
         if (img_width - window_width) % step_size_x != 0 and (img_height - window_height) % step_size_y != 0:
             box = (img_width - window_width, img_height - window_height, img_width, img_height)
-            window_pieces[-1].append(image.crop(box))
+            window_pieces[-1].append(self._to_image_info(image.crop(box), box))
 
         return window_pieces
 
@@ -222,7 +235,7 @@ class PDFHandler:
         return window_pieces
     
     
-    def get_all_text(self) -> list[TextElement]:  
+    def get_text_elements(self) -> list[TextElement]:  
         if self.text_elements is not None:
             return self.text_elements
         

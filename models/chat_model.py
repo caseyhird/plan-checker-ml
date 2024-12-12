@@ -1,220 +1,77 @@
-from openai import OpenAI
-import requests
-import json
-import logging
 from abc import ABC, abstractmethod
 from anthropic import Anthropic
-from anthropic.types import TextBlock, ToolUseBlock, ImageBlockParam, ToolResultBlockParam
-from typing import Union
-from pydantic import BaseModel
+from typing import Optional
 import os
-from models.prompts import BOOL_FORMAT_PROMPT, BOOL_WITH_EXPLANATION_FORMAT_PROMPT, VALUE_FORMAT_PROMPT
-
-class Message(BaseModel):
-    role: str
-    content: list[Union[TextBlock, ToolUseBlock, ImageBlockParam, ToolResultBlockParam]]
-
-    def pretty_print(self):
-        text = "\n".join([c.text for c in self.content if isinstance(c, TextBlock)])
-        tool_calls = [f"{c.name}: {str(c.input)}" for c in self.content if isinstance(c, ToolUseBlock)]
-        tool_results = [f"{c['tool_use_id']}: {str(c['content'])}" for c in self.content if isinstance(c, dict) and c['type'] == "tool_result"]
-        print(f"\n{self.role}:\n{f'Text: {text}' if len(text) > 0 else ''}\n{f'Tool Calls: \n'.join([str(c) for c in tool_calls]) + '\n' if len(tool_calls) > 0 else ''}\n{f'Tool Results:\n'.join([str(c) for c in tool_results]) + '\n' if len(tool_results) > 0 else ''}")
 
 class ChatModel(ABC):
     @abstractmethod
-    def get_str_response(self, messages: list[Message]) -> Message:
+    def get_str_response(self, message: str, image_base64: Optional[str] = None) -> str:
         pass
     
 class AnthropicChatModel(ChatModel):
-    def __init__(self, model: str = "claude-3-5-sonnet-20241022", tools: list[dict] = [], max_tokens: int = 4096):
+    def __init__(self, model: str = "claude-3-5-sonnet-20241022", system_prompt: str = "", tools: list[dict] = [], max_tokens: int = 4096):
         self.client = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
+        self.system_prompt = system_prompt
+        self.messages = []
         self.model = model
         self.max_tokens = max_tokens
         self.tools = tools
 
-    def get_str_response(self, system_prompt: str, messages: list[Message]) -> list[str, Message, None]:
-        formatted_messages = [
-            {"role": msg.role, "content": msg.content} for msg in messages
-        ]
+    def get_str_response(self, message: str, image_base64: Optional[str] = None) -> str:
+        if image_base64:
+            self.messages.append(
+                {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "image", 
+                            "source": {
+                                "data": image_base64, 
+                                "media_type": "image/png", 
+                                "type": "base64"
+                            }
+                        },
+                        {
+                            "type": "text", 
+                            "text": message
+                        }
+                    ]
+                }
+            )
+        else:
+            self.messages.append(
+                {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": message
+                        }
+                    ]
+                }
+            )
 
         try:
-            # Send messages to Claude API
             response = self.client.messages.create(
                 model=self.model,
                 max_tokens=self.max_tokens,
-                system=system_prompt,
-                messages=formatted_messages,
+                system=self.system_prompt,
+                messages=self.messages,
                 tools=self.tools,
             )
 
-            # Return the first (and typically only) text content
-            return response.stop_reason, Message(
-                role=response.role,
-                content=response.content if isinstance(response.content, str) else [c.dict() for c in response.content]
-            )
+            self.messages.append({
+                "role": "assistant",
+                "content": [{"type": "text", "text": response.content[0].text}]
+            })
+            return response.content[0].text
         
         except Exception as e:
-            # Handle potential API errors
-            return "error", Message(
-                role="error", 
-                content=[TextBlock(type="text", text=f"API Error: {str(e)}")]
+            error_str = f"API Error: {str(e)}"
+            self.messages.append(
+                {
+                    "role": "assistant",
+                    "content": [{"type": "text", "text": error_str}]
+                }
             )
-
-
-class OpenAIChatModel(ChatModel):
-    def __init__(self):
-        self.client = OpenAI()
-        self.file_ids = []
-
-        assistant_name = "Architectural Plan Assistant"
-        assistant_instructions="You are an expert in architectural plans and planning codes. Answer questions about architectural plans and their compliance with planning codes."
-        assistant_4o = self.client.beta.assistants.create(
-            name=assistant_name,
-            instructions=assistant_instructions,
-            model="gpt-4o",
-        )
-        assistant_4o_mini = self.client.beta.assistants.create(
-            name=assistant_name,
-            instructions=assistant_instructions,
-            model="gpt-4o-mini",
-            tools=[{"type": "file_search"}],
-        )
-        self.assistant_4o_id = assistant_4o.id
-        self.assistant_4o_mini_id = assistant_4o_mini.id
-    
-    def upsert_file(self, file_url: str) -> str:
-        """
-        Uploads file if one has not yet been uploaded
-        
-        NOTE: this means a chat model can only use one file right now
-        """
-        if len(self.file_ids) > 0:
-            return self.file_ids[0]
-        
-        # Download the file content from the URL
-        response = requests.get(file_url)
-        
-        # Check if the request was successful
-        if response.status_code != 200:
-            raise RuntimeError(f"Failed to download file from URL: {file_url}, status code: {response.status_code}")
-        # TODO: get better filename? pretty sure this will just have been auto-generated by the server
-        filename = file_url.split('/')[-1]
-        # TODO: don't hardcode
-        mime_type = 'application/pdf'
-
-        file_upload = self.client.files.create(
-            file=(filename, response.content, mime_type),
-            purpose="assistants",
-            # TODO: set shorter expiration
-        )
-        self.file_ids.append(file_upload.id)
-        return file_upload.id
-
-    def _query_assistant(self, assistant_id: str, messages: list[Message]) -> tuple[str, str]:
-        thread = self.client.beta.threads.create(
-            messages=messages,
-        )
-        logging.info(f"Created thread: {thread}")
-        
-        run = self.client.beta.threads.runs.create_and_poll(
-            thread_id=thread.id, 
-            assistant_id=assistant_id,
-        )
-        logging.info(f"Created and polled run: {run}")
-
-        
-        messages = list(self.client.beta.threads.messages.list(thread_id=thread.id, run_id=run.id))
-        if len(messages) == 0:
-            # Refetch the run info for logging
-            run = self.client.beta.threads.runs.retrieve(
-                thread_id=thread.id,
-                run_id=run.id
-            )
-            logging.info(f"Failed run: {run}")
-            raise Exception(f"Run {run.id} failed with status: {run.status} and error: {run.last_error}")
-    
-        logging.info(f"Messages: {messages}")
-        message_content = messages[0].content[0].text
-        annotations = message_content.annotations
-
-        citations = []
-        for index, annotation in enumerate(annotations):
-            message_content.value = message_content.value.replace(annotation.text, f"[{index}]")
-            if file_citation := getattr(annotation, "file_citation", None):
-                cited_file = self.client.files.retrieve(file_citation.file_id)
-                citations.append(f"[{index}] {cited_file.filename}")
-
-        return message_content.value, "\n".join(citations)
-
-    def get_str_response(self, prompt: str, prev_messages: list[dict] = []) -> tuple[str, str]:
-        if len(self.file_ids) > 0:
-            assistant_id = self.assistant_4o_mini_id
-            attachments = [{
-                "file_id": file_id, 
-                "tools": [{"type": "file_search"}]
-            } for file_id in self.file_ids]
-        else:
-            assistant_id = self.assistant_4o_id
-            attachments = None
-            
-        new_message = {
-            "role": "user",
-            "content": prompt,
-            "attachments": attachments,
-        }
-        return self._query_assistant(assistant_id, prev_messages + [new_message])
-    
-    # TODO: unify with get_str_response
-    def get_chat_response(self, messages: list[Message]) -> tuple[str, str]:
-        return self._query_assistant(self.assistant_4o_mini_id, messages)
-
-    def get_json_response(self, prompt: str, prev_messages: list[dict] = []) -> dict:
-        """
-        Inputs:
-        - prompt: TODO
-        Outputs:
-        - dict: some valid json
-        """
-        content, _ = self.get_str_response(prompt, prev_messages)
-        try:
-            return json.loads(content)
-        except json.JSONDecodeError:
-            pass
-        try:
-            # strip first and last lines
-            stripped_content = '\n'.join(content.strip().split('\n')[1:-1])
-            return json.loads(stripped_content)
-        except:
-            raise ValueError(f"Invalid JSON response: {content}")
-        
-    def get_bool_response(self, prompt: str, prev_messages: list[dict] = []) -> bool:
-        content, _ = self.get_str_response(prompt + BOOL_FORMAT_PROMPT, prev_messages)
-        if content == "Y":
-            return True
-        elif content == "N":
-            return False
-        else:
-            raise ValueError(f"Invalid boolean response: {content}")
-        
-    def get_bool_with_explanation(self, prompt: str, prev_messages: list[dict] = []) -> tuple[bool, str]:
-        content, _ = self.get_str_response(prompt + BOOL_WITH_EXPLANATION_FORMAT_PROMPT, prev_messages)
-        try:
-            return json.loads(content)["answer"] == "Y", json.loads(content)["explanation"]
-        except:
-            raise ValueError(f"Invalid json response: {content}")
-        
-    def get_value_response(self, prompt: str, prev_messages: list[dict] = []) -> str:
-        content, _ = self.get_str_response(prompt + VALUE_FORMAT_PROMPT, prev_messages)
-        try:
-            return json.loads(content)["value"]
-        except:
-            raise ValueError(f"Invalid value response: {content}")
-        
-
-if __name__ == "__main__":
-    import sys
-    logging.basicConfig(level=logging.INFO, stream=sys.stdout)
-    # project = get_project("60")
-    chat_model = ChatModel()
-    # chat_model.upsert_file(project.file_path)
-    print(chat_model.get_str_response("How's it going?"))
+            return error_str

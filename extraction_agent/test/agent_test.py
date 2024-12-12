@@ -24,11 +24,3 @@ if __name__ == "__main__":
     
     agent = ExtractionAgent(plans_file_path, plans_page_num, image_split_steps)
     answer = agent.answer_question(question, project_description)
-    for y, row in enumerate(agent.page_info.split_image_info):
-        for x, image_info in enumerate(row):
-            import base64
-            import io
-            from PIL import Image
-            pil_image = Image.open(io.BytesIO(base64.b64decode(image_info.base64)))
-            pil_image.save(f"./extraction_agent/test/output/piece_x{x}_y{y}.png")
-    # print(answer)

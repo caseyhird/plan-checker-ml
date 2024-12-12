@@ -11,10 +11,10 @@ def test_sliding_window_with_single_bounding_box(pdf_path: str, page_num: int, s
         for x, piece in enumerate(row):
             piece.save(f"{out_file_prefix}piece_x{x}_y{y}.png")
             
-def test_get_all_text(pdf_path: str, page_num: int):
+def test_get_text_elements(pdf_path: str, page_num: int):
     pdf_png_converter = PDFHandler(pdf_path, page_num)
 
-    text_elements = pdf_png_converter.get_all_text()
+    text_elements = pdf_png_converter.get_text_elements()
     for text_element in text_elements:
         print(f"\"{text_element.text}\" --> {text_element.bounding_box}")
 
@@ -28,6 +28,6 @@ if __name__ == "__main__":
         
     dpi_ratio = dpi / 72
     
-    test_get_all_text(pdf_path, page_num)
+    test_get_text_elements(pdf_path, page_num)
 
 
