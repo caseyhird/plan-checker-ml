@@ -1,4 +1,4 @@
-from extraction_agent.extraction_agent import ExtractionAgent
+from extraction_agent.vision_agent import VisionAgent
 
 if __name__ == "__main__":
     # plans_file_path = "./plans/5214_Diamond_Height_plans.pdf"
@@ -22,5 +22,5 @@ if __name__ == "__main__":
     for i, q in enumerate([q1]):#, q2, q3]):
         question += f"{i+1}. {q}\n"
     
-    agent = ExtractionAgent(plans_file_path, plans_page_num, image_split_steps)
+    agent = VisionAgent(plans_file_path, plans_page_num, image_split_steps)
     answer = agent.answer_question(question, project_description)

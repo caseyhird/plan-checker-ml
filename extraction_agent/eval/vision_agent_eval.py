@@ -1,4 +1,4 @@
-from extraction_agent.extraction_agent import ExtractionAgent
+from extraction_agent.vision_agent import VisionAgent
 import logging
 import time
 
@@ -41,7 +41,7 @@ if __name__ == "__main__":
         for j in range(num_iterations):
             logging.basicConfig(level=logging.INFO, filename=f"./extraction_agent/eval/output/agent_eval_{time.strftime('%Y-%m-%d_%H-%M-%S')}.log")
             print(f"Example {i+1} Iteration {j+1}:")
-            agent = ExtractionAgent(plans_file_path, plans_page_num, image_split_steps)
+            agent = VisionAgent(plans_file_path, plans_page_num, image_split_steps)
             answer = agent.answer_question(question, project_description)
             logging.info(f"Final answer: {answer}")
             print(f"Final answer: {answer}")

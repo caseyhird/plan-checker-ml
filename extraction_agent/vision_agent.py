@@ -54,7 +54,7 @@ Please respond now with only your answer:
 
 """
 
-class ExtractionAgent:
+class VisionAgent:
     def __init__(self, pdf_path: str, page_num: int, image_split_steps: tuple[int, int], model: str = "claude-3-5-sonnet-20241022"):
         self.pdf_handler = PDFHandler(pdf_path, page_num, steps=image_split_steps)
         self.model = model
