@@ -234,7 +234,7 @@ class PDFHandler:
 
         return window_pieces
     
-    
+    # TODO: add clustering like we had for OCR
     def get_text_elements(self) -> list[TextElement]:  
         if self.text_elements is not None:
             return self.text_elements

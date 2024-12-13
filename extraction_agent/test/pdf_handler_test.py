@@ -19,9 +19,9 @@ def test_get_text_elements(pdf_path: str, page_num: int):
         print(f"\"{text_element.text}\" --> {text_element.bounding_box}")
 
 if __name__ == "__main__":
-    pdf_path = "./plans/60_Carmelita_plans.pdf"
+    pdf_path = "./plans/1918_Powell_plans.pdf"
     out_file_prefix = "extraction_agent/test/output/"
-    page_num = 1
+    page_num = 11
     steps = (4, 3)
     overlap = 0.5
     dpi = 300
