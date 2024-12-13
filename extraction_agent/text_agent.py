@@ -1,6 +1,5 @@
 from models.chat_model import AnthropicChatModel
-from extraction_agent.pdf_handler import PDFHandler
-import fitz
+from extraction_agent.pdf_handler import PDFDocument
 
 AGENT_PROMPT = """
 You are reviewing architectural plans for the {city} Planning department. A set of plans was submitted for a project at the address "{address}".
@@ -22,21 +21,14 @@ Here are the question(s) we are trying to answer:
 
 class TextAgent:
     def __init__(self, pdf_path: str, city: str, address: str, project_description: str, model: str = "claude-3-5-sonnet-20241022"):
-        self.pdf_path = pdf_path
+        self.pdf_document = PDFDocument(pdf_path)
         self.city = city
         self.address = address
         self.project_description = project_description
         self.model = model
         
-        # TODO: adjust pdf handler to be document level (vs page level)
-        # use pymupdf to get the number of pages
-        with open(self.pdf_path, "rb") as file:
-            pdf_reader = fitz.open(file)
-            self.num_pages = pdf_reader.page_count
-        
     def check_page_for_answers(self, page_num: int, questions: str) -> str:
-        pdf_handler = PDFHandler(self.pdf_path, page_num)
-        text_elements = pdf_handler.get_text_elements()
+        text_elements = self.pdf_document.get_page(page_num).get_text_elements()
         
         chat_model = AnthropicChatModel(model=self.model)
         return chat_model.get_str_response(
@@ -44,7 +36,7 @@ class TextAgent:
                 city=self.city,
                 address=self.address,
                 project_description=self.project_description,
-                num_pages=self.num_pages,
+                num_pages=self.pdf_document.get_num_pages(),
                 current_page=page_num,
                 text_elements=text_elements,
                 questions=questions

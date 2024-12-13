@@ -1,20 +1,19 @@
-from extraction_agent.pdf_handler import PDFHandler
-import base64
+from extraction_agent.pdf_handler import PDFDocument
 
 def test_sliding_window_with_single_bounding_box(pdf_path: str, page_num: int, steps: tuple[int, int], overlap: float, dpi_ratio: float, out_file_prefix: str):
-    pdf_png_converter = PDFHandler(pdf_path, page_num)
+    pdf_page = PDFDocument(pdf_path).get_page(page_num)
 
-    pil_image = pdf_png_converter._to_png_pil_image(pdf_path, page_num, dpi_ratio)
-    window_pieces = pdf_png_converter._sliding_window_with_single_bounding_box(pil_image, steps, overlap)
+    pil_image = pdf_page._to_png_pil_image(pdf_path, page_num, dpi_ratio)
+    window_pieces = pdf_page._sliding_window_with_single_bounding_box(pil_image, steps, overlap)
 
     for y, row in enumerate(window_pieces):
         for x, piece in enumerate(row):
             piece.save(f"{out_file_prefix}piece_x{x}_y{y}.png")
             
 def test_get_text_elements(pdf_path: str, page_num: int):
-    pdf_png_converter = PDFHandler(pdf_path, page_num)
+    pdf_page = PDFDocument(pdf_path).get_page(page_num)
 
-    text_elements = pdf_png_converter.get_text_elements()
+    text_elements = pdf_page.get_text_elements()
     for text_element in text_elements:
         print(f"\"{text_element.text}\" --> {text_element.bounding_box}")
 

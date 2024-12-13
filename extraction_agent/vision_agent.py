@@ -1,5 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
-from extraction_agent.pdf_handler import ImageInfo, PDFHandler
+from extraction_agent.pdf_handler import ImageInfo, PDFDocument
 from models.chat_model import AnthropicChatModel
 import logging
 
@@ -56,7 +56,7 @@ Please respond now with only your answer:
 
 class VisionAgent:
     def __init__(self, pdf_path: str, page_num: int, image_split_steps: tuple[int, int], model: str = "claude-3-5-sonnet-20241022"):
-        self.pdf_handler = PDFHandler(pdf_path, page_num, steps=image_split_steps)
+        self.pdf_page = PDFDocument(pdf_path).get_page(page_num, steps=image_split_steps)
         self.model = model
         
     def answer_question(self, questions: str, project_description: str) -> str:

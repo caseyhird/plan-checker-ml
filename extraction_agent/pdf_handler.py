@@ -24,7 +24,7 @@ class TextElement(BaseModel):
     text: str
     bounding_box: tuple[int, int, int, int]
     
-class PDFHandler:
+class PDFPage:
     def __init__(self, pdf_path: str, page_num: int, overlap: float = 0.5, dpi: int = DEFAULT_PNG_DPI, steps: tuple[int, int] = (4, 3)):
         self.pdf_path = pdf_path
         self.page_num = page_num
@@ -285,3 +285,13 @@ class PDFHandler:
           
         self.text_elements = text_data
         return self.text_elements
+    
+    
+class PDFDocument:
+    def __init__(self, pdf_path: str):
+        self.pdf_path = pdf_path
+        with fitz.open(self.pdf_path) as pdf_document:
+            self.num_pages = pdf_document.page_count
+        
+    def get_page(self, page_num: int, dpi: int = DEFAULT_PNG_DPI, steps: tuple[int, int] = (4, 3), overlap: float = 0.5) -> PDFPage:
+        return PDFPage(self.pdf_path, page_num, dpi, steps, overlap)
