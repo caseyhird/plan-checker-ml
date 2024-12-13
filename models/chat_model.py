@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 from anthropic import Anthropic
 from typing import Optional
 import os
+import logging
 
 class ChatModel(ABC):
     @abstractmethod
@@ -18,6 +19,7 @@ class AnthropicChatModel(ChatModel):
         self.tools = tools
 
     def get_str_response(self, message: str, image_base64: Optional[str] = None) -> str:
+        logging.info(f"Received message: \"{message}\" {"without" if not image_base64 else "with"} image")
         if image_base64:
             self.messages.append(
                 {
