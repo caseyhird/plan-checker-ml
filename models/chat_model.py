@@ -17,9 +17,8 @@ class AnthropicChatModel(ChatModel):
         self.model = model
         self.max_tokens = max_tokens
         self.tools = tools
-
-    def get_str_response(self, message: str, image_base64: Optional[str] = None) -> str:
-        logging.info(f"Received message: \"{message}\" {"without" if not image_base64 else "with"} image")
+        
+    def _add_message(self, message: str, image_base64: Optional[str] = None) -> None:
         if image_base64:
             self.messages.append(
                 {
@@ -53,6 +52,10 @@ class AnthropicChatModel(ChatModel):
                 }
             )
 
+    def get_str_response(self, message: str, image_base64: Optional[str] = None) -> str:
+        logging.info(f"get_str_response for message: \"{message}\" {"without" if not image_base64 else "with"} image")
+        self._add_message(message, image_base64)
+
         try:
             response = self.client.messages.create(
                 model=self.model,
@@ -67,6 +70,45 @@ class AnthropicChatModel(ChatModel):
                 "content": [{"type": "text", "text": response.content[0].text}]
             })
             return response.content[0].text
+        
+        except Exception as e:
+            error_str = f"API Error: {str(e)}"
+            self.messages.append(
+                {
+                    "role": "assistant",
+                    "content": [{"type": "text", "text": error_str}]
+                }
+            )
+            return error_str
+        
+    # NOTE: not supporting json response and tools rn
+    def get_json_response(self, response_format: dict, message: str, image_base64: Optional[str] = None) -> dict:
+        logging.info(f"get_json_response for message: \"{message}\" {"without" if not image_base64 else "with"} image")
+        self._add_message(message, image_base64)
+        
+        try:
+            response = self.client.messages.create(
+                model=self.model,
+                max_tokens=self.max_tokens,
+                system=self.system_prompt,
+                messages=self.messages,
+                tools={
+                    "name": "respond",
+                    "description": "Used to respond to the user with the requested JSON format",
+                    "input_schema": response_format
+                },
+                tool_choice={"type": "tool", "name": "respond"},
+            )
+            
+            assert len(response.content) == 1, "Expected 1 response, got multiple"
+            assert response.content[0].type == "tool_use", f"Expected tool use, got {response.content[0].type}"
+            
+            json_response = response.content[0]
+            self.messages.append({
+                "role": "assistant",
+                "content": [json_response]
+            })
+            return json_response.input
         
         except Exception as e:
             error_str = f"API Error: {str(e)}"

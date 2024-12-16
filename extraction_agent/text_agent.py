@@ -1,3 +1,4 @@
+from pydantic import BaseModel, Field
 from models.chat_model import AnthropicChatModel
 from extraction_agent.pdf_handler import PDFDocument
 
@@ -19,6 +20,10 @@ Here are the question(s) we are trying to answer:
 
 """
 
+class PageCheckResponse(BaseModel):
+    should_continue: bool = Field(description="Whether we should continue to the next page")
+    response: str = Field(description="The response to the question(s)")
+
 class TextAgent:
     def __init__(self, pdf_path: str, city: str, address: str, project_description: str, model: str = "claude-3-5-sonnet-20241022"):
         self.pdf_document = PDFDocument(pdf_path)
@@ -27,20 +32,21 @@ class TextAgent:
         self.project_description = project_description
         self.model = model
         
-    def check_page_for_answers(self, page_num: int, questions: str) -> str:
+    def check_page_for_answers(self, page_num: int, questions: str) -> PageCheckResponse:
         text_elements = self.pdf_document.get_page(page_num).get_text_elements()
         
         chat_model = AnthropicChatModel(model=self.model)
-        return chat_model.get_str_response(
-            AGENT_PROMPT.format(
+        response = chat_model.get_json_response(
+            response_format=PageCheckResponse.model_json_schema(),
+            message=AGENT_PROMPT.format(
                 city=self.city,
                 address=self.address,
                 project_description=self.project_description,
-                num_pages=self.pdf_document.get_num_pages(),
+                num_pages=self.pdf_document.num_pages,
                 current_page=page_num,
                 text_elements=text_elements,
                 questions=questions
             )
         )
         
-        
+        return PageCheckResponse(**response)
