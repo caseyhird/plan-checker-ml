@@ -1,4 +1,4 @@
-from extraction_agent.text_agent import TextAgent, PageCheckResponse
+from extraction_agent.text_agent import TextAgent
 from extraction_agent.pdf_handler import PDFDocument
 from models.chat_model import AnthropicChatModel
 import logging
