@@ -69,6 +69,7 @@ class AnthropicChatModel(ChatModel):
                 "role": "assistant",
                 "content": [{"type": "text", "text": response.content[0].text}]
             })
+            logging.info(f"Str response: {response.content[0].text}")
             return response.content[0].text
         
         except Exception as e:
@@ -79,6 +80,7 @@ class AnthropicChatModel(ChatModel):
                     "content": [{"type": "text", "text": error_str}]
                 }
             )
+            logging.error(f"Error in get_str_response: {error_str}")
             return error_str
         
     # NOTE: not supporting json response and tools rn
@@ -92,11 +94,11 @@ class AnthropicChatModel(ChatModel):
                 max_tokens=self.max_tokens,
                 system=self.system_prompt,
                 messages=self.messages,
-                tools={
+                tools=[{
                     "name": "respond",
                     "description": "Used to respond to the user with the requested JSON format",
                     "input_schema": response_format
-                },
+                }],
                 tool_choice={"type": "tool", "name": "respond"},
             )
             
@@ -108,14 +110,16 @@ class AnthropicChatModel(ChatModel):
                 "role": "assistant",
                 "content": [json_response]
             })
+            logging.info(f"JSON response: {json_response.input}")
             return json_response.input
         
         except Exception as e:
-            error_str = f"API Error: {str(e)}"
+            error_message = {"type": "text", "text": f"API Error: {str(e)}"}
             self.messages.append(
                 {
                     "role": "assistant",
-                    "content": [{"type": "text", "text": error_str}]
+                    "content": [error_message]
                 }
             )
-            return error_str
+            logging.error(f"Error in get_json_response: {error_message}")
+            return error_message
