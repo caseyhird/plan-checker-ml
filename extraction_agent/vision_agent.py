@@ -1,5 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
-from extraction_agent.pdf_handler import ImageInfo, PDFDocument
+from extraction_agent.pdf_handler import ImageInfo, PDFDocument, PDFPage
 from models.chat_model import AnthropicChatModel
 import logging
 
@@ -55,8 +55,8 @@ Please respond now with only your answer:
 """
 
 class VisionAgent:
-    def __init__(self, pdf_path: str, page_num: int, image_split_steps: tuple[int, int], model: str = "claude-3-5-sonnet-20241022"):
-        self.pdf_page = PDFDocument(pdf_path).get_page(page_num, steps=image_split_steps)
+    def __init__(self, pdf_page: PDFPage, model: str = "claude-3-5-sonnet-20241022"):
+        self.pdf_page = pdf_page
         self.model = model
         
     def answer_question(self, questions: str, project_description: str) -> str:
@@ -66,11 +66,11 @@ class VisionAgent:
                 project_description=project_description, 
                 questions=questions
             ), 
-            self.pdf_handler.get_page_image_info().base64
+            self.pdf_page.get_page_image_info().base64
         )
         logging.info(f"Image description: {image_description}\n\n")
         
-        responses = self._get_assistant_responses(self.pdf_handler.get_split_image_info(), project_description, image_description, questions)
+        responses = self._get_assistant_responses(self.pdf_page.get_split_image_info(), project_description, image_description, questions)
         responses_str = "\n".join([response for response_row in responses for response in response_row])
         
         final_answer = root_chat_model.get_str_response(
@@ -126,10 +126,10 @@ class VisionAgent:
                 project_description=project_description,
                 image_description=image_description,
                 questions=questions,
-                full_width=self.pdf_handler.get_page_image_info().width,
-                full_height=self.pdf_handler.get_page_image_info().height,
+                full_width=self.pdf_page.get_page_image_info().width,
+                full_height=self.pdf_page.get_page_image_info().height,
                 bounding_box=str(image_info.bounding_box),
-                text_elements="\n".join([f"\"{text_element.text}\" -> {text_element.bounding_box}" for text_element in self.pdf_handler.get_text_elements()])
+                text_elements="\n".join([f"\"{text_element.text}\" -> {text_element.bounding_box}" for text_element in self.pdf_page.get_text_elements()])
             ),
             image_info.base64
         )

@@ -9,5 +9,5 @@ if __name__ == "__main__":
     questions = "What is the depth of the rear yard of 5214 Diamond Heights?"
     
     agent = TextAgent(pdf_path, city, address, project_description)
-    answer = agent.check_page_for_answers(page_num, questions)
+    answer = agent.check_page(page_num, questions)
     print(answer)

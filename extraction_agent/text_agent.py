@@ -34,7 +34,7 @@ class TextAgent:
         self.project_description = project_description
         self.model = model
         
-    def check_page_for_answers(self, page_num: int, questions: str) -> PageCheckResponse:
+    def check_page(self, page_num: int, questions: str) -> PageCheckResponse:
         text_elements = self.pdf_document.get_page(page_num).get_text_elements()
         
         chat_model = AnthropicChatModel(model=self.model)
