@@ -1,12 +1,12 @@
-from extraction_agent.orchestrator_agent import OrchestratorAgent
+from extraction_agent.extraction_agent import ExtractionAgent
 
 def test_full_review(pdf_path: str, city: str, address: str, project_description: str, questions: str):
-    agent = OrchestratorAgent(pdf_path, city, address, project_description)
+    agent = ExtractionAgent(pdf_path, city, address, project_description)
     answer = agent.full_review(questions)
     print(answer)
     
 def test_text_review(pdf_path: str, city: str, address: str, project_description: str, questions: str):
-    agent = OrchestratorAgent(pdf_path, city, address, project_description)
+    agent = ExtractionAgent(pdf_path, city, address, project_description)
     answer = agent.text_review(questions)
     print(answer)
 

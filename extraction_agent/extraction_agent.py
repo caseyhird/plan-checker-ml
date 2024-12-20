@@ -21,7 +21,7 @@ Here are the question(s) we are trying to answer:
 
 """
 
-class OrchestratorAgent:
+class ExtractionAgent:
     def __init__(self, pdf_path: str, city: str, address: str, project_description: str):
         self.pdf_document = PDFDocument(pdf_path)
         self.text_agent = TextAgent(pdf_path, city, address, project_description)
@@ -30,6 +30,7 @@ class OrchestratorAgent:
         self.project_description = project_description
         
     def _text_review_impl(self, questions: str) -> dict[int, PageCheckResponse]:
+        # TODO: add concurrency and error handling
         page_text_responses: dict[int, PageCheckResponse] = {}
         for page_num in range(self.pdf_document.num_pages):
             logging.info(f"Checking page {page_num} for answers")

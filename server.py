@@ -1,10 +1,11 @@
+from typing import Optional
 from fastapi import BackgroundTasks, FastAPI
 import logging
 import sys
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 import os
-
+from db.supabase_client import SupabaseClient
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from server_tasks import ChatRequest, ChatResponse, analyze_project_task, stream_chat_task
@@ -36,7 +37,7 @@ app.add_middleware(
 
 class AnalyzeProjectRequest(BaseModel):
     project_id: str
-    template_id: str
+    template_id: Optional[str] = None
 
 class AnalyzeProjectResponse(BaseModel):
     message: str
@@ -53,7 +54,11 @@ async def analyze_project(request: AnalyzeProjectRequest, background_tasks: Back
         raise e
     
     try:
-        template = client.get_template(request.template_id)
+        if request.template_id:
+            template = client.get_template(request.template_id)
+        else:
+            # TODO: get default template based on address
+            raise NotImplementedError("No template id provided")
     except Exception as e:
         logging.error(f"Error getting template: {e}")
         raise e

@@ -5,6 +5,7 @@ from pydantic import BaseModel
 from PIL import Image, ImageDraw
 from typing import Optional
 import fitz
+import requests
 
 DEFAULT_PDF_DPI = 72
 DEFAULT_PNG_DPI = 300
@@ -36,6 +37,15 @@ class PDFPage:
         self.split_image_info: Optional[list[list[ImageInfo]]] = None
         self.text_elements: Optional[list[TextElement]] = None
         
+    def _fetch_pdf_bytes(self, pdf_path: str) -> bytes:
+        if pdf_path.startswith("http://") or pdf_path.startswith("https://"):
+            response = requests.get(pdf_path)
+            response.raise_for_status()
+            return response.content
+        else:
+            with open(pdf_path, "rb") as f:
+                return f.read()
+        
     def get_page_image_info(self) -> ImageInfo:
         if self.base_image_info is None:
             self.base_image_info = self._to_image_info(self._to_png_pil_image(self.pdf_path, self.page_num, self.dpi_ratio), (0, 0, 0, 0))
@@ -54,7 +64,8 @@ class PDFPage:
 
         
     def _to_png_pil_image(self, pdf_path: str, page_num: int, dpi_ratio: float) -> Image.Image:
-        with pymupdf.open(pdf_path) as pdf_file:
+        pdf_bytes = self._fetch_pdf_bytes(pdf_path)
+        with pymupdf.open(stream=pdf_bytes, filetype="pdf") as pdf_file:
             page = pdf_file[page_num]
             
             # Calculate initial dimensions
@@ -243,7 +254,8 @@ class PDFPage:
             x0, y0, x1, y1 = bbox
             page_image_info = self.get_page_image_info()
             img_height = page_image_info.height
-            with fitz.open(self.pdf_path) as pdf_document:
+            pdf_bytes = self._fetch_pdf_bytes(self.pdf_path)
+            with fitz.open(stream=pdf_bytes, filetype="pdf") as pdf_document:
                 page = pdf_document[self.page_num]
                 rotation = page.rotation
                 
@@ -269,7 +281,8 @@ class PDFPage:
                     img_y1 = int(img_height - x0 * self.dpi_ratio)
             return img_x0, img_y0, img_x1, img_y1
         
-        pdf_document = fitz.open(self.pdf_path)
+        pdf_bytes = self._fetch_pdf_bytes(self.pdf_path)
+        pdf_document = fitz.open(stream=pdf_bytes, filetype="pdf")
         text_data = []
         # Loop through each page
         page = pdf_document[self.page_num]
@@ -290,8 +303,18 @@ class PDFPage:
 class PDFDocument:
     def __init__(self, pdf_path: str):
         self.pdf_path = pdf_path
-        with fitz.open(self.pdf_path) as pdf_document:
+        pdf_bytes = self._fetch_pdf_bytes(pdf_path)
+        with fitz.open(stream=pdf_bytes, filetype="pdf") as pdf_document:
             self.num_pages = pdf_document.page_count
         
     def get_page(self, page_num: int, overlap: float = 0.5, dpi: int = DEFAULT_PNG_DPI, steps: tuple[int, int] = (4, 3)) -> PDFPage:
         return PDFPage(self.pdf_path, page_num, overlap, dpi, steps)
+
+    def _fetch_pdf_bytes(self, pdf_path: str) -> bytes:
+        if pdf_path.startswith("http://") or pdf_path.startswith("https://"):
+            response = requests.get(pdf_path)
+            response.raise_for_status()
+            return response.content
+        else:
+            with open(pdf_path, "rb") as f:
+                return f.read()

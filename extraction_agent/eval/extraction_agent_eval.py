@@ -1,4 +1,4 @@
-from extraction_agent.orchestrator_agent import OrchestratorAgent
+from extraction_agent.extraction_agent import ExtractionAgent
 import logging
 import time
 
@@ -37,8 +37,8 @@ if __name__ == "__main__":
         for j in range(num_iterations):
             logging.basicConfig(level=logging.INFO, filename=f"./extraction_agent/eval/output/orchestrator_agent_eval_{time.strftime('%Y-%m-%d_%H-%M-%S')}.log")
             print(f"Example {i+1} Iteration {j+1}:")
-            agent = OrchestratorAgent(plans_file_path, city, address, project_description)
-            answer = agent.answer_questions(question)
+            agent = ExtractionAgent(plans_file_path, city, address, project_description)
+            answer = agent.full_review(question)
             logging.info(f"Final answer: {answer}")
             print(f"Final answer: {answer}")
             print("\n\n")
