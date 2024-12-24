@@ -1,3 +1,4 @@
+from pydantic import BaseModel, Field
 from extraction_agent.text_agent import PageCheckResponse, TextAgent
 from extraction_agent.pdf_handler import PDFDocument
 from extraction_agent.vision_agent import VisionAgent
@@ -13,13 +14,18 @@ Here is a description of the proposed project:
 These plans were submitted as a PDF document. Some other agents on your team reviewed this document 1 page at a time and have given the following responses:
 {page_responses}
 
-Your job is to review these responses and give a final answer to the question(s) we are trying to answer.
+Your job is to review these responses and give a final answer to the question(s) we are trying to answer. This answer will be reviewed by a senior planner, so you should also provide reasoning and sources for your answer.
 Don't worry if some questions are unanswered -- if we are not able to get the necessary information from text alone, we will pass these plans on to the next part of the system where the images and drawings will be analyzed.
 
 Here are the question(s) we are trying to answer:
 {questions}
 
 """
+
+class FinalAnswerResponse(BaseModel):
+    answer: str = Field(description="The final answer to the question(s)")
+    reasoning: str = Field(description="The reasoning steps that led to the answer, including any sources used (e.g. page numbers or quotes)")
+    recommendation: str = Field(description="Recommendations for the project, e.g. no further action, review by senior planner, or adding details to the plans")
 
 class ExtractionAgent:
     def __init__(self, pdf_path: str, city: str, address: str, project_description: str):
@@ -41,22 +47,26 @@ class ExtractionAgent:
                 break
         return page_text_responses
 
-    def text_review(self, questions: str) -> str:
+    def text_review(self, questions: str) -> FinalAnswerResponse:
         page_text_responses = self._text_review_impl(questions)
         page_responses_str = ""
-        for page_num in range(self.pdf_document.num_pages):
-            page_responses_str += f"Page {page_num} text response: {page_text_responses[page_num].response}\n"
+        for page_num, response in page_text_responses.items():
+            page_responses_str += f"Page {page_num} text response: {response.response}\n"
 
         chat_model = AnthropicChatModel()
-        return chat_model.get_str_response(FINAL_ANSWER_PROMPT.format(
-            city=self.city,
-            address=self.address,
-            project_description=self.project_description,
-            page_responses=page_responses_str,
-            questions=questions
-        ))
+        response = chat_model.get_json_response(
+            response_format=FinalAnswerResponse.model_json_schema(),
+            message=FINAL_ANSWER_PROMPT.format(
+                city=self.city,
+                address=self.address,
+                project_description=self.project_description,
+                page_responses=page_responses_str,
+                questions=questions
+            )
+        )
+        return FinalAnswerResponse(**response)
 
-    def full_review(self, questions: str) -> str:
+    def full_review(self, questions: str) -> FinalAnswerResponse:
         page_text_responses = self._text_review_impl(questions)
         should_check_images = page_text_responses[self.pdf_document.num_pages - 1].next_page
 
@@ -81,10 +91,13 @@ class ExtractionAgent:
         logging.info(f"Page responses: {page_responses_str}")
         
         chat_model = AnthropicChatModel()
-        return chat_model.get_str_response(FINAL_ANSWER_PROMPT.format(
-            city=self.city,
-            address=self.address,
-            project_description=self.project_description,
-            page_responses=page_responses_str,
-            questions=questions
-        ))
+        return chat_model.get_json_response(
+            response_format=FinalAnswerResponse.model_json_schema(),
+            message=FINAL_ANSWER_PROMPT.format(
+                city=self.city,
+                address=self.address,
+                project_description=self.project_description,
+                page_responses=page_responses_str,
+                questions=questions
+            )
+        )

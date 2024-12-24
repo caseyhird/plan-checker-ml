@@ -3,7 +3,8 @@ import os
 from typing import Optional
 from supabase import create_client, Client
 from datetime import datetime
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+from extraction_agent.extraction_agent import FinalAnswerResponse
 
 class Project(BaseModel):
     id: str
@@ -22,6 +23,11 @@ class Project(BaseModel):
         result = f"Address: {self.address}\n"
         result += f"Description: {self.description}\n"
         return result
+    
+    # TODO: get actual city from address
+    @property
+    def city(self) -> str:
+        return "San Francisco"
     
 class TemplateItemType(Enum):
     ATOMIC = "atomic"
@@ -43,11 +49,18 @@ class TemplateInsert(BaseModel):
 class Template(TemplateInsert):
     id: str
     name: str
-    
-class Answer(BaseModel):
+
+class FinalAnswerStatus(Enum):
+    APPROVED = "approved"
+    REJECTED = "rejected"
+    NEEDS_MORE_INFORMATION = "needs more information"
+
+class FinalAnswer(FinalAnswerResponse):
+    status: FinalAnswerStatus = Field(description="The status of the project, e.g. 'approved', 'rejected', 'needs more information'")
+
+class Answer(FinalAnswer):
     project_id: str
     template_item_id: str
-    content: str
 
 class SupabaseClient:
     def __init__(self):

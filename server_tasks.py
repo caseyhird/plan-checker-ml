@@ -3,6 +3,7 @@ from typing import AsyncGenerator
 from pydantic import BaseModel, Field
 from langchain_core.messages import BaseMessage as Message
 from db.supabase_client import Answer, Project, SupabaseClient, Template
+from decision_agent import DecisionAgent
 from extraction_agent.extraction_agent import ExtractionAgent
 import logging
 
@@ -12,13 +13,26 @@ async def analyze_project_task(project: Project, template: Template) -> None:
     template_items = supabase_client.get_template_items(template.id)
     logging.info(f"Found {len(template_items)} template items")
     # TODO: for non-atomic items, we need to figure out what the requirements/questions are
-    # TODO: get actual city from address
-    extraction_agent = ExtractionAgent(project.file_urls[0], "San Francisco", project.address, project.description)
+    extraction_agent = ExtractionAgent(project.file_urls[0], project.city, project.address, project.description)
     # TODO: think about how to do multiple questions at once. Also concurrency
     # TODO: use full review
-    answers = [extraction_agent.text_review(template_item.question) for template_item in template_items]
-    logging.info(f"Found {len(answers)} answers")
-    answer_objects = [Answer(project_id=project.id, template_item_id=template_item.id, content=answer) for template_item, answer in zip(template_items, answers)]
+    # NOTE: maybe the way to do "applicability" type checks is just to put a step right here that checks the question using
+    # only the project description
+    question_answers = [extraction_agent.text_review(template_item.question) for template_item in template_items]
+    logging.info(f"Found {len(question_answers)} answers")
+    decision_agent = DecisionAgent(project)
+    final_answers = [
+        decision_agent.make_decision(template_item, question_answer)
+        for template_item, question_answer in zip(template_items, question_answers)
+    ]
+    answer_objects = [
+        Answer(
+            project_id=project.id,
+            template_item_id=template_item.id,
+            **final_answer.model_dump()
+        )
+        for template_item, final_answer in zip(template_items, final_answers)
+    ]
     created_answers = supabase_client.create_answers(answer_objects)
     logging.info(f"Created {len(created_answers)} answers")
 
