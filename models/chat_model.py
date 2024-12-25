@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from anthropic import Anthropic
+from openai import OpenAI
 from typing import Optional
 import os
 import logging
@@ -123,3 +124,27 @@ class AnthropicChatModel(ChatModel):
             )
             logging.error(f"Error in get_json_response: {error_message}")
             return error_message
+        
+class OpenAIChatModel(ChatModel):
+    def __init__(self, model: str = "gpt-4o-mini", system_prompt: str = "", max_tokens: int = 4096):
+        self.client = OpenAI()
+        self.messages = []
+        if system_prompt != "":
+            self.messages.append({"role": "system", "content": system_prompt})
+        self.model = model
+        self.max_tokens = max_tokens
+        
+    def get_str_response(self, message: str) -> str:
+        logging.info(f"get_str_response for message: \"{message}\"")
+        
+        self.messages.append({"role": "user", "content": message})
+        
+        completion = self.client.chat.completions.create(
+            model=self.model,
+            messages=self.messages,
+            max_tokens=self.max_tokens,
+        )
+
+        logging.info(f"Str response: {completion.choices[0].message.content}")
+        self.messages.append(completion.choices[0].message)
+        return completion.choices[0].message.content
