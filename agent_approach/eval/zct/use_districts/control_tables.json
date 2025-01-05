@@ -1,0 +1,298 @@
+{
+    "RH Districts": {
+        "RH-1(D)": {
+            "HeightAndBulkLimits": {
+                "SectionReferences": [
+                    "102",
+                    "105",
+                    "106",
+                    "250-252",
+                    "253",
+                    "260",
+                    "261",
+                    "261.1",
+                    "270",
+                    "271"
+                ],
+                "Requirement": "No portion of a Dwelling may be taller than 35 feet.",
+                "OtherStructures": "Structures with uses other than Dwellings may be constructed to the prescribed height limit, which is generally 40 feet.",
+                "AdditionalInfo": "Per § 261 the height limit may be decreased or increased based on the slope of the lot."
+            },
+            "FrontSetback": {
+                "SectionReferences": [
+                    "130",
+                    "131",
+                    "132"
+                ],
+                "Requirement": "Required. Based on the front setback of the adjacent property with the shortest front setback or if subject property has a Legislated Setback.",
+                "AdditionalInfo": "When front setback is based on adjacent properties, in no case shall the setback..."
+            },
+            "Rear Yard": {
+                "SectionReferences": [
+                    "130",
+                    "134"
+                ],
+                "Requirement": "30% of lot depth, but in no case less than 15 feet."
+            },
+            "Side Yard": {
+                "SectionReferences": [
+                    "130",
+                    "133"
+                ],
+                "Requirement": "Required for Lots 28 feet and wider. Width of side setback depends on width of lot."
+            },
+            "Residential Design Guidelines": {
+                "SectionReferences": [
+                    "311"
+                ],
+                "Requirement": "Subject to the Residential Design Guidelines. Other design guidelines that have been approved by the Planning Commission may also apply. "
+            },
+            "FrontSetbackLandscapingAndPermeabilityRequirements": {
+                "SectionReferences": [
+                    "132"
+                ],
+                "Requirement": "Required. At least 50% of Front Setback shall be permeable so as to increase storm water infiltration and 20% of Front Setback shall be unpaved and devoted to plant material."
+            },
+            "StreetscapeAndPedestrianImprovements": {
+                "SectionReferences": [
+                    "138.1"
+                ],
+                "Requirement": "Required."
+            },
+            "StreetFrontageRequirements": {
+                "SectionReferences": [
+                    "144",
+                    "186"
+                ],
+                "Requirement": "§ 144 applies generally. Additional requirements apply to Limited Commercial Uses, as specified in § 186."
+            },
+            "StreetFrontageParkingAndLoadingAccessRestrictions": {
+                "SectionReferences": [
+                    "155(r)"
+                ],
+                "Requirement": "As specified in § 155(r)."
+            }
+        },
+        "RH-1": {
+            "HeightAndBulkLimits": {
+                "SectionReferences": [
+                    "102",
+                    "105",
+                    "106",
+                    "250-252",
+                    "253",
+                    "260",
+                    "261",
+                    "261.1",
+                    "270",
+                    "271"
+                ],
+                "Requirement": "No portion of a Dwelling may be taller than 40 feet.",
+                "OtherStructures": "Structures with uses other than Dwellings may be constructed to the prescribed height limit.",
+                "AdditionalInfo": "Per § 261 the height limit may be decreased based on the slope of the lot."
+            },
+            "FrontSetback": {
+                "SectionReferences": [
+                    "130",
+                    "131",
+                    "132"
+                ],
+                "Requirement": "Required. Based on the front setback of the adjacent property with the shortest front setback or if subject property has a Legislated Setback.",
+                "AdditionalInfo": "When front setback is based on adjacent properties, in no case shall the setback..."
+            },
+            "Rear Yard": {
+                "SectionReferences": [
+                    "130",
+                    "134"
+                ],
+                "Requirement": "30% of lot depth, but in no case less than 15 feet."
+            },
+            "Side Yard": {
+                "SectionReferences": [
+                    "130",
+                    "133"
+                ],
+                "Requirement": "Not required."
+            },
+            "Residential Design Guidelines": {
+                "SectionReferences": [
+                    "311"
+                ],
+                "Requirement": "Subject to the Residential Design Guidelines. Other design guidelines that have been approved by the Planning Commission may also apply. "
+            },
+            "FrontSetbackLandscapingAndPermeabilityRequirements": {
+                "SectionReferences": [
+                    "132"
+                ],
+                "Requirement": "Required. At least 50% of Front Setback shall be permeable so as to increase storm water infiltration and 20% of Front Setback shall be unpaved and devoted to plant material."
+            },
+            "StreetscapeAndPedestrianImprovements": {
+                "SectionReferences": [
+                    "138.1"
+                ],
+                "Requirement": "Required."
+            },
+            "StreetFrontageRequirements": {
+                "SectionReferences": [
+                    "144",
+                    "186"
+                ],
+                "Requirement": "§ 144 applies generally. Additional requirements apply to Limited Commercial Uses, as specified in § 186."
+            }
+        },
+        "RH-1(S)": {
+            "HeightAndBulkLimits": {
+                "SectionReferences": [
+                    "102",
+                    "105",
+                    "106",
+                    "250-252",
+                    "253",
+                    "260",
+                    "261",
+                    "261.1",
+                    "270",
+                    "271"
+                ],
+                "Requirement": "No portion of a Dwelling may be taller than 40 feet.",
+                "OtherStructures": "Structures with uses other than Dwellings may be constructed to the prescribed height limit.",
+                "AdditionalInfo": "Per § 261 the height limit may be decreased based on the slope of the lot."
+            },
+            "FrontSetback": {
+                "SectionReferences": [
+                    "130",
+                    "131",
+                    "132"
+                ],
+                "Requirement": "Required. Based on the front setback of the adjacent property with the shortest front setback or if subject property has a Legislated Setback.",
+                "AdditionalInfo": "When front setback is based on adjacent properties, in no case shall the setback..."
+            },
+            "Rear Yard": {
+                "SectionReferences": [
+                    "130",
+                    "134"
+                ],
+                "Requirement": "30% of lot depth, but in no case less than 15 feet."
+            },
+            "Side Yard": {
+                "SectionReferences": [
+                    "130",
+                    "133"
+                ],
+                "Requirement": "Not required."
+            },
+            "Residential Design Guidelines": {
+                "SectionReferences": [
+                    "311"
+                ],
+                "Requirement": "Subject to the Residential Design Guidelines. Other design guidelines that have been approved by the Planning Commission may also apply. "
+                },
+            "FrontSetbackLandscapingAndPermeabilityRequirements": {
+                "SectionReferences": [
+                    "132"
+                ],
+                "Requirement": "Required. At least 50% of Front Setback shall be permeable so as to increase storm water infiltration and 20% of Front Setback shall be unpaved and devoted to plant material."
+            }
+        },
+        "RH-2": {
+            "HeightAndBulkLimits": {
+                "SectionReferences": [
+                    "102",
+                    "105",
+                    "106",
+                    "250-252",
+                    "253",
+                    "260",
+                    "261",
+                    "261.1",
+                    "270",
+                    "271"
+                ],
+                "Requirement": "Varies, but generally 40 feet.",
+                "AdditionalInfo": "Height sculpting on Alleys per § 261.1."
+            },
+            "FrontSetback": {
+                "SectionReferences": [
+                    "130",
+                    "131",
+                    "132"
+                ],
+                "Requirement": "Required. Based on the front setback of the adjacent property with the shortest front setback or if subject property has a Legislated Setback.",
+                "AdditionalInfo": "When front setback is based on adjacent properties, in no case shall the setback..."
+            },
+            "Rear Yard": {
+                "SectionReferences": [
+                    "130",
+                    "134"
+                ],
+                "Requirement": "30% of lot depth, but in no case less than 15 feet."
+            },
+            "Side Yard": {
+                "SectionReferences": [
+                    "130",
+                    "133"
+                ],
+                "Requirement": "Not required."
+            },
+            "Residential Design Guidelines": {
+                "SectionReferences": [
+                    "311"
+                ],
+                "Requirement": "Subject to the Residential Design Guidelines. Other design guidelines that have been approved by the Planning Commission may also apply. "
+            }
+        },
+        "RH-3": {
+            "HeightAndBulkLimits": {
+                "SectionReferences": [
+                    "102",
+                    "105",
+                    "106",
+                    "250-252",
+                    "253",
+                    "260",
+                    "261",
+                    "261.1",
+                    "270",
+                    "271"
+                ],
+                "Requirement": "Varies, but generally 40 feet.",
+                "AdditionalInfo": "Height sculpting on Alleys per § 261.1."
+            },
+            "FrontSetback": {
+                "SectionReferences": [
+                    "130",
+                    "131",
+                    "132"
+                ],
+                "Requirement": "Required. Based on the front setback of the adjacent property with the shortest front setback or if subject property has a Legislated Setback.",
+                "AdditionalInfo": "When front setback is based on adjacent properties, in no case shall the setback..."
+            },
+            "Rear Yard": {
+                "SectionReferences": [
+                    "130",
+                    "134"
+                ],
+                "Requirement": "30% of lot depth, but in no case less than 15 feet."
+            },
+            "Side Yard": {
+                "SectionReferences": [
+                    "130",
+                    "133"
+                ],
+                "Requirement": "Not required."
+            },
+            "Residential Design Guidelines": {
+                "SectionReferences": [
+                    "311"
+                ],
+                "Requirement": "Subject to the Residential Design Guidelines. Other design guidelines that have been approved by the Planning Commission may also apply. "
+            },
+            "FrontSetbackLandscapingAndPermeabilityRequirements": {
+                "SectionReferences": [
+                    "132"
+                ],
+                "Requirement": "Required. At least 50% of Front Setback shall be permeable so as to increase storm water infiltration and 20% of Front Setback shall be unpaved and devoted to plant material."
+            }       
+        }
+    }
+}
