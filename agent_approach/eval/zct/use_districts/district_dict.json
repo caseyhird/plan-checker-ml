@@ -1,0 +1,404 @@
+{
+    "metaDistricts": {
+    "R Districts": {
+      "description": "Residential Districts",
+      "includes": [
+        {"code": "RH-1(D)", "section": "209.1"},
+        {"code": "RH-1", "section": "209.1"},
+        {"code": "RH-1(S)", "section": "209.1"},
+        {"code": "RH-2", "section": "209.1"},
+        {"code": "RH-3", "section": "209.1"},
+        {"code": "RM-1", "section": "209.2"},
+        {"code": "RM-2", "section": "209.2"},
+        {"code": "RM-3", "section": "209.2"},
+        {"code": "RM-4", "section": "209.2"},
+        {"code": "RTO", "section": "209.4"},
+        {"code": "RTO-M", "section": "209.4"},
+        {"code": "RC-3", "section": "209.3"},
+        {"code": "RC-4", "section": "209.3"}
+      ]
+    },
+    "M Districts": {
+      "description": "Industrial Districts",
+      "includes": [
+        {"code": "M-1", "section": "210.4"},
+        {"code": "M-2", "section": "210.4"}
+      ]
+    },
+    "PDR Districts": {
+      "description": "Production Distribution Repair (PDR) Districts Category",
+      "includes": [
+        {"code": "PDR-1-B", "section": "210.3"},
+        {"code": "PDR-1-D", "section": "210.3"},
+        {"code": "PDR-1-G", "section": "210.3"},
+        {"code": "PDR-2", "section": "210.3"}
+      ]
+    },
+    "RH Districts": {
+      "description": "Residential House Districts",
+      "includes": [
+        {"code": "RH-1(D)", "section": "209.1"},
+        {"code": "RH-1", "section": "209.1"},
+        {"code": "RH-1(S)", "section": "209.1"},
+        {"code": "RH-2", "section": "209.1"},
+        {"code": "RH-3", "section": "209.1"}
+      ]
+    },
+    "RM Districts": {
+      "description": "Residential Mixed Districts",
+      "includes": [
+        {"code": "RM-1", "section": "209.2"},
+        {"code": "RM-2", "section": "209.2"},
+        {"code": "RM-3", "section": "209.2"},
+        {"code": "RM-4", "section": "209.2"}
+      ]
+    },
+    "RTO Districts": {
+      "description": "Residential Transit-Oriented Districts",
+      "includes": [
+        {"code": "RTO", "section": "209.4"},
+        {"code": "RTO-M", "section": "209.4"}
+      ]
+    },
+    "C-3 Districts": {
+      "description": "Downtown Commercial Districts",
+      "includes": [
+        {"code": "C-3-O", "section": "210.2"},
+        {"code": "C-3-R", "section": "210.2"},
+        {"code": "C-3-G", "section": "210.2"},
+        {"code": "C-3-S", "section": "210.2"}
+      ],
+      "notes": "For Section 128 and Article 11, also includes South of Market Extended Preservation District"
+    },
+    "NCT Districts": {
+      "description": "Neighborhood Commercial Transit Districts (NCT)",
+      "includes": [
+        {"code": "NCT-1", "section": "702(a)(2)"},
+        {"code": "NCT-2", "section": "702(a)(2)"},
+        {"code": "NCT-3", "section": "702(a)(2)"}
+      ],
+      "notes": "Includes any Named Neighborhood Commercial Transit District",
+      "section": "702(a)(2)"
+    },
+    "Mixed Use Districts": {
+      "description": "Mixed Use Districts",
+      "includes": [
+        {"code": "Chinatown Mixed Use", "section": "802.3"},
+        {"code": "Eastern Neighborhood Mixed Use", "section": "802.4"},
+        {"code": "Downtown Residential Districts", "section": "802.6"}
+      ]
+    }
+  },
+"districts": {
+    "P": {
+      "category": "Public Use Districts",
+      "description": "Public Use District",
+      "codesection": "211-211.2"
+    },
+    "RH-1(D)": {
+      "category": "R Districts",
+      "description": "Residential, House Districts, One-Family (Detached Dwellings)",
+      "codesection": "209.1"
+    },
+    "RH-1": {
+      "category": "R Districts",
+      "description": "Residential, House Districts, One-Family",
+      "codesection": "209.1"
+    },
+    "RH-1(S)": {
+      "category": "R Districts",
+      "description": "Residential, House Districts, One-Family with Minor Second Unit",
+      "codesection": "209.1"
+    },
+    "RH-2": {
+      "category": "R Districts",
+      "description": "Residential, House Districts, Two-Family",
+      "codesection": "209.1"
+    },
+    "RH-3": {
+      "category": "R Districts",
+      "description": "Residential, House Districts, Three-Family",
+      "codesection": "209.1"
+    },
+    "RM-1": {
+      "category": "R Districts",
+      "description": "Residential, Mixed Districts, Low Density",
+      "codesection": "209.2"
+    },
+    "RM-2": {
+      "category": "R Districts",
+      "description": "Residential, Mixed Districts, Moderate Density",
+      "codesection": "209.2"
+    },
+    "RM-3": {
+      "category": "R Districts",
+      "description": "Residential, Mixed Districts, Medium Density",
+      "codesection": "209.2"
+    },
+    "RM-4": {
+      "category": "R Districts",
+      "description": "Residential, Mixed Districts, High Density",
+      "codesection": "209.2"
+    },
+    "RTO": {
+      "category": "R Districts",
+      "description": "Residential, Transit-Oriented Neighborhood Districts",
+      "codesection": "209.4"
+    },
+    "RTO-M": {
+      "category": "R Districts",
+      "description": "Residential, Transit-Oriented – Mission Neighborhood Districts",
+      "codesection": "209.4"
+    },
+    "RC-3": {
+      "category": "R Districts",
+      "description": "Residential-Commercial Districts, Medium Density",
+      "codesection": "209.3"
+    },
+    "RC-4": {
+      "category": "R Districts",
+      "description": "Residential-Commercial Districts, High Density",
+      "codesection": "209.3"
+    },
+    "NC-1": {
+      "category": "Neighborhood Commercial Districts (NC)",
+      "description": "Neighborhood Commercial Cluster District",
+      "codesection": "710"
+    },
+    "NC-2": {
+      "category": "Neighborhood Commercial Districts (NC)",
+      "description": "Small-Scale Neighborhood Commercial District",
+      "codesection": "711"
+    },
+    "NC-3": {
+      "category": "Neighborhood Commercial Districts (NC)",
+      "description": "Moderate-Scale Neighborhood Commercial District",
+      "codesection": "712"
+    },
+    "NC-S": {
+      "category": "Neighborhood Commercial Districts (NC)",
+      "description": "Neighborhood Commercial Shopping Center District",
+      "codesection": "713"
+    },
+    "Broadway": {
+      "category": "Named Neighborhood Commercial Districts",
+      "description": "Broadway Neighborhood Commercial District",
+      "codesection": "714"
+    },
+    "Castro": {
+      "category": "Named Neighborhood Commercial Districts",
+      "description": "Castro Street Neighborhood Commercial District",
+      "codesection": "715"
+    },
+    "Inner Clement": {
+      "category": "Named Neighborhood Commercial Districts",
+      "description": "Inner Clement Street Neighborhood Commercial District",
+      "codesection": "716"
+    },
+    "Outer Clement": {
+      "category": "Named Neighborhood Commercial Districts",
+      "description": "Outer Clement Street Neighborhood Commercial District",
+      "codesection": "717"
+    },
+    "NCT-1": {
+      "category": "Neighborhood Commercial Transit Districts (NCT)",
+      "description": "Neighborhood Commercial Transit Cluster District",
+      "codesection": "750"
+    },
+    "NCT-2": {
+      "category": "Neighborhood Commercial Transit Districts (NCT)",
+      "description": "Small-Scale Neighborhood Commercial Transit District",
+      "codesection": "751"
+    },
+    "NCT-3": {
+      "category": "Neighborhood Commercial Transit Districts (NCT)",
+      "description": "Moderate Scale Neighborhood Commercial Transit",
+      "codesection": "752"
+    },
+    "C-2": {
+      "category": "Commercial Districts (C)",
+      "description": "Community Business Districts",
+      "codesection": "210.1"
+    },
+    "C-3-O": {
+      "category": "C-3 Districts",
+      "description": "Downtown Office District",
+      "codesection": "210.2"
+    },
+    "C-3-O(SD)": {
+      "category": "C-3 Districts",
+      "description": "Downtown Office Special Development District",
+      "codesection": "210.2"
+    },
+    "C-3-R": {
+      "category": "C-3 Districts",
+      "description": "Downtown Retail District",
+      "codesection": "210.2"
+    },
+    "C-3-G": {
+      "category": "C-3 Districts",
+      "description": "Downtown General Commercial District",
+      "codesection": "210.2"
+    },
+    "C-3-S": {
+      "category": "C-3 Districts",
+      "description": "Downtown Support District",
+      "codesection": "210.2"
+    },
+    "M-1": {
+      "category": "M Districts",
+      "description": "Light Industrial Districts",
+      "codesection": "210.4"
+    },
+    "M-2": {
+      "category": "M Districts",
+      "description": "Heavy Industrial Districts",
+      "codesection": "210.4"
+    },
+    "PDR-1-B": {
+      "category": "PDR Districts",
+      "description": "Production Distribution and Repair - Light Industrial Buffer",
+      "codesection": "210.3"
+    },
+    "PDR-1-D": {
+      "category": "PDR Districts",
+      "description": "Production Distribution and Repair - Design",
+      "codesection": "210.3"
+    },
+    "PDR-1-G": {
+      "category": "PDR Districts",
+      "description": "Production Distribution and Repair - General",
+      "codesection": "210.3"
+    },
+    "PDR-2": {
+      "category": "PDR Districts",
+      "description": "Core Production Distribution and Repair - Bayview",
+      "codesection": "210.3"
+    },
+    "CCB": {
+      "category": "Chinatown Mixed Use Districts",
+      "description": "Chinatown Community Business District",
+      "codesection": "810"
+    },
+    "CR/NC": {
+      "category": "Chinatown Mixed Use Districts",
+      "description": "Chinatown Residential/Neighborhood Commercial District",
+      "codesection": "812"
+    },
+    "CVR": {
+      "category": "Chinatown Mixed Use Districts",
+      "description": "Chinatown Visitor Retail District",
+      "codesection": "811"
+    },
+    "CMUO": {
+      "category": "Eastern Neighborhoods Mixed Use Districts",
+      "description": "Central SoMa Mixed Use – Office District",
+      "codesection": "830"
+    },
+    "MUG": {
+      "category": "Eastern Neighborhoods Mixed Use Districts",
+      "description": "Mixed Use – General",
+      "codesection": "831"
+    },
+    "MUO": {
+      "category": "Eastern Neighborhoods Mixed Use Districts",
+      "description": "Mixed Use – Office",
+      "codesection": "832"
+    },
+    "MUR": {
+      "category": "Eastern Neighborhoods Mixed Use Districts",
+      "description": "Mixed Use – Residential",
+      "codesection": "833"
+    },
+    "RED": {
+      "category": "Eastern Neighborhoods Mixed Use Districts",
+      "description": "Residential Enclave District",
+      "codesection": "834"
+    },
+    "RED-MX": {
+      "category": "Eastern Neighborhoods Mixed Use Districts",
+      "description": "Residential Enclave District – Mixed",
+      "codesection": "835"
+    },
+    "RH-DTR": {
+      "category": "Downtown Residential Districts (DTR)",
+      "description": "Rincon Hill Downtown Residential",
+      "codesection": "827"
+    },
+    "SB-DTR": {
+      "category": "Downtown Residential Districts (DTR)",
+      "description": "South Beach Downtown Residential",
+      "codesection": "829"
+    },
+    "TB-DTR": {
+      "category": "Downtown Residential Districts (DTR)",
+      "description": "Transbay Downtown Residential District",
+      "codesection": "828"
+    },
+    "MB-R-1": {
+      "category": "Mission Bay Districts (MB)",
+      "description": "Mission Bay Lower Density Residential District",
+      "codesection": "906"
+    },
+    "MB-R-2": {
+      "category": "Mission Bay Districts (MB)",
+      "description": "Mission Bay Moderate Density Residential District",
+      "codesection": "907"
+    },
+    "MB-R-3": {
+      "category": "Mission Bay Districts (MB)",
+      "description": "Mission Bay High Density Residential District",
+      "codesection": "908"
+    },
+    "PM-R": {
+      "category": "Parkmerced Districts",
+      "description": "Parkmerced Residential District",
+      "codesection": "249.64(b)(2)(i)"
+    },
+    "PM-MU1": {
+      "category": "Parkmerced Districts",
+      "description": "Parkmerced Mixed Use - Social Heart District",
+      "codesection": "249.64(b)(2)(ii)"
+    },
+    "PM-MU2": {
+      "category": "Parkmerced Districts",
+      "description": "Parkmerced Mixed Use - Neighborhood Commons",
+      "codesection": "249.64(b)(2)(iii)"
+    },
+    "TI-R": {
+      "category": "Treasure Island and Yerba Buena Island Districts",
+      "description": "Treasure Island-Residential",
+      "codesection": "249.52"
+    },
+    "TI-MU": {
+      "category": "Treasure Island and Yerba Buena Island Districts",
+      "description": "Treasure Island-Mixed Use",
+      "codesection": "249.52"
+    },
+    "YBI-R": {
+      "category": "Treasure Island and Yerba Buena Island Districts",
+      "description": "Yerba Buena Island-Residential",
+      "codesection": "249.52"
+    },
+    "MR-MU": {
+      "category": "Mission Rock Mixed Use District",
+      "description": "Mission Rock Mixed Use District",
+      "codesection": "249.80(f)(1)"
+    },
+    "PPS-MU": {
+      "category": "Potrero Power Station Special Use District",
+      "description": "Potrero Power Station Special Use District",
+      "codesection": "249.87(g)(1)"
+    },
+    "BR-MU": {
+      "category": "Balboa Reservoir Mixed Use District",
+      "description": "Balboa Reservoir Mixed Use District",
+      "codesection": "249.90(g)(1)"
+    },
+    "S-MU": {
+      "category": "Stonestown Mixed Use District",
+      "description": "Stonestown Special Use District",
+      "codesection": "249.9(f)(1)"
+    }
+  }
+}

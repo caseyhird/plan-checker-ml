@@ -1,6 +1,6 @@
 from shapely.geometry import Point
 import geopandas as gpd
-from hardcode_approach.retrieval.geo.config import Config
+from agent_approach.eval.geo.config import Config
 
 """
 This class is used to retrieve the zone information for a given address.
