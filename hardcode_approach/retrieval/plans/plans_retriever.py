@@ -1,5 +1,5 @@
-from retrieval.plans.models.gpt_page_model import GPTPageModel
-from retrieval.plans.models.claude_pdf_model import ClaudePDFModel
+from hardcode_approach.retrieval.plans.models.gpt_page_model import GPTPageModel
+from hardcode_approach.retrieval.plans.models.claude_pdf_model import ClaudePDFModel
 from hardcode_approach.project import PlansInfo
 import pymupdf
 import base64

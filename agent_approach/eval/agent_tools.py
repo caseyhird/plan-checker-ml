@@ -3,8 +3,8 @@ import json
 from agent_approach.codes_tree import CodesTree
 from agent_approach.code_options import Code, get_code_info
 from agent_approach.vector_store import VectorStore
-
-
+import requests
+import os
 class AgentTools:
     def __init__(self, code: Code):
         code_info = get_code_info(code)
@@ -144,3 +144,45 @@ class AgentTools:
             The definition of the term, or "" if the term is not found.
         """
         return self.dictionary.get(term, "")
+
+    def internet_search(self, query: str, top_n: int = 5) -> str:
+        """
+        Perform an internet search using Google Custom Search API.
+        
+        Args:
+            query: The search query.
+            top_n: The number of top results to return.
+            
+        Returns:
+            A string containing the search results.
+        """
+        api_key = os.getenv("GOOGLE_API_KEY")
+        cx = os.getenv("GOOGLE_SEARCH_ENGINE_ID")
+        endpoint = "https://www.googleapis.com/customsearch/v1"
+        params = {
+            "key": api_key,
+            "cx": cx,
+            "q": query,
+            "num": min(top_n, 10),  # API allows a maximum of 10 results per request
+        }
+        
+        try:
+            response = requests.get(endpoint, params=params)
+            response.raise_for_status()
+            results = response.json().get("items", [])
+            
+            if not results:
+                return "No results found."
+            
+            # Format results
+            formatted_results = []
+            for result in results:
+                title = result.get("title", "No title")
+                url = result.get("link", "No URL")
+                snippet = result.get("snippet", "No snippet available")
+                formatted_results.append(f"Title: {title}\nURL: {url}\nSnippet: {snippet}\n")
+            
+            return "\n".join(formatted_results)
+        
+        except requests.RequestException as e:
+            return f"Error during search: {e}"
