@@ -1,67 +1,85 @@
-from pydantic import BaseModel
-from selenium import webdriver
-from selenium.webdriver.firefox.service import Service
-from selenium.webdriver.firefox.options import Options
-from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
-import time
-from webdriver_manager.firefox import GeckoDriverManager
-import json
-from bs4 import BeautifulSoup
 import os
+import requests
+from pydantic import BaseModel
+from shapely.geometry import Point
+from agent_approach.eval.geo.special_use_retriever import SpecialUseRetriever
+from agent_approach.eval.geo.height_bulk_retriever import HeightBulkRetriever
+from agent_approach.eval.geo.zoning_retriever import ZoningRetriever
+
+"""
+This class is used to retrieve the zone information for a given address.
+
+Run with this command:
+python3 -m agent_approach.eval.zone_retriever_with_geojson
+""" 
+
 
 class ZoneInfo(BaseModel):
     zoning_district: str # enum?
     height_bulk_district: str
     special_use_districts: list[str]
+    district_type: str
+    codesection: str
 
 class ZoneRetriever:
     def __init__(self, address: str):
         self.address = address
+        self.location = self._get_location(address)
+        self.special_use_retriever = SpecialUseRetriever(self.location)
+        self.height_bulk_retriever = HeightBulkRetriever(self.location)
+        self.zoning_retriever = ZoningRetriever(self.location)
+
+    def _get_location(self, address: str) -> Point:
+        """
+        Geocode an address using the Google Geocoding API.
+
+        Parameters:
+            address (str): The address to geocode.
+            api_key (str): Your Google Cloud API key with access to the Geocoding API.
+
+        Returns:
+            tuple: (latitude, longitude) coordinates of the address.
+        """
+        api_url = "https://maps.googleapis.com/maps/api/geocode/json"
+        params = {
+            "address": address,
+            "key": os.getenv("GOOGLE_MAPS_API_KEY")
+        }
+        response = requests.get(api_url, params=params)
+        response.raise_for_status()
+        results = response.json()
+
+        if results['status'] == 'OK' and results['results']:
+            location = results['results'][0]['geometry']['location']
+            return Point(location['lng'], location['lat'])
+        else:
+            raise ValueError(f"Address '{address}' could not be geocoded. Status: {results['status']}")
+        
+    def _retrieve_height_bulk(self) -> dict:
+        return self.height_bulk_retriever.retrieve_height_bulk()
+    
+    def _retrieve_special_use(self) -> dict:
+        return self.special_use_retriever.retrieve_special_uses()
+    
+    def _retrieve_zoning(self) -> dict:
+        return self.zoning_retriever.retrieve_zoning()
         
     def get_zoning_info(self) -> ZoneInfo:
-        # Set up Firefox options
-        options = Options()
-        options.add_argument("--headless")  # Run in headless mode
-
-        # Use GeckoDriverManager to auto-download GeckoDriver
-        service = Service(GeckoDriverManager().install())
-        # Initialize Firefox WebDriver
-        driver = webdriver.Firefox(service=service, options=options)
-
-        result = {}
-
-        try:
-            # Open the SF Planning GIS website
-            driver.get(os.getenv("SF_PLANNING_GIS_URL"))
-
-            # Locate the address input field and enter an address
-            address_input = driver.find_element(By.XPATH, '//*[@id="addressInput"]')  # Adjust XPath if needed
-            address_input.send_keys(self.address)
-            address_input.send_keys(Keys.RETURN)
-
-            # Wait for the page to load 
-            time.sleep(2)
-
-            # Locate the Zoning Information content
-            zoning_section = driver.find_element(By.XPATH, '//div[contains(@class, "Report_DynamicContent_Zoning")]//div[@class="content_Left"]//div[@class="content_Content"]')
-            soup = BeautifulSoup(zoning_section.get_attribute("outerHTML"), "html.parser")
-
-            # Zoning Districts
-            zoning_districts = [item.get_text(strip=True) for item in soup.select('#ZoningDistricts div a')]
-            result['Zoning Districts'] = zoning_districts
-
-            # Height & Bulk Districts
-            height_districts = [item.get_text(strip=True) for item in soup.select('#HeightDistricts div a')]
-            result['Height & Bulk Districts'] = height_districts
-
-            # Special Use Districts
-            special_use_districts = [item.get_text(strip=True) for item in soup.select('#SUDs div a span')]
-            result['Special Use Districts'] = special_use_districts
-
-        finally:
-            # Close the browser
-            driver.quit()
+        height_bulk = self._retrieve_height_bulk()
+        special_use = self._retrieve_special_use()
+        zoning = self._retrieve_zoning()
+        result = {
+            "height_bulk_district": height_bulk,
+            "special_use_districts": special_use,
+            "zoning_district": zoning[0],
+            "codesection": zoning[1],
+            "district_type": zoning[2]
+        }
 
         return ZoneInfo(**result)
-
+    
+if __name__ == "__main__":
+    # Example usage
+    address = "3454 17th St, San Francisco, CA"
+    zone_retriever = ZoneRetriever(address)
+    print(zone_retriever.get_zoning_info())  
