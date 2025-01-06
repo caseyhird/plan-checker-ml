@@ -3,7 +3,7 @@ import os
 from typing import Optional
 from supabase import create_client, Client
 from datetime import datetime
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 from extraction_agent.extraction_agent import FinalAnswerResponse
 
 class Project(BaseModel):
@@ -57,6 +57,9 @@ class FinalAnswerStatus(Enum):
 
 class FinalAnswer(FinalAnswerResponse):
     status: FinalAnswerStatus = Field(description="The status of the project, e.g. 'approved', 'rejected', 'needs more information'")
+    
+    # Tell Pydantic to convert Enums to their values when dumping
+    model_config = ConfigDict(use_enum_values=True)
 
 class Answer(FinalAnswer):
     project_id: str
