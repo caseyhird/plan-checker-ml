@@ -80,6 +80,8 @@ class ZoneRetriever:
     
 if __name__ == "__main__":
     # Example usage
-    address = "3454 17th St, San Francisco, CA"
-    zone_retriever = ZoneRetriever(address)
+    address = "2859 Harrison Street"
+    city = "San Francisco"
+    state = "CA"
+    zone_retriever = ZoneRetriever(address + ", " + city + ", " + state)
     print(zone_retriever.get_zoning_info())  

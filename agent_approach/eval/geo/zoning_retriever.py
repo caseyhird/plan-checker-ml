@@ -30,4 +30,4 @@ if __name__ == "__main__":
     # Example usage
     address = "3454 17th St, San Francisco, CA"
     zone_retriever = ZoningRetriever(Point(-122.4230793, 37.7633174))
-    print(zone_retriever.retrieve_zones())  
+    print(zone_retriever.retrieve_zoning())  
