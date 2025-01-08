@@ -1,6 +1,23 @@
-from db.supabase_client import Project, TemplateItem, FinalAnswer
+from pydantic import Field
+from db.supabase_client import Project, TemplateItem, FinalAnswer, FinalAnswerStatus
 from extraction_agent.extraction_agent import FinalAnswerResponse
 from models.chat_model import AnthropicChatModel
+from typing import Optional
+
+APPLICABILITY_PROMPT = """
+You are reviewing architectural plans for the {city} Planning department. A set of plans was submitted for a project at the address "{address}".
+
+Here is a description of the proposed project:
+"{project_description}"
+
+We are trying to check the following requirement for this project:
+"{requirement}"
+
+Before we go and read the plans, we want to check if this requirement is applicable to this project. Does this requirement apply and need to be checked?
+
+Give your answer now:
+
+"""
 
 FINAL_DECISION_PROMPT = """
 You are reviewing architectural plans for the {city} Planning department. A set of plans was submitted for a project at the address "{address}".
@@ -26,11 +43,39 @@ Give your answer now:
 
 """
 
-class DecisionAgent:
-    def __init__(self, project: Project):
-        self.project = project
+class ApplicabilityResponse(FinalAnswerResponse):
+    is_applicable: bool = Field(description="Whether the requirement is applicable to this project")
 
-    def make_decision(self, template_item: TemplateItem, answer: FinalAnswerResponse) -> FinalAnswer:
+class DecisionAgent:
+    def __init__(self, project: Project, template_item: TemplateItem):
+        self.project = project
+        self.template_item = template_item
+
+    def check_applicability(self) -> tuple[bool, Optional[FinalAnswer]]:
+        chat_model = AnthropicChatModel()
+        response = chat_model.get_json_response(
+            response_format=ApplicabilityResponse.model_json_schema(),
+            message=APPLICABILITY_PROMPT.format(
+                city=self.project.city,
+                address=self.project.address,
+                project_description=self.project.description,
+                requirement=self.template_item.content,
+            )
+        )
+        applicability_response = ApplicabilityResponse(**response)
+        
+        # If applicable, we don't need to make the final decision here
+        if applicability_response.is_applicable:
+            return True, None
+        
+        final_answer_response = FinalAnswerResponse(
+            answer=applicability_response.answer,
+            reasoning=applicability_response.reasoning,
+            recommendation=applicability_response.recommendation,
+        )
+        return False, FinalAnswer(status=FinalAnswerStatus.NOT_APPLICABLE, **final_answer_response.model_dump())
+
+    def make_decision(self, answer: FinalAnswerResponse) -> FinalAnswer:
         chat_model = AnthropicChatModel()
         response = chat_model.get_json_response(
             response_format=FinalAnswer.model_json_schema(),
@@ -38,8 +83,8 @@ class DecisionAgent:
                 city=self.project.city,
                 address=self.project.address,
                 project_description=self.project.description,
-                requirement=template_item.content,
-                questions=template_item.question,
+                requirement=self.template_item.content,
+                questions=self.template_item.question,
                 answer=answer.answer,
                 reasoning=answer.reasoning,
                 recommendation=answer.recommendation,

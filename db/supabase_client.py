@@ -54,6 +54,7 @@ class FinalAnswerStatus(Enum):
     APPROVED = "approved"
     REJECTED = "rejected"
     NEEDS_MORE_INFORMATION = "needs more information"
+    NOT_APPLICABLE = "not applicable"
 
 class FinalAnswer(FinalAnswerResponse):
     status: FinalAnswerStatus = Field(description="The status of the project, e.g. 'approved', 'rejected', 'needs more information'")

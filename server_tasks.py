@@ -36,13 +36,24 @@ async def analyze_project_task(project: Project, template: Template) -> None:
 async def answer_template_item(empty_answer: AnswerBase, project: Project, extraction_agent: ExtractionAgent, supabase_client: SupabaseClient) -> None:
     start_time = time.time()
     template_item = supabase_client.get_template_item(empty_answer.template_item_id)
-    question_answer = extraction_agent.text_review(template_item.question)
-    logging.info(f"Extracted answer for template item {template_item.id} in {time.time() - start_time} seconds")
+    logging.info(f"Template item {template_item.id} found in {time.time() - start_time} seconds")
     start_time = time.time()
-    decision_agent = DecisionAgent(project)
-    final_answer = decision_agent.make_decision(template_item, question_answer)
-    logging.info(f"Made decision for template item {template_item.id} in {time.time() - start_time} seconds")
+    
+    decision_agent = DecisionAgent(project, template_item)
+    is_applicable, final_answer = decision_agent.check_applicability()
+    logging.info(f"Checked applicability for template item {template_item.id} in {time.time() - start_time} seconds")
     start_time = time.time()
+    
+    # If the template item is not applicable, we don't need to extract anything
+    if is_applicable:
+        question_answer = extraction_agent.text_review(template_item.question)
+        logging.info(f"Extracted answer for template item {template_item.id} in {time.time() - start_time} seconds")
+        start_time = time.time()
+
+        final_answer = decision_agent.make_decision(question_answer)
+        logging.info(f"Made decision for template item {template_item.id} in {time.time() - start_time} seconds")
+        start_time = time.time()
+        
     # union of existing answer and final answer
     answer_object = CompletedAnswer(
         **empty_answer.model_dump(),
