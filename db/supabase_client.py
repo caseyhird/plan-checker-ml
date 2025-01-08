@@ -61,9 +61,13 @@ class FinalAnswer(FinalAnswerResponse):
     # Tell Pydantic to convert Enums to their values when dumping
     model_config = ConfigDict(use_enum_values=True)
 
-class Answer(FinalAnswer):
+
+class AnswerBase(BaseModel):
     project_id: str
     template_item_id: str
+
+class CompletedAnswer(AnswerBase, FinalAnswer):
+    pass
 
 class SupabaseClient:
     def __init__(self):
@@ -113,14 +117,32 @@ class SupabaseClient:
         except Exception as e:
             print(f"Error getting template items for template {template_id}: {e}")
             raise e
+        
+    def get_template_item(self, template_item_id: str) -> TemplateItem:
+        try:
+            response = self.supabase.table("plan_analysis_template_items").select("*").eq("id", template_item_id).execute()
+            return TemplateItem(**response.data[0])
+        except Exception as e:
+            print(f"Error getting template item {template_item_id}: {e}")
+            raise e
 
-    def create_answers(self, answers: list[Answer]) -> None:
+    def create_empty_answers(self, answers: list[AnswerBase]) -> list[AnswerBase]:
         try:
             answers_dicts = [answer.model_dump() for answer in answers]
+            print(answers_dicts)
             response = self.supabase.table("plan_analysis_template_item_answers").insert(answers_dicts).execute()
-            return response.data
+            print(response)
+            # TODO: find better way to dump this
+            return [AnswerBase(project_id=item["project_id"], template_item_id=item["template_item_id"]) for item in response.data]
         except Exception as e:
             print(f"Error creating answers: {e}")
+            raise e
+        
+    def update_answer(self, answer: CompletedAnswer) -> None:
+        try:
+            self.supabase.table("plan_analysis_template_item_answers").update(answer.model_dump()).eq("project_id", answer.project_id).eq("template_item_id", answer.template_item_id).execute()
+        except Exception as e:
+            print(f"Error updating answer for template item {answer.template_item_id} and project {answer.project_id}: {e}")
             raise e
         
     def upload_file(self, local_file_path: str, remote_file_path: str):
