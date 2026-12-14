@@ -63,7 +63,10 @@ async def analyze_project(request: AnalyzeProjectRequest, background_tasks: Back
         logging.error(f"Error getting template: {e}")
         raise e
     
-    background_tasks.add_task(analyze_project_task, project, template)
+    # TODO: just for local demo since it seems like fastapi background can have trouble in dev env
+    import asyncio
+    asyncio.create_task(analyze_project_task(project, template))
+    # background_tasks.add_task(analyze_project_task, project, template)
     return AnalyzeProjectResponse(message="Project analysis started")
 
 

@@ -39,6 +39,10 @@ class TemplateItemInsert(BaseModel):
     type: TemplateItemType
     content: str
     question: Optional[str] = None
+    
+    # Tell Pydantic to convert Enums to their values when dumping
+    model_config = ConfigDict(use_enum_values=True)
+
 
 class TemplateItem(TemplateItemInsert):
     id: str
@@ -48,7 +52,6 @@ class TemplateInsert(BaseModel):
 
 class Template(TemplateInsert):
     id: str
-    name: str
 
 class FinalAnswerStatus(Enum):
     APPROVED = "approved"
@@ -102,13 +105,23 @@ class SupabaseClient:
             print(f"Error getting template {template_id}: {e}")
             raise e
         
-    def create_template(self, template: Template):
+    def create_template(self, template: TemplateInsert) -> Template:
         try:
             template_dict = template.model_dump()
             response = self.supabase.table("plan_analysis_templates").insert(template_dict).execute()
-            return response.data[0]["id"]
+            return Template(**response.data[0])
         except Exception as e:
             print(f"Error adding template {template}: {e}")
+            raise e
+        
+    def create_template_items(self, template_items: list[TemplateItemInsert]) -> list[TemplateItem]:
+        try:
+            template_items_dicts = [item.model_dump() for item in template_items]
+            print(f"dumped to dicts: {template_items_dicts}")
+            response = self.supabase.table("plan_analysis_template_items").insert(template_items_dicts).execute()
+            return [TemplateItem(**item) for item in response.data]
+        except Exception as e:
+            print(f"Error adding template items {template_items}: {e}")
             raise e
         
     def get_template_items(self, template_id: str) -> list[TemplateItem]:
