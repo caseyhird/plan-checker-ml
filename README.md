@@ -2,7 +2,7 @@
 
 ML and API backend for **Stream**, an MVP that used LLMs to review building-plan PDFs against zoning and planning requirements (San Francisco Planning Code and related experiments). Built late 2024.
 
-A longer write-up of the technical lessons is here: [Lessons from using AI to analyze building plans](https://www.caseyhird.com/blog/ai-analyze-building-plans). A product demo site is still at [try-stream.com](https://www.try-stream.com/). A separate SvelteKit web app (`plan-checker-web`) talked to this API for projects, checklists, and PDF review.
+A longer write-up of the technical lessons is here: [Lessons from using AI to analyze building plans](https://www.caseyhird.com/blog/ai-analyze-building-plans). The web app is available in the sibling repo [plan-checker-web](https://github.com/caseyhird/plan-checker-web).
 
 ## Status
 
